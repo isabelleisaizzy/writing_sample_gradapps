@@ -1,0 +1,245 @@
+\section{Data}\label{sec:data}
+
+I use four different data sources in this paper. The first is survey data from the National Oceanic and
+Atmospheric Association, which contains data from interviews of various anglers in the Chesapeake. I also use
+NOAA’s fishing site registry, which contains the coordinates and characteristics of fishing sites in the
+Chesapeake. To get demographic data, I use Census zip-code level data. Finally, for data on fish pollution
+exposure, I use Virginia and Maryland’s government fish advisories.
+
+\subsection{Fishing Data}\label{sec:fishing-data}
+
+This paper uses recreational fishing data from NOAA’s Marine Recreational Information Program (MRIP) survey in
+2021 and 2022. NOAA Fisheries uses this survey to sustainably manage fish populations. To create the survey,
+NOAA sends interviewers to sites on their site registry to ask anglers about their catch: fish species, catch disposition (percentage of caught fish that were eaten), and number of fish of each species caught. They also ask questions about the angler, including
+how often they go fishing and what fish they were hoping to catch. Thus the data is at the interview level;
+each observation represents one interview. This means that one angler may be interviewed multiple times. The
+survey occurs in two-day periods once a month every month except for January and June. In choosing which sites
+to sample, the survey uses random selection weighting by fishing pressure (site popularity). This weighting
+overrepresents anglers who go to popular sites.
+
+To correct for nonrandom site sampling, in following with \textcite{lovell2014} and \textcite{backstrom2023} I
+use NOAA’s sampling weights, which are interpretable as the number of trips each observation represents. These
+sample weights also correct for nonrandom sampling concerning time of day, day of week, and the proportion of
+anglers at the site that the interviewer is able to interview in a given shift.
+
+To limit this data to anglers who might be expected to fish regularly in the Chesapeake Bay, I restrict the
+sample to interviews of anglers whose home zip codes are 50 miles away or less from a NOAA registry fishing
+site located in the Chesapeake Bay. A map of the sites and zip codes explored in this paper appears in
+Figure~\ref{fig:sites-zipcodes}: the dark pink dots represent NOAA registry fishing sites in the Chesapeake
+Bay, the gray and blue zip codes together are all zip codes within 50 miles of a Chesapeake NOAA registry
+fishing site, and the blue zip codes alone are all the zip codes that anglers reported coming from. As would
+be expected, zip codes that anglers report coming from become more sparse the further away the zip code is
+from a fishing site. Note that the NOAA site registry does not include fishing sites in the Washington, D.C.
+area. In total, my final NOAA dataset encompasses over two hundred fishing sites, about a thousand zip codes,
+and over eleven thousand observations.
+
+\begin{figure}[htbp]
+\centering
+\figimg{fig01-sites-and-zipcodes}
+\caption{Chesapeake Bay Fishing Sites and Zipcodes}
+\label{fig:sites-zipcodes}
+\end{figure}
+
+
+I additionally use NOAA’s registry of fishing sites when examining whether certain demographics are more
+willing to drive to avoid advisories. This dataset contains site characteristics such as the presence of
+boating ramps, which I use as controls to isolate the effect of a site having advisories on angler
+preferences. Summary statistics on this dataset can be found in Appendix~\ref{app:site-choice}.
+
+\subsection{Demographic Data}\label{sec:demographic-data}
+
+Since the NOAA survey does not include racial or economic variables, I use angler’s home zip code in
+conjunction with Census zip code data as proxies for demographics. Thus in this study I examine the
+relationship between demographics and fish pollution exposure via the effect of an increase in percentage of a
+certain demographic in an angler’s home zip code, rather than the effect of an angler being that certain
+demographic.
+
+The demographic zip code dataset I use is the American Community Survey (ACS) 5-year estimates from the
+2018-2022 period (Census data is only available for zip codes at the 5-year estimate level). The ACS gathers
+demographic information for the United States Census Bureau to be used by community leaders, businesses, and
+government officials. The survey selects households randomly every year, with the caveat that no address is
+selected more than once every five years \parencite{griffin2022}. The survey response rate has a particularly
+high response rate of 85\%, in part because the Census Bureau conducts the survey on multiple platforms: on
+the internet, by mail, by telephone calls, and by in person interviews \parencite{census2024}.
+
+\input{tables/tab01-demographic-summary}
+
+Table~\ref{tab:demographic-summary} displays demographic summary statistics at the NOAA interview level; for
+example, 0.61 can be interpreted as the fraction of an average interviewed angler’s home zip code population
+that is white. These statistics show average levels of unemployment and a slightly above-average median income
+compared to the nation. The standard deviation also shows that there is a healthy amount of variation in these
+demographic variables to exploit in regressions.
+
+\subsection{Advisory Data}\label{sec:advisory-data}
+
+To measure exposure to toxic fish, I use state government issued fishing advisories from Maryland and
+Virginia. Both advisory datasets give an advisory level (eg, “Safe to 1 serving size 3 times a month”, or
+“Safe to 1 serving size once a month”) based on the fish’s weight, the species of fish, and which state-drawn
+geographic water body the fish came from. Both advisory datasets also consider eight ounces to be one serving
+size. But the two advisory datasets vary in many ways as well. The Maryland set of advisories has a much
+smaller number of waterbodies (371) than the Virginia set (1,020), reflecting that Virginia allows advisories
+to vary by location more than Maryland does. (One can also see this in the maps of advisory bodies shown in
+Appendix~\ref{app:methods}). Another difference lies in the range of advisory levels; Maryland’s advisory
+levels range from “Do not eat” to “Safe to eat 8 times a month,” while Virginia’s range from “Do not eat” to
+“Safe to eat 1 serving size 2 times a month.” Pollutants measured also differ; Maryland’s advisory dataset
+contains advisories for PFOS (a chemical used in non stick and stain resistant items), PCB’s, mercury, and
+pesticides, while Virginia’s advisory pollutants are mercury, PCB’s, dioxins (a toxic chemical created from
+incinerating trash), and kepone (a type of pesticide).
+
+\begin{figure}[htbp]
+\centering
+\figimg[0.9]{fig02-trips-by-advisory-level}
+\caption{Number of Trips that Ate Fish at Each Advisory Level}
+\label{fig:trips-by-advisory}
+\end{figure}
+
+
+Figure~\ref{fig:trips-by-advisory} presents the (weighted) distribution of trips that consumed fish at each
+advisory level, with advisory level 10 substituting for trips that did not consume fish with any advisories.
+Fortunately, the highest number of fishing trips fall into this latter category: anglers are generally eating
+fish without any advisory warnings. Anglers in Virginia constitute both the majority of anglers that eat fish
+with the most serious advisory warnings and the majority of anglers that eat fish with no advisory warnings.
+This may be because Virginia’s advisory levels only go up to 2 meals per month rather than Maryland’s 8 (the
+tiny sliver of Virginia at 5 meals per month reflects the trips in Virginia that go to the Potomac River,
+which is under Maryland’s system of advisories), or because Virginia’s bodies are more polluted.
+
+Thus for generalizability across states, I measure exposure to polluted fish as whether or not the fisherman
+brings home a fish with advisory level up to 2; I label these advisories as “serious advisories.” This is also
+because it is the least severe advisory level that is shared across Virginia and Maryland. However, since
+these advisory systems are clearly different across state, I test the same regressions on states separately in
+the robustness checks. Additionally, as the “serious advisory” level of twice a month is somewhat arbitrary, I
+also regress exposure at different advisory levels in the robustness checks.
+
+To connect advisories to a particular fishing trip in the NOAA fishing survey, I sort the fishing site to the
+appropriate state-drawn advisory body of water. To do this, I sort each fishing site to the closest advisory
+body of water, and then by eye re-designate certain sites as “clean sites” if they do not appear to be on any
+advisory waterbody. A map of which water bodies were connected to which sites appears in
+Appendix~\ref{app:sorting}. Figure~\ref{fig:advisories-per-site} shows the distribution of the number of
+serious advisories placed at each site. Most sites have two to four advisories, but a site can have up to 23
+and as few as zero.
+
+\subsection{Other Summary Statistics: Outcome Variables and Potential Causal Pathways}\label{sec:summary-stats}
+
+This paper aims to identify potential mechanisms that facilitate disproportionate exposure to fish pollution.
+Table~\ref{tab:mechanism-summary} shows summary statistics for numeric variables relevant to these mechanisms,
+as well as summary statistics for the outcome variable “Ate Fish with an Advisory” (where Advisory is short
+for Serious Advisory). Anglers had about a 12\% chance of catching a fish with a serious advisory and a 4\%
+chance of bringing home a fish with an advisory. The “Catch Disposition” row refers to the proportion of fish
+an angler ate out of all of the fish they caught. The median angler ate none of their catch, caught 2 fish, and drove for 50 minutes from their home zip code.
+
+\begin{figure}[htbp]
+\centering
+\figimg[0.9]{fig03-advisories-per-site}
+\caption{Distribution of Number of Advisories per Site}
+\label{fig:advisories-per-site}
+\end{figure}
+
+
+\input{tables/tab02-mechanism-summary}
+
+Examining these variables by demographic, each row in Table~\ref{tab:mechanisms-by-demographic} represents
+summary statistics for anglers who come from zip codes in the top 10\% highest percentage of a certain
+demographic of residents in home zip code. For instance, the second row represents anglers from the 10\% of
+zip codes with the highest percentage of white residents. For average driving time, the difference across
+demographics is relatively small; anglers from all types of zip codes average around 50 to 55 minutes driving
+time, with anglers from highly Black zip codes drive about 5 minutes longer than anglers of other zip code
+types.
+
+Results are more varied for catch disposition (proportion of fish an angler eats rather than throwing back
+into the water); anglers from highly Hispanic zip codes have by far the highest average catch dispositions at 0.41, while anglers from other types of zip codes barely break 0.3. Anglers from
+nonwhite zip codes have a slightly higher average catch disposition than those from highly white zip codes,
+affirming the literature that shows racial minorities with higher catch dispositions
+\parencite{burger2002,floyd2002,gibson2005}.
+
+\input{tables/tab03-mechanisms-by-demographic}
+
+In terms of number of fish caught, anglers from high density Black and Hispanic home zip codes bring in the
+most fish at 10 fish per trip, while anglers from very white or low-income home zip codes tend to catch fewer
+fish. None of these mechanism variables in Table~\ref{tab:mechanisms-by-demographic} vary between different
+demographic zip codes by more than one standard deviation; different demographics appear to drive similar
+driving times, eat similar proportions of their catch, and catch a similar number of fish.
+
+Another mechanism that may explain exposure disparities between demographics is which species are popular
+between demographics. Table~\ref{tab:preferred-species} displays the top five most popular species by
+demographic (again, using interviews from the top 10\% for percentage of home zip code that is a certain
+demographic to proxy for demographics). Blue and green denote that the fish is a bottomfeeder or game fish
+respectively, teal if the species is both. While \textcite{floyd2002} find that preferred species vary by
+demogrpahics, Table~\ref{tab:preferred-species} shows little demographic variation in preferences for
+different types of fish.
+
+In sum, there is little variation across demographics in terms of preferred species, preference for
+bottomfeeders, driving time, catch disposition, or number of fish caught. Exceptions include that anglers from
+high density Hispanic zip codes have much higher catch dispositions, and that anglers from highly Black zip
+codes drive slighly longer.
+
+\input{tables/tab04-preferred-species}
+
+\subsection{Data Limitations}\label{sec:data-limitations}
+
+The NOAA data indicates whether someone interviewed brings home a fish and I assume in this paper that this
+indicates that the fish is consumed. However, there is no information on how many servings of fish are being
+eaten, how often those servings are eaten, or how big those servings are. Therefore it is hard to say how
+dangerous consumption of a fish with an advisory really is.
+
+For example, suppose this paper finds that anglers from low-income zip codes are more exposed to fish
+pollution. It is possible that anglers from these low-income zip codes share their catch with many people,
+such that no one has more than one serving of fish once a month. Then if that fish has an advisory that is
+only as serious as “safe to eat once a month” or “safe to eat twice a month,” that angler and their family is
+actually quite safe and the higher exposure rates are an overstatement. (All things equal, I want to note that
+many of the health dangers of pollutants are largely unknown, especially for the new synthetic chemicals like
+PCB’s and PFOS. Exposure levels deemed to be safe today may well be unsafe tomorrow; any heightened level of
+exposure is probably not ideal.) Alternatively, it is possible that anglers from high-income areas, despite
+bringing home fewer fish with serious advisories, eat all of the fish themselves and thus have perhaps three
+or more servings of a fish that is “safe to eat twice a month” – in which case they would be very exposed in a
+way that the data cannot pick up. For context, \textcite{burger1999} find that Black fishers in the Savannah
+river in South Carolina fish more often and eat larger serving sizes; \textcite{burger2002} similarly finds
+that in Newark’s Estuary, nonwhite fishers have higher fish consumption. If the same is true in the
+Chesapeake, the data used here may underestimate the pollution exposure of anglers from highly Black or
+Hispanic zip codes.
+
+Similarly, the data lacks information on whether the people consuming the caught fish are special populations
+for whom exposure is more dangerous; eg, pregnant women and children. If certain zipcode-level demographics of
+anglers are more likely to share their food with pregnant women and children, this paper does not pick up on
+the danger of that added exposure.
+
+Another limitation is that this regression design assumes an advisory level of “safe to eat 2 times a month”
+has equivalent meanings in Maryland and Virginia. However, as Maryland Virginia have different advisory
+systems, this may not be the case. To address this I run the main regression~\eqref{eq:main} by state and by
+advisory levels.
+
+Finally, this data uses Census zip-code level demographic variables rather than actual demographics.
+Consequently, in this paper I interpret my results as demonstrating the relationship between exposure and
+zipcode-level demographics, rather than individual angler demographics. This is because anglers of different
+demographics from the same zipcode may share characteristics that are associated with the zip-code level
+demographics.
+
+However, if I were to interpret my results as demonstrating the relationship between exposure and actual
+demographics, the usage of proxies may bias the demographic coefficients. One might imagine, for instance,
+that whites are more likely to be anglers than their nonwhite counterparts. In this case, the data would
+underestimate the strength of the relationship between being a racial minority and exposure to fish pollution.
+
+To examine this concern, I look at demographic results from a 2005 Virginia Polytechnic Institute and State
+University survey of anglers in the Chesapeake Bay. In this survey, anglers in Virginia and Maryland were
+asked to self-identify their race and provide information on their income and education level. Thus the survey
+provides an opportunity to compare how well this paper’s zip code demographic data corresponds to the actual
+demographics of the angling population in the Chesapeake. For better comparability, I compare the Virginia
+Polytechnic data not to the NOAA-and-Census data used in this paper, but to NOAA-and-Census data from the same
+general time period as the Virginia Polytechnic survey.
+
+Results show that the actual angling population is slightly less college educated and less Hispanic than the
+zip code proxies would indicate. This implies that this paper’s estimated effect of being from a 100\%
+Hispanic is an underestimate, while the estimated effect of being from a 100\% college educated zipcode an
+overestimate. A more detailed discussion of zip code proxies and the comparison with the Virginia Polytechnic
+survey can be found in Appendix~\ref{app:zip-proxies}.
+
+Survey response bias may also influence results. If certain demographics are more or less likely to agree to
+be interviewed by NOAA, the estimated coefficients on demographics’ relationship with fish pollution exposure
+may be biased. Reviewing the literature on survey response rates, it appears that across surveys that
+interview multiple demographics, white, college educated, employed populations are more willing to complete
+surveys \parencite{stone2023,sykes2010,couper2007,roberts2020}. This implies that this paper’s coefficients on
+percent home zip code Hispanic, percent home zip code Black, percent zip code unemployed, and median home zip
+code income are underestimates, while the coefficient on college education is an overestimate.
+
+This survey response bias literature in conjunction with zip code proxy biases indicate that the coefficient
+on an angler being college educated may be an overestimate, and that the coefficients associated with an
+angler being Hispanic, Black, higher-income, and unemployed are underestimates.

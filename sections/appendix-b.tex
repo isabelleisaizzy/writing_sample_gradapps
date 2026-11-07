@@ -1,0 +1,159 @@
+\section{Information for Anglers and Policymakers}\label{app:info}
+
+This section is intended to provide information for anglers and policy-makers that will help reduce fish
+pollution exposure, including which sites are dangerous to go to, which sites anglers should go to instead,
+and which fish are safe and unsafe to eat where.
+
+\subsection{Ranked Danger of Fishing Sites in the Chesapeake Bay}\label{app:ranked-sites}
+
+This is a list of sites ranked by the likelihood of catching a fish with a serious advisory (where serious
+advisory corresponds to a fish being safe to eat twice a month or less). Simply put, this list is a proxy for
+a list of sites ranked by the safety of the expected catch, ordered from least safe to most safe. Note that
+this site list excludes Washington D.C. fishing sites as well as sites that have fewer than 5 observations
+represented in the data.
+
+For added context, I have added the column “Catch Rate,” which represents the number of fish that are
+typically caught at this site. If the expected catch rate is very low, then the probability of catching a fish
+with a serious advisory will also be very low. On the other hand, if the catch rate is very low and the
+probability of catching a fish with a serious advisory is high, then that site is very toxic. Similarly, for
+added context I also add the number of times each site appears in the NOAA data (eg, sample size). Anglers can
+be more confident in the ranking and chance associated with sites that have larger sample sizes.
+
+In sum, if you are an angler trying to find a safe site to catch meals from, you should look at the end of the
+list for sites with low chance of catching a fish with a serious advisory, high expected catch, and a high
+number of observations. If you are a policy maker trying to target sites that have the most toxic fish, you
+should look at the start of the list for sites with high chance of catching a fish with a serious advisory and
+a high number of observations.
+
+\input{tables/tabA07-ranked-sites}
+
+\subsection{Water Bodies to Clean}\label{app:clean}
+
+The following table is useful for deciding which water bodies would be most effective at reducing exposure to
+fish pollution if cleaned. They are ranked by “Chance of Exposure,” or the probability an angler has of
+catching a fish with a serious advisory at that water body. The “Observations” column gives the sample size
+that produced the “Chance of Exposure” statistic, while the Number of Trips expresses how many trips fished at
+this water body from 2021-2022. Policymakers should clean water bodies with high chance of exposure, high
+number of trips, and high numbers of observation. Water bodies with fewer than 5 observations were omitted.
+
+\input{tables/tabA08-water-bodies}
+
+\subsection{What Site Should I Go To Instead?}\label{app:instead}
+
+Encouraging anglers to go to safer sites means being able to recommend a safer site to them. The following
+table serves this purpose by recommending the closest safe site given an angler’s default dangerous one. The
+“Dangerous Site” column is a list of all the Chesapeake Bay sites (excluding DC) where anglers have a greater
+than 20\% chance of catching a fish with a serious advisory. For each dangerous site listed in the “Dangerous
+Site” column, the corresponding “Safe Site” is the closest safe site to drive to (where “closest” is measured
+in driving time). “Driving Time” gives the driving time from the dangerous site to the safe site. For example,
+if an angler’s default fishing site is Anchor Marina, they should go to Charlestown Public Boat Ramp instead,
+which is nine minutes away from Anchor Marina. For convenience, the “Dangerous Site” list is ordered
+alphabetically by site name. In section~\ref{sec:policy}, I suggest hanging this information in fliers at each
+site to inform anglers who habitually eat their catch where safer fishing locations are.
+
+\input{tables/tabA09-site-instead}
+
+\subsection{Arrived At Site: What Fish to Avoid?}\label{app:fish}
+
+This table is intended to help anglers at a specific site figure out which fish species to avoid and which
+species they can eat. Under the “Safe Fish” column is a list of the three most commonly caught fish species at
+that site that have no advisory placed on them (no advisory meaning that the fish is safe to eat unlimited
+amounts of). In some cases the list is less than three species long simply because the NOAA data does not show
+three distinct and safe species to eat at that site. If the table reads “No commonly caught species with no
+advisory,” that means a NOAA surveyor from 2021-2022 never interviewed someone at that site who caught fish
+without an advisory. Similarly, the “Unsafe Fish” column lists the three most commonly caught species at that
+site that have a serious advisory placed on them. If the table reads “No commonly caught species with serious
+advisory,” that means a NOAA surveyor from 2021-2022 never interviewed someone at that site who caught a fish
+with a serious advisory. I excluded all fish species that were rays, and limited the sites to those where
+there were at least 15 interviews of anglers who caught fish. In section~\ref{sec:policy}, I suggest posting
+these lists of safe and unsafe fish at each site to help anglers identify whether the fish they caught is safe
+to eat or not.
+
+\input{tables/tabA10-fish-by-site}
+
+\begin{figure}[htbp]
+\centering
+\figimg{figA03-zip-vs-site-exposure}
+\caption{Zip Code Exposure vs. Site Exposure}
+\label{fig:zip-vs-site}
+\end{figure}
+
+
+\subsection{Visualizing the Correlation between Proximity to Dangerous Site and Exposure}\label{app:proximity}
+
+Figure~\ref{fig:zip-vs-site} examines the hypothesis that proximity to a dangerous fishing site explains
+anglers’ pollution exposure. If this hypothesis is true, then one might expect that dangerous fishing sites
+(which are more orange/red) are close to high exposure zip codes (which are darker blue), and that safe
+fishing sites (pale yellow) are close to low exposure zip codes (pale blue). Looking at the figure, it seems
+that this is generally the case, especially for zip codes that border a fishing site. Almost all of the
+zipcodes whose anglers have 40\% or higher probability of catching a fish with serious advisory and that
+border a fishing site, border a fishing site with probability 40\% or more of catching a fish with a serious
+advisory. Similarly, almost all of the zipcodes whose anglers have a 20\% or lower chance of catching a fish
+with an advisory that also border a fishing site, border a fishing site that has an under 20\% chance of
+catching a fish with a serious advisory.
+
+In summary, this figure shows that zip codes that border dangerous fishing sites are more likely to have
+higher rates of exposure.
+
+\subsection{Miscellaneous Maps}\label{app:maps}
+
+The maps below display the zipcode-level distribution of demographics and likelihood of consuming fish with
+serious advisories.
+
+\begin{figure}[htbp]
+\centering
+\figimg{figA04-ate-advisory-fish-map}
+\caption{Proportion of Anglers that Ate Fish with Serious Advisory}
+\label{fig:map-ate}
+\end{figure}
+
+
+\begin{figure}[htbp]
+\centering
+\figimg{figA05-caught-advisory-fish-map}
+\caption{Proportion of Anglers that Caught Fish with Serious Advisory}
+\label{fig:map-caught}
+\end{figure}
+
+
+\begin{figure}[htbp]
+\centering
+\figimg{figA06-black-map}
+\caption{Proportion Zipcode Black}
+\label{fig:map-black}
+\end{figure}
+
+
+\begin{figure}[htbp]
+\centering
+\figimg{figA07-hispanic-map}
+\caption{Proportion Zipcode Hispanic}
+\label{fig:map-hispanic}
+\end{figure}
+
+
+\begin{figure}[htbp]
+\centering
+\figimg{figA08-unemployed-map}
+\caption{Proportion Zipcode Unemployed}
+\label{fig:map-unemployed}
+\end{figure}
+
+
+\begin{figure}[htbp]
+\centering
+\figimg{figA09-college-map}
+\caption{Proportion Zipcode College Educated}
+\label{fig:map-college}
+\end{figure}
+
+
+% NOTE: In the original PDF this figure reuses the image of Figure A.6 (percent Black) and has the
+% placeholder caption "Enter Caption".  Replace the image/caption or delete this figure.
+\begin{figure}[htbp]
+\centering
+\figimg{figA06-black-map}
+\caption{Enter Caption}
+\label{fig:map-placeholder}
+\end{figure}
+

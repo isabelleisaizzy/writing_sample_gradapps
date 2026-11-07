@@ -1,0 +1,53 @@
+% =============================================================================
+%  preamble.tex  --  packages, page layout, and project-wide macros
+% =============================================================================
+
+% --- Fonts & encoding (Times-like text and math, matching the original) ------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{microtype}
+
+% --- Page layout --------------------------------------------------------------
+\usepackage[letterpaper,margin=1.25in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% --- Math ---------------------------------------------------------------------
+\usepackage{amsmath}
+\newcommand{\var}[1]{\mathit{#1}}   % multi-letter variable names, e.g. \var{demographic}_z
+
+% --- Figures & tables ---------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{adjustbox}
+\usepackage[table]{xcolor}          % loads colortbl (\cellcolor)
+\usepackage{caption}
+\captionsetup{labelsep=colon}
+\captionsetup[table]{skip=4pt}
+\usepackage{enumitem}
+\usepackage{placeins}
+
+% Colours used for the species shading in Table 4
+\definecolor{gamefish}{rgb}{0.48,0.78,0.20}     % game fish
+\definecolor{bottomfeeder}{rgb}{0.36,0.69,0.91} % bottomfeeder
+\definecolor{bothfish}{rgb}{0.15,0.70,0.66}     % both
+
+% Standard significance legend printed under the regression tables
+\newcommand{\signote}{$+$ $p<0.1$, $*$ $p<0.05$, $**$ $p<0.01$, $***$ $p<0.001$}
+
+% Note printed under a table (significance legend, footnotes)
+\newcommand{\tablenote}[1]{\par\vspace{3pt}{\footnotesize\raggedright #1\par}}
+
+% Include a figure from figures/, scaled to fit the text block
+\newcommand{\figimg}[2][0.85]{%
+  \includegraphics[width=#1\linewidth,height=0.72\textheight,keepaspectratio]{figures/#2}}
+
+% --- Bibliography (Chicago author-date, as in the original) ----------------------
+\usepackage[authordate,backend=biber,isbn=false]{biblatex-chicago}
+\addbibresource{refs.bib}
+
+% --- Cross-references / links ---------------------------------------------------
+\usepackage[hidelinks]{hyperref}

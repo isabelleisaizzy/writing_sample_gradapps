@@ -1,0 +1,229 @@
+\section{Methodology}\label{sec:methodology}
+
+First, I identify demographic disparities in toxic fish exposure using an OLS regression and weighted data.
+Then I run the same regressions different probability models and unweighted data to confirm the robustness of
+my results. I also run the regressions by state and at different “serious advisory” levels.
+
+Then I explore potential causal pathways by slowly adding controls to the main regression, such as fishing
+mode or site dummy variables. Additionally, I conduct a random utility site choice model to find whether
+certain demographics are more willing to drive to get to a cleaner site.
+
+\subsection{Identifying Demographic Disparities}\label{sec:method-disparities}
+
+I first conduct the following ordinary least squares linear regression for each demographic with robust
+standard errors, with $i$ indicating individual and $z$ indicating zip code. The purpose of this regression is
+to identify any demographic level discrepancies in exposure to polluted fish:
+
+\begin{equation}
+\label{eq:main}
+Y_i = \beta_0 + \beta_1\,\var{demographic}_z + \alpha_i
+\end{equation}
+
+\noindent where $Y_i$ indicates whether the interviewed angler took home a fish with an advisory level at least as
+serious as “do not eat more than twice a month,” and $\var{demographic}_z$ represents the percentage of the
+angler’s home zip code that is that demographic. Note that taking a fish home is taken as a proxy for
+consuming the fish for the purpose of this paper. The main regression uses weights in following with
+\textcite{backstrom2023}, which also uses the NOAA dataset to answer demographic questions about angling.
+However, there may be concerns that adding weights introduces unexpected biases and increase standard
+deviation; therefore I also present unweighted results.
+
+Another concern may be that since the outcome variable is a probability, a probit or logit regression would be
+more appropriate. Thus I include results for regression~\eqref{eq:main} using probit and log regressions as
+well. I also run different regressions by state since the state advisory systems are different, and by
+different advisory levels in case results are sensitive to what is considered a “serious advisory.”
+
+To reiterate, the purpose of this first regression is only to identify a disparity in exposure rates, not to
+identify demographic identity as a cause of exposure. Thus there are no controls attached. It is important to
+note that being able to explain racial disparities with controls like income or industrial location factors
+does not diminish the finding that racial minorities experience higher rates of exposure. The economic
+mentality that racial minorities must experience worse outcomes even when controlling for other causal
+variables in order for a racial disparity to be considered “valid” is problematic. This mentality forgets that
+income disparities are also caused by race: a litany of government policies and institutional practices -
+slavery, segregation and redlining etc - ensured that Black Americans were unable to make as much as their
+white counterparts. In other words, income and race are endogenous.
+
+Furthermore, the desired hypothetical result that racial minorities experience worse outcomes even when
+controlling for all causal factors is economically meaningless. The interpretation of that scenario is that
+race causes exposure to environmental hazard; in other words, there is something inherent in racial minorities
+that leads them to be overexposed to environmental hazards. This clearly does not make sense. It is not that
+race causes higher exposure; rather, it is through the interaction of race with exactly those other causal
+factors that are “controls” that racial minorities become more exposed. Using the \textcite{kriesel1996}
+paper’s scenario about the disproportionate exposure of Black populations to pollution as an example, Kriesel
+finds that Black Americans are more likely to live near polluting factories, but that this disparity
+disappears when controlling for rent. Black Americans may be more likely to live near polluting factories
+because they have less money to pay rent in a neighborhood without pollution, or because they are less willing
+to pay higher rent to avoid pollution, or because housing markets in cleaner neighborhoods refuse to rent to
+them, or because banks are less willing to give them loans to rent with, or a host of ways in which race and
+rent might interact. Note that all but one of these theories would predict that controlling for rent will
+decrease or eliminate the racial disparity. Controls can thus help locate the cause of racial disparities
+\parencite{pais2014}, but they do not invalidate their existence.
+
+As such, I first show a disparity in exposure to toxic fish between different demographics of recreational
+anglers in the Chesapeake Bay without using any controls. Then I follow \textcite{pais2014} and sequentially
+add other variables to my model, and observe whether the disparity remains; in this way I use controls to
+identify potential causal pathways.
+
+\subsection{Examining Potential Mechanisms for Disparities in Exposure}\label{sec:method-mechanisms}
+
+To better contextualize these pathways, I present a brief narration of the choices and factors that may
+influence a recreational angler’s exposure to fish pollution:
+
+\begin{enumerate}[nosep]
+  \item A recreational angler decides to go fishing.
+  \item They decide where they are going to fish. They may or may not consider fishing advisories as a factor in their
+fishing site choice.
+  \item The angler arrives at the site and uses their own specific fishing methodology. For instance, they may fish by
+boat or by shore, or use one type of bait rather than another.
+  \item After catching a fish, they either throw it back into the water or take it home to consume. This decision may
+or may not be informed by fishing advisories (ie, they might realize the fish they caught has an advisory so
+they throw it back into the water).
+\end{enumerate}
+
+I explore the following potential pathways or theories that may explain why different demographics face
+different levels of fish pollution:
+
+\begin{enumerate}[nosep]
+  \item Racial income inequality thesis – most of racial inequality in pollution exposure can be attributed to
+differences in income or other economic factors
+  \item Fishing location – pollution exposure disparities are due to differences in where different demographics
+choose to fish
+  \item Willingness to pay – certain demographics are more willing to drive to get to safer fishing sites (where site
+safety is proxied by the number of advisories placed on that site)
+  \item Catch disposition – certain demographics consume more of their catch, heightening exposure
+  \item At-site Advisory Compliance – certain demographics may be more or less likely to throw a fish with a serious
+advisory on it back into the water instead of eating it
+  \item Number of Fish Caught – certain demographics may catch more fish, making them more likely to eat one with an
+advisory on it
+  \item Fishing Mode – certain demographics may be more likely to fish from shore, on a rental boat, or on a charter
+boat, influencing the type of fish they catch
+  \item Bottomfeeders – different demographics may have different preferences for bottomfeeder species, which have
+higher levels of pollutant accumulation
+  \item Game - different demographics may have different preferences for game species, which have higher levels of
+pollutant accumulation
+  \item Avidity - different demographics may be more likely to fish more often, which might impact their likelihood of
+consuming a fish with a serious advisory
+\end{enumerate}
+
+\noindent These theories broadly fall into three categories: the racial income inequality thesis, at-site behavior
+(catch disposition, at-site advisory compliance, fishing mode, bottomfeeders, game, avidity), and site choice
+(fishing location and willingness to pay).
+
+\subsection{Racial Income Inequality Theory}\label{sec:method-income}
+
+Examining the racial income inequality thesis is relatively straightforward: adding economic demographic
+variables to a simple regression with only racial/ethnic variables would control for economic factors. If said
+thesis is correct, the coefficients on racial demographics in the regression
+
+\begin{equation}
+\label{eq:race}
+Y_i = \beta_0 + \beta_1\,\var{Black}_z + \beta_2\,\var{Hispanic}_z + \alpha_i
+\end{equation}
+
+\noindent where $\var{Black}_z$ represents angler $i$’s home zip code percentage Black and $\var{Hispanic}_z$ represents
+angler $i$’s home zip code percentage Hispanic, should become insignificant when adding for economic variables
+in the following regression:
+
+\begin{equation}
+\label{eq:econ}
+\begin{split}
+Y_i ={}& \beta_0 + \beta_1\,\var{Black}_z + \beta_2\,\var{Hispanic}_z + \beta_3\,\var{income}_z \\
+& + \beta_4\,\var{unemployment}_z + \beta_5\,\var{college}_z + \alpha_i
+\end{split}
+\end{equation}
+
+\noindent where $\var{income}_z$ is home zipcode log median income, $\var{unemployment}_z$ is home zip code unemployment
+rate, and $\var{college}_z$ is percentage of home zipcode that attended college. In following with
+\textcite{timmins2022}, income is logged here because it may have a diminishing return on fish pollution
+exposure; and in regressions it does indeed have more significance and explanatory power than non-logged
+income.
+
+\subsection{Site Choice Theories}\label{sec:method-site-choice}
+
+To examine whether these demographic disparities are explained by site choice, I add site fixed effects to the
+original model~\eqref{eq:main} for each demographic:
+
+\begin{equation}
+\label{eq:site-fe}
+Y_i = \beta_0 + \beta_1\,\var{demographic}_z + \var{site}_s + \alpha_i
+\end{equation}
+
+\noindent If the demographic coefficients shrink in reaction to the addition of $\var{site}_s$, then demographic
+disparities in pollution exposure are explained by differences between demographics in site choice.
+
+Delving further into site choice decisionmaking, I use a multinomial logit site choice model. Multinomial
+logit models predict what choice will be made from a finite list of choices, and they assume that utility can
+be estimated linearly based on characteristics of the choice-maker and of the choice. For my most basic
+multinomial model, I model the utility of an angler $i$ at site $s$ from zip $z$ as:
+
+\begin{equation}
+\label{eq:utility}
+U_i(s) = \beta_0 + \beta_1\,\var{time}_{sz} + \beta_2\,\var{advisories}_s + \beta_3\,\var{chars}_s
+\end{equation}
+
+\noindent where $U_i(s)$ indicates utility of going to site $s$ for individual $i$, $\var{time}_{sz}$ indicates driving
+time from their home zip code $z$ to site $s$, $\var{chars}_s$ is a vector of site-specific characteristics,
+and $\var{advisories}_s$ is the number of serious advisories assigned to that site. $\var{chars}_s$ includes
+traditional site choice model characteristics such as catch rate, presence of boat ramps, and presence of
+tackle shops. From this the model calculates the probability an angler will select site s rather than the
+other sites $t$:
+
+\begin{equation}
+\label{eq:choice-prob}
+P(s) = \frac{\exp\bigl(U_i(s)\bigr)}{\sum_{t=0}^{r-1} \exp\bigl(U_i(t)\bigr)}
+\end{equation}
+
+\noindent Building on this model, I add an interaction on number of advisories with demographics to account for how
+different demographics may have different willingness to drive to avoid advisories. I also add demographic
+interactions with other site characteristics to ensure that any preference concerning number of advisories
+preference is not picking up simply on preferences for site characteristics that correlate with number of
+advisories:
+
+\begin{equation}
+\label{eq:utility-interaction}
+\begin{split}
+U_i(s) ={}& \beta_0 + \beta_1\,\var{time}_{sz} + \beta_2\,\var{advisories}_s + \beta_3\,\var{chars}_s \\
+& + \beta_4\,(\var{advisories}_s \times \var{demographic}_z) + \beta_{5:10}\,(\var{chars}_s \times \var{demographic}_z)
+\end{split}
+\end{equation}
+
+\subsection{At-Site Behavior Theories}\label{sec:method-at-site}
+
+Testing the at-site theories is much simpler and follows the same logic as testing for the racial income
+inequality thesis: I simply add the relevant variable to the main regression and observe how the demographic
+coefficients react. To ensure only at-site behavior is reflected in the regression, I include site fixed
+effects. For instance, to test whether differences in catch disposition explains demographic differences in
+fish pollution exposure, I would compare the original model plus site fixed effects~\eqref{eq:site-fe}
+
+\begin{equation}
+\label{eq:site-fe-b}
+Y_i = \beta_0 + \beta_1\,\var{demographic}_z + \var{site}_s + \alpha_i
+\end{equation}
+
+\noindent to the same regression with catch disposition:
+
+\begin{equation}
+\label{eq:catch-disposition}
+Y_i = \beta_0 + \beta_1\,\var{demographic}_z + \var{site}_s + \beta_2\,\var{catchdisposition} + \alpha_i
+\end{equation}
+
+\noindent The same procedure works for testing the fishing mode, number of fish, and the bottomfeeder/game theories.
+
+At-site advisory compliance merits a slightly more thorough note. I test this by limiting the sample to
+anglers who catch a fish with a serious advisory and running regression~\eqref{eq:main} for each demographic.
+For instance, if the coefficient on Hispanic is positive and significant in the Hispanic regression, this
+indicates that anglers from highly Hispanic zip codes who catch a fish with a serious advisory are more likely
+to eat it than anglers from non-Hispanic zip codes.
+
+I also test the analogous theory to at-site advisory compliance, which is that certain demographics may,
+through their fishing methodology, may be more likely to catch fish with serious advisories even when at the
+same site. I use the following regression to examine that theory:
+
+\begin{equation}
+\label{eq:caught}
+Z_i = \beta_0 + \beta_1\,\var{demographic}_z + \var{site}_s + \alpha_i
+\end{equation}
+
+\noindent where $Z_i$ is the probability an angler will catch a fish with a serious advisory, rather than the
+probability an angler will consume a fish with a serious advisory. If the demographic coefficients in this
+regression are positive and significant, that would indicate that the demographic in question is more likely
+to catch fish with a serious advisory even when comparing anglers at the same site.
