@@ -1,0 +1,21 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+entry=none,label=none,
+note{}={+ p \num{< 0.1}, * p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]Q[]Q[]Q[]},
+hline{2}={1-7}{solid, black, 0.05em},
+hline{4}={1-7}{solid, black, 0.05em},
+hline{1}={1-7}{solid, black, 0.08em},
+hline{5}={1-7}{solid, black, 0.08em},
+column{2-7}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& Black & Hispanic & Unemployment & College Educated & Log(Income) & Low Income \\
+Logit & \num{0.073}*** & \num{-0.076}* & \num{0.305}*** & \num{-0.085}*** & \num{-0.001}*** & \num{0.002}*** \\
+& (\num{0.008}) & (\num{0.030}) & (\num{0.056}) & (\num{0.014}) & (\num{0.000}) & (\num{0.000}) \\
+AIC & \num{3748.8} & \num{3825.0} & \num{3799.6} & \num{3792.7} & \num{3686.7} & \num{3768.2} \\
+\end{talltblr}
+\end{table}

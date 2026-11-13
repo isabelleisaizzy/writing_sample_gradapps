@@ -1,0 +1,27 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+entry=none,label=none,
+note{}={+ p \num{< 0.1}, * p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]},
+hline{2}={1-4}{solid, black, 0.05em},
+hline{10}={1-4}{solid, black, 0.05em},
+hline{1}={1-4}{solid, black, 0.08em},
+hline{11}={1-4}{solid, black, 0.08em},
+column{2-4}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& Black & Hispanic & Log(Income) \\
+Number of Advisories & \num{-0.093}*** & \num{-0.094}*** & \num{-0.086}*** \\
+& (\num{0.004}) & (\num{0.004}) & (\num{0.005}) \\
+Demographic x Number of Advisories & \num{0.057}*** & \num{-0.183}*** & \num{-0.044}*** \\
+& (\num{0.010}) & (\num{0.042}) & (\num{0.007}) \\
+Homophily (Truncated Visitor Distance) & \num{-0.440}*** & \num{0.106} & \num{0.040}*** \\
+& (\num{0.126}) & (\num{0.301}) & (\num{0.001}) \\
+Driving Time & \num{-0.056}*** & \num{-0.057}*** & \num{-0.056}*** \\
+& (\num{0.001}) & (\num{0.001}) & (\num{0.001}) \\
+Num.Obs. & \num{2708117} & \num{2708117} & \num{2690042} \\
+\end{talltblr}
+\end{table}

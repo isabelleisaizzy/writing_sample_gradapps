@@ -10,7 +10,7 @@ at-site behaviors to observe whether these behaviors explain the disparity.
 
 \subsection{Identifying Demographic Disparities}\label{sec:results-disparities}
 
-\input{tables/tab05-main-results}
+\input{tables/tab-main-results}
 
 Table~\ref{tab:main-results} reflects regression~\eqref{eq:main} using a linear probabilities model on
 weighted data; it simply regresses demographic variables on the outcome variable of consuming a fish with a
@@ -70,9 +70,9 @@ Virginia-Maryland results. This implies that most of the demographic discrepanci
 Virginia. This makes sense, as we saw earlier in the distribution of advisory levels by trip that Virginia was
 responsible for most of the trips that ate fish with “serious advisories.”
 
-\input{tables/tab06-unweighted-probit-logit}
+\input{tables/tab-unweighted-probit-logit}
 
-\input{tables/tab07-exposure-by-state}
+\input{tables/tab-exposure-by-state}
 
 Since Maryland’s demographic results are null, one might hypothesize that Virginia’s advisories inflate the
 dangers of eating certain fish species. Virginia’s advisory levels only go up to “safe to eat twice a month,”
@@ -80,7 +80,7 @@ so perhaps all fish that have even very small amounts of pollutant in them fall 
 this scenario, the coefficients on overall demographics may be biased upwards if Virginia has a higher
 proportion of these demographics than Maryland.
 
-\input{tables/tab08-md-va-demographics}
+\input{tables/tab-md-va-demographics}
 
 For reference, Table~\ref{tab:md-va-demographics} shows demographic means of anglers’ home zip codes by state.
 Virginia has a higher home zip code percentage of Black residents, a lower percentage of college educated
@@ -108,7 +108,7 @@ also included as a “serious advisory.”
 These results are shown in Table~\ref{tab:advisory-levels}. When changing the advisory level that “serious
 advisory”
 
-\input{tables/tab09-by-advisory-level}
+\input{tables/tab-by-advisory-level}
 
 corresponds to, the significance and signs on Black, unemployment, and low-income remain consistent; being
 from a zip code with higher percentages of Black, unemployed, or low-income residents consistently corresponds
@@ -150,7 +150,7 @@ Throughout the rest of this paper, I follow each demographic’s response to add
 sense of how well economic variables explain racial and ethnic demographics. As the coefficient on low-income is the least consistently significant, I only investigate the other five demographic
 variables for the remainder of the paper.
 
-\input{tables/tab10-maryland-by-level}
+\input{tables/tab-maryland-by-level}
 
 \subsection{Site Choice Theories}\label{sec:results-site-choice}
 
@@ -162,9 +162,9 @@ explains 86\% of the college education disparity and 58\% of the income disparit
 disappears on these coefficients when controlling for site choice. This implies that anglers from highly college educated
 or high-income zip codes are less exposed because of where they go fishing.
 
-\input{tables/tab11-virginia-by-level}
+\input{tables/tab-virginia-by-level}
 
-\input{tables/tab12-economic-controls}
+\input{tables/tab-economic-controls}
 
 Not so for the other demographic disparities in exposure. When comparing anglers at the same site, anglers
 from higher percentage Black, Hispanic, and unemployed zip codes are still significantly more likely to bring home a fish with a serious advisory on it than anglers from highly employed,
@@ -174,9 +174,9 @@ that they choose safer fishing sites but have at-site behavior that leads them t
 Table~\ref{tab:site-fe}, it appears that the coefficients on Black and unemployment behave similarly, as do
 the coefficients on college education and income.
 
-\input{tables/tab13-site-fixed-effects}
+\input{tables/tab-site-fixed-effects}
 
-\input{tables/tab14-site-characteristics}
+\input{tables/tab-site-characteristics}
 
 From these results it’s clear that site choice is clearly important in determining likelihood of eating a fish
 with a serious advisory. But what leads anglers from different demographic zip codes to make different site
@@ -199,7 +199,7 @@ include to provide context for Table~\ref{tab:advisory-interactions}, which disp
 interacting number of advisories with demographic characteristics and controlling for the other site-level
 characteristics (see equation~\ref{eq:utility-interaction} under methodology).
 
-\input{tables/tab15-advisory-interactions}
+\input{tables/tab-advisory-interactions}
 
 I find that anglers from higher percentage Black and unemployed zip codes are significantly less willing to
 drive to avoid an advisory (as indicated by their positive coefficients). An angler from a 0\% Black zip code
@@ -240,7 +240,7 @@ to get to a site with a substantively different number of advisories.
 
 \begin{figure}[htbp]
 \centering
-\figimg{fig04-map-advisories-by-site}
+\figimg{fig-map-advisories-by-site}
 \caption{Map of Fishing Sites, Color-Coded by Number of Serious Advisories}
 \label{fig:map-advisories}
 \end{figure}
@@ -276,11 +276,11 @@ points more of their catch than any other demographic, indicates that anglers fr
 experience higher levels of exposure than their non-Hispanic counterparts at the same site because they eat
 more of their catch.
 
-\input{tables/tab16-at-site-black}
+\input{tables/tab-at-site-black}
 
 \begin{figure}[htbp]
 \centering
-\figimg[0.9]{fig05-black-coef-controls}
+\figimg[0.9]{fig-black-coef-controls}
 \caption{Black Coefficient with Different At-Site Controls}
 \label{fig:coef-black}
 \end{figure}
@@ -295,7 +295,7 @@ exposed due to lower at-site advisory compliance, the Black and unemployed coeff
 
 \begin{figure}[htbp]
 \centering
-\figimg[0.9]{fig06-unemployment-coef-controls}
+\figimg[0.9]{fig-unemployment-coef-controls}
 \caption{Unemployment Coefficient with Different At-Site Controls}
 \label{fig:coef-unemployment}
 \end{figure}
@@ -303,13 +303,13 @@ exposed due to lower at-site advisory compliance, the Black and unemployed coeff
 
 \begin{figure}[htbp]
 \centering
-\figimg[0.9]{fig07-hispanic-coef-controls}
+\figimg[0.9]{fig-hispanic-coef-controls}
 \caption{Hispanic Coefficient with Different At-Site Controls}
 \label{fig:coef-hispanic}
 \end{figure}
 
 
-\input{tables/tab17-advisory-compliance}
+\input{tables/tab-advisory-compliance}
 
 Table~\ref{tab:compliance} shows that high-income and college-educated zipcode anglers do not have better
 at-site advisory compliance. However, we do observe a significant and positive coefficient on unemployment, as
@@ -336,7 +336,7 @@ three home zip code demographics that are disproportionately underexposed to fis
 college educated, and Hispanic - are also all willing to drive significantly longer than their low-income,
 non-college-educated, non-Hispanic home zip code counterparts.
 
-\input{tables/tab18-caught-advisory-fish}
+\input{tables/tab-caught-advisory-fish}
 
 However, anglers from highly Hispanic, Black, and unemployed zip codes are more exposed to polluted fish even
 when comparing within the same site. (Recall that anglers from high-percentage Hispanic zip codes are both

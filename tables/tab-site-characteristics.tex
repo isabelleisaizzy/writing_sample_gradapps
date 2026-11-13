@@ -1,0 +1,28 @@
+\begin{table}
+\centering
+\caption{Impact of Site Characteristics on Site Choice}
+\label{tab:site-chars}
+\begin{talltblr}[         %% tabularray outer open
+entry=none,label=none,
+note{}={+ p \num{< 0.1}, * p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]},
+hline{2}={1-2}{solid, black, 0.05em},
+hline{9}={1-2}{solid, black, 0.05em},
+hline{1}={1-2}{solid, black, 0.08em},
+hline{10}={1-2}{solid, black, 0.08em},
+column{2}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& Site Characteristics \\
+num\_advisories & \num{-0.150}*** \\
+num\_ramps & \num{0.119}*** \\
+catch\_rate & \num{0.006}*** \\
+tackle\_shopsYES & \num{-0.281}*** \\
+retail\_baitYES & \num{0.939}*** \\
+times & \num{-0.029}*** \\
+num\_advisories × st51 & \num{0.133}*** \\
+Num.Obs. & \num{2708599} \\
+\end{talltblr}
+\end{table}

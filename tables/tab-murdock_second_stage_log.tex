@@ -1,0 +1,30 @@
+% latex table generated in R 4.6.0 by xtable 1.8-8 package
+% Wed Nov 11 16:39:03 2026
+\begin{table}[ht]
+\centering
+\begin{tabular}{lllll}
+  \hline
+Term & OLS & OLS (corrected SE) & FGLS & Driving Minutes \\ 
+  \hline
+Retail Bait & -0.170 & -0.170 & -0.100 & -1.903 \\ 
+   & (0.376) & (0.383) & (0.381) &  \\ 
+  Number of Ramps & 0.229*** & 0.229*** & 0.220*** & 4.173*** \\ 
+   & (0.086) & (0.085) & (0.085) &  \\ 
+  Expected Catch Rate & 0.000 & 0.000 & -0.003 & -0.051 \\ 
+   & (0.042) & (0.043) & (0.043) &  \\ 
+  Log(1 + Advisories) & 1.171*** & 1.171 & 0.787 & 14.945 \\ 
+   & (0.206) & (0.839) & (0.482) &  \\ 
+  Constant & -2.972*** & -2.972** & -1.788 & -- \\ 
+   & (0.359) & (1.398) & (1.166) &  \\ 
+   \hline \multicolumn{5}{l}{\footnotesize Sites (free ASCs): 240} \\
+\multicolumn{5}{l}{\footnotesize Base site 24111666 normalized to 0 and excluded.} \\
+\multicolumn{5}{l}{\footnotesize Advisories enter in logs; 8 sites have zero advisories, so the term is $\log(1+\text{advisories})$.} \\
+\multicolumn{5}{l}{\footnotesize Driving minutes for the advisory term are per log point; doubling $(1+\text{advisories})$ is worth 10.36 minutes.} \\
+\multicolumn{5}{l}{\footnotesize $\widehat{\sigma}^2_{\xi}$ = 5.395; mean first-stage sampling variance = 1.778} \\
+\multicolumn{5}{l}{\footnotesize Columns 2--3 use the first-stage ASC covariance (ZIP-clustered).} \\
+\multicolumn{5}{l}{\footnotesize Driving minutes = FGLS coefficient $/$ 0.053, the first-stage travel-time coefficient. Point conversion only:} \\
+\multicolumn{5}{l}{\footnotesize it carries no standard error, so its stars are inherited from the FGLS column.} \\
+\multicolumn{5}{l}{\footnotesize * p$<$0.1; ** p$<$0.05; *** p$<$0.01} \\
+ \hline
+\end{tabular}
+\end{table}

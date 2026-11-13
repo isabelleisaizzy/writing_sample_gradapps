@@ -1,0 +1,30 @@
+% latex table generated in R 4.6.0 by xtable 1.8-8 package
+% Fri Nov 13 12:48:34 2026
+\begin{table}[ht]
+\centering
+\caption{Site choice with mode-specific pressure and expected landing} 
+\label{tab:mode_preference_firststage}
+\begin{tabular}{lllll}
+  \hline
+Term & Coefficient & Std. Error & z & p \\ 
+  \hline
+Driving Time (min) & -0.047*** & (0.002) & -21.435 & 0.000 \\ 
+  Advisories x Hispanic & -0.025 & (0.118) & -0.209 & 0.835 \\ 
+  Advisories x Black & -0.054 & (0.046) & -1.185 & 0.236 \\ 
+  Hispanic Homophily & -22.600*** & (2.834) & -7.976 & 0.000 \\ 
+  Black Homophily & -10.016*** & (0.914) & -10.957 & 0.000 \\ 
+  Advisories x Log(Income) & -0.031 & (0.031) & -1.015 & 0.310 \\ 
+  College Homophily & -13.711*** & (1.291) & -10.624 & 0.000 \\ 
+  Shore Angler x Shore Fishery Available & 2.111*** & (0.333) & 6.343 & 0.000 \\ 
+  Boat Angler x Boat Fishery Available & 3.292*** & (0.461) & 7.134 & 0.000 \\ 
+  Shore Angler x Shore Pressure & 2.723*** & (0.330) & 8.246 & 0.000 \\ 
+  Boat Angler x Boat Pressure & 2.163*** & (0.249) & 8.671 & 0.000 \\ 
+  Shore Angler x Shore Expected Landing & 0.127*** & (0.038) & 3.344 & 0.001 \\ 
+  Boat Angler x Boat Expected Landing & -0.025 & (0.032) & -0.768 & 0.443 \\ 
+  Shore Angler x Shore Expected Landing x Hispanic & 0.357** & (0.160) & 2.235 & 0.025 \\ 
+  Shore Angler x Shore Expected Landing x Black & 0.088 & (0.113) & 0.781 & 0.435 \\ 
+  Shore Angler x Shore Expected Landing x Log(Income) & 0.170** & (0.081) & 2.100 & 0.036 \\ 
+   \hline
+\multicolumn{5}{p{0.95\textwidth}}{\footnotesize Conditional logit with 240 free site ASCs (site 1 normalized to zero), fit by weighted pseudo-maximum likelihood on 11,162 choice occasions x 21 alternatives, weights \texttt{wp\_int}. Standard errors clustered by home ZIP (1042 clusters). Site-constant attributes (advisories, catch rate, fishing pressure, expected landing) are absorbed by the ASCs; only their interactions are identified. ``Fishery available'' is NOAA's APAIS frame membership for that mode at that site, which separates the extensive margin from the pressure level; the two are separately identified by the 54 shore and 19 boat sites that are in the frame but rated zero throughout. Shore = \texttt{mode\_fx} 3, boat = 4, 5, 7. Advisory and catch-rate interactions are mean-centered; the mode indicators are not. Log-likelihood -8981.5. * p$<$0.1; ** p$<$0.05; *** p$<$0.01.}
+\end{tabular}
+\end{table}
