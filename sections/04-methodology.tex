@@ -36,8 +36,8 @@ identify potential causal pathways.
 To better contextualize these pathways, I present a brief narration of the choices and factors that may influence a recreational angler’s exposure to fish pollution:
 
 \begin{enumerate}[nosep]
-  \item A recreational angler decides to go fishing. 
-  \item They decide where they are going to fish, based on potential factors such as driving time and site amenities. 
+  \item A recreational angler decides to go fishing. She is either a shore angler or a boat angler (this will be referred to as fishing mode)
+  \item They decide where they are going to fish, based on potential factors such as driving time and site amenities, such as the availability of boat ramps for boat anglers. 
   \item The angler arrives at the site and fishes by shore or by boat (fishing mode). 
   \item After catching a fish, they either throw it back into the water or take it home to consume. 
 \end{enumerate}
@@ -78,29 +78,18 @@ The first stage regresses site utility on variables that depend on both angler $
 \label{eq:first_stage}
 U_{ij} = \beta_0 + \beta_a a_j * d_i + \beta_h h_ij + \beta_l l_{j*shore} * d_i  + \beta_t t_{ij} \beta_m m_{ij}+ \delta_j
 \end{equation}
-where $d_i$ refers to angler $i$'s home zip code demographics (percent Hispanic, Black, college educated, plus mean logged income).  $a_j$ refers to number of advisories at site $j$ in a proxy for site-specific pollution; $\beta_a$ reflects the responsiveness of zipcode demographics to advisories. It intends to answer the question of whether differential WTP to avoid pollution explains disparities. 
+where $d_i$ refers to angler $i$'s home zip code demographics: percent Hispanic, Black, college educated, plus mean logged income. Unemployment was excluded due to   $a_j$ refers to number of advisories at site $j$ in a proxy for site-specific pollution; $\beta_a$ reflects the differential WTP of each zipcode demographic to avoid advisories, except college education. The latter is excluded due to high correlation with income; to avoid collinearity between income and college education, the AIC-minimized specification is chosen for each demographic interaction.
 
-$h_ij$ refers to the dissimilarity in demographics between site $j$ and home zipcode of angler $i$, addressing whether disparities can be explained by homophilic preferences. In following with \textcite{backstrom2023}, I measure homophilic distance as $$
+$h_ij$ refers to the dissimilarity in demographics between site $j$ and home zipcode of angler $i$, addressing whether disparities can be explained by homophilic preferences. In following with \textcite{backstrom2023}'s preferred specification, I measure homophilic distance as the positive differences in percentage Black/Hispanic between site and home zipcode, literally $max(Site_{Black} - Home_{Black},0)$, thus assuming site percentage Black only matters if it is greater than an angler's home zip percentage Black. Departing from \textcite{backstrom2023} by using averaged site \textit{visitor} home zipcode demographics, rather than the site zipcode demographics. This is a more direct measure of angler demographics at the site, and indeed, homophily effects are consistently stronger using visitor home zipcode rather than site zipcode demographics. The AIC-minimized specification calculated college-educated-based homophily over income-based  homophily. 
 
-$l_{j*shore}$ is the expected shore landing at site $j$, 
-$m_{ij}$ refers to mode-specific site characteristics interacted with angler mode, such as shore fishing expected landing. Parameters are calculated by maximizing log likelihood, where $c_{ij}$ is an indicator of if angler $i$ chooses site $j$: 
+$l_{js}$ represents expected landing for shore anglers at site $j$; expected landing for boat anglers is excluded since it does not explain site choice. In accordance, $\beta_{l}$ represents the differential WTP of different demographics for higher landings. The AIC-minimized specification chose income over college education for interaction with expected landing. 
+
+Finally, $m_{ij}$ refers to mode-specific site characteristics interacted with angler mode, such as shore fishing expected landing. 
+
+Parameters are calculated by maximizing log likelihood, where $c_{ij}$ is an indicator of if angler $i$ chooses site $j$: 
 \begin{equation}
 \label{eq:log_likelihood}
 LL_{\beta} = \sum^I_{i=1} \sum^J_{j=1} c_{ij}  * log(P_{ij}
-\end{equation}
-
-\noindent Buil ding on this model, I add an interaction on number of advisories with demographics to account for how
-different demographics may have different willingness to drive to avoid advisories. I also add demographic
-interactions with other site characteristics to ensure that any preference concerning number of advisories
-preference is not picking up simply on preferences for site characteristics that correlate with number of
-advisories:
-
-\begin{equation}
-\label{eq:utility-interaction}
-\begin{split}
-U_i(s) ={}& \beta_0 + \beta_1\,\var{time}_{sz} + \beta_2\,\var{advisories}_s + \beta_3\,\var{chars}_s \\
-& + \beta_4\,(\var{advisories}_s \times \var{demographic}_z) + \beta_{5:10}\,(\var{chars}_s \times \var{demographic}_z)
-\end{split}
 \end{equation}
 
 \subsection{Racial Income Inequality Theory}\label{sec:method-income}
