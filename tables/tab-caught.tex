@@ -1,23 +1,16 @@
 \begin{table}
 \centering
-\begin{talltblr}[         %% tabularray outer open
-entry=none,label=none,
-note{}={+ p \num{< 0.1}, * p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
-]                     %% tabularray outer close
-{                     %% tabularray inner open
-colspec={Q[]Q[]Q[]Q[]Q[]Q[]},
-hline{2}={1-6}{solid, black, 0.05em},
-hline{4}={1-6}{solid, black, 0.05em},
-hline{1}={1-6}{solid, black, 0.08em},
-hline{7}={1-6}{solid, black, 0.08em},
-column{2-6}={}{halign=c},
-column{1}={}{halign=l},
-}                     %% tabularray inner close
-& Black & Hispanic & Unemployment & College Educated & Log(Income) \\
-Demographic & \num{0.044}+ & \num{0.029} & \num{0.240} & \num{0.008} & \num{-0.017} \\
-& (\num{0.026}) & (\num{0.046}) & (\num{0.192}) & (\num{0.032}) & (\num{0.016}) \\
-Num.Obs. & \num{11237} & \num{11237} & \num{11231} & \num{11237} & \num{11162} \\
-R2 & \num{0.451} & \num{0.451} & \num{0.451} & \num{0.450} & \num{0.451} \\
-R2 Adj. & \num{0.439} & \num{0.438} & \num{0.439} & \num{0.438} & \num{0.439} \\
-\end{talltblr}
+\begin{tabular}[t]{lccccc}
+\toprule
+  & Black & Hispanic & Unemployment & College Educated & Log(Income)\\
+\midrule
+Demographic & 0.044+ & 0.029 & 0.240 & 0.008 & -0.017\\
+ & (0.026) & (0.046) & (0.192) & (0.032) & (0.016)\\
+\midrule
+Num.Obs. & 11237 & 11237 & 11231 & 11237 & 11162\\
+R2 & 0.451 & 0.451 & 0.451 & 0.450 & 0.451\\
+R2 Adj. & 0.439 & 0.438 & 0.439 & 0.438 & 0.439\\
+\bottomrule
+\multicolumn{6}{l}{\rule{0pt}{1em}+ p $<$ 0.1, * p $<$ 0.05, ** p $<$ 0.01, *** p $<$ 0.001}\\
+\end{tabular}
 \end{table}

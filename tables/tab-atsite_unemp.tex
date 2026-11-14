@@ -1,23 +1,16 @@
 \begin{table}
 \centering
-\begin{talltblr}[         %% tabularray outer open
-entry=none,label=none,
-note{}={+ p \num{< 0.1}, * p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
-]                     %% tabularray outer close
-{                     %% tabularray inner open
-colspec={Q[]Q[]Q[]Q[]Q[]Q[]Q[]Q[]},
-hline{2}={1-8}{solid, black, 0.05em},
-hline{4}={1-8}{solid, black, 0.05em},
-hline{1}={1-8}{solid, black, 0.08em},
-hline{7}={1-8}{solid, black, 0.08em},
-column{2-8}={}{halign=c},
-column{1}={}{halign=l},
-}                     %% tabularray inner close
-& Site FE only & Bottomfeeder & Game & Catch Disposition & Avidity & Avg Catch & Mode \\
-Unemployment & \num{0.393}* & \num{0.391}* & \num{0.393}* & \num{0.422}* & \num{0.400}* & \num{0.411}* & \num{0.397}* \\
-& (\num{0.183}) & (\num{0.178}) & (\num{0.182}) & (\num{0.215}) & (\num{0.183}) & (\num{0.180}) & (\num{0.184}) \\
-Num.Obs. & \num{11231} & \num{11231} & \num{11231} & \num{7331} & \num{11170} & \num{11231} & \num{11231} \\
-R2 & \num{0.280} & \num{0.286} & \num{0.280} & \num{0.503} & \num{0.280} & \num{0.301} & \num{0.280} \\
-R2 Adj. & \num{0.265} & \num{0.270} & \num{0.265} & \num{0.487} & \num{0.264} & \num{0.285} & \num{0.264} \\
-\end{talltblr}
+\begin{tabular}[t]{lccccccc}
+\toprule
+  & Site FE only & Bottomfeeder & Game & Catch Disposition & Avidity & Avg Catch & Mode\\
+\midrule
+Unemployment & 0.393* & 0.391* & 0.393* & 0.422* & 0.400* & 0.411* & 0.397*\\
+ & (0.183) & (0.178) & (0.182) & (0.215) & (0.183) & (0.180) & (0.184)\\
+\midrule
+Num.Obs. & 11231 & 11231 & 11231 & 7331 & 11170 & 11231 & 11231\\
+R2 & 0.280 & 0.286 & 0.280 & 0.503 & 0.280 & 0.301 & 0.280\\
+R2 Adj. & 0.265 & 0.270 & 0.265 & 0.487 & 0.264 & 0.285 & 0.264\\
+\bottomrule
+\multicolumn{8}{l}{\rule{0pt}{1em}+ p $<$ 0.1, * p $<$ 0.05, ** p $<$ 0.01, *** p $<$ 0.001}\\
+\end{tabular}
 \end{table}

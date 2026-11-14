@@ -1,24 +1,17 @@
 \begin{table}
 \centering
-\begin{talltblr}[         %% tabularray outer open
-entry=none,label=none,
-note{}={+ p \num{< 0.1}, * p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
-]                     %% tabularray outer close
-{                     %% tabularray inner open
-colspec={Q[]Q[]Q[]Q[]Q[]Q[]Q[]},
-hline{2}={1-7}{solid, black, 0.05em},
-hline{4}={1-7}{solid, black, 0.05em},
-hline{1}={1-7}{solid, black, 0.08em},
-hline{8}={1-7}{solid, black, 0.08em},
-column{2-7}={}{halign=c},
-column{1}={}{halign=l},
-}                     %% tabularray inner close
-& Black & Hispanic & Unemployment & College Educated & Log(Income) & Low Income \\
-Weighted Probit & \num{0.734}*** & \num{-1.487}* & \num{4.585}** & \num{-1.001}** & \num{-0.506}*** & \num{0.021}** \\
-& (\num{0.152}) & (\num{0.610}) & (\num{1.504}) & (\num{0.305}) & (\num{0.153}) & (\num{0.007}) \\
-Num.Obs. & \num{11237} & \num{11237} & \num{11231} & \num{11237} & \num{11162} & \num{11221} \\
-R2 & \num{0.014} & \num{0.006} & \num{0.011} & \num{0.011} & \num{0.016} & \num{0.009} \\
-R2 Adj. & \num{0.014} & \num{0.006} & \num{0.011} & \num{0.010} & \num{0.016} & \num{0.008} \\
-AIC & \num{5038.7} & \num{5082.4} & \num{5062.4} & \num{5060.3} & \num{5019.1} & \num{5063.0} \\
-\end{talltblr}
+\begin{tabular}[t]{lcccccc}
+\toprule
+  & Black & Hispanic & Unemployment & College Educated & Log(Income) & Low Income\\
+\midrule
+Weighted Probit & 0.734*** & -1.487* & 4.585** & -1.001** & -0.506*** & 0.021**\\
+ & (0.152) & (0.610) & (1.504) & (0.305) & (0.153) & (0.007)\\
+\midrule
+Num.Obs. & 11237 & 11237 & 11231 & 11237 & 11162 & 11221\\
+R2 & 0.014 & 0.006 & 0.011 & 0.011 & 0.016 & 0.009\\
+R2 Adj. & 0.014 & 0.006 & 0.011 & 0.010 & 0.016 & 0.008\\
+AIC & 5038.7 & 5082.4 & 5062.4 & 5060.3 & 5019.1 & 5063.0\\
+\bottomrule
+\multicolumn{7}{l}{\rule{0pt}{1em}+ p $<$ 0.1, * p $<$ 0.05, ** p $<$ 0.01, *** p $<$ 0.001}\\
+\end{tabular}
 \end{table}
