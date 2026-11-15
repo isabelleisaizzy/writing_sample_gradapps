@@ -90,7 +90,9 @@ Parameters are calculated by maximizing log likelihood, where $c_{ij}$ is an ind
 LL_{\beta} = \sum^I_{i=1} \sum^J_{j=1} c_{ij}  * log(P_{ij})
 \end{equation}
 
-This model allows us to observe whether differential preferences and driving times exist across demographics. To see whether these differences actually explain differential exposure, I equalize site characteristics or differential WTP's and observe how much these changes shift the demographic coefficients in \eqref{eq:main}. First, I establish a baseline predicted exposure based on the angler's chosen mode, likelihood of going to each site, and LOO average site-mode exposure $\bar{y}_{jm}$:
+This model allows us to observe whether differential preferences and driving times exist across demographics. The second stage shows the effects of fixed site characteristics of utility. I regress the site ASC's $\delta_j$ from the first stage on LASSO'd site characteristics, plus any characteristics that were interacted in the first stage. 
+
+To see whether preferential differences actually explain differential exposure, I equalize site characteristics or differential WTP's and observe how much these changes shift the demographic coefficients in \eqref{eq:main}. First, I establish a baseline predicted exposure based on the angler's chosen mode, likelihood of going to each site, and LOO average site-mode exposure $\bar{y}_{jm}$:
 
 \begin{equation}
 \label{eq:predicted_exposure}
@@ -131,42 +133,21 @@ income.
 
 \subsection{At-Site Behavior Theories}\label{sec:method-at-site}
 
-Testing the at-site theories is much simpler and follows the same logic as testing for the racial income
-inequality thesis: I simply add the relevant variable to the main regression and observe how the demographic
-coefficients react. To ensure only at-site behavior is reflected in the regression, I include site fixed
-effects. For instance, to test whether differences in catch disposition explains demographic differences in
-fish pollution exposure, I would compare the original model plus site fixed effects~\eqref{eq:site-fe}
+One may suspect that demographic differences onsite may contribute to pollution disparities. Tested possibilities include differential species, consumption, and fishing mode preferences as well as differences in fishing avidity (how often one goes fishing). To disentangle these, I perform a Gelbach decomposition. I include site fixed effects across the decomposition to isolate within-site variation.
+
+More precisely, the base specification is \eqref{eq:site-fe}, regressing exposure on one demographic with site fixed effects. I add candidate mechanisms $M_1...M_k$ (these are the differential preferences and avidity):
 
 \begin{equation}
-\label{eq:site-fe-b}
-Y_i = \beta_0 + \beta_1\,d_z + \var{site}_j + \epsilon_i
+\label{eq:site-fe-withcontrols}
+Y_{ij} = \beta_0 + \beta_d^f\,d_z + \delta_j + \sum^L_{k=1}\theta_kM_{ki} +u_i
 \end{equation}
 
-\noindent to the same regression with catch disposition:
+The change in unemployment coefficients before and after adding mechanisms decomposes as:
 
 \begin{equation}
-\label{eq:catch-disposition}
-Y_i = \beta_0 + \beta_1\,\var{demographic}_z + \var{site}_s + \beta_2\,\var{catchdisposition} + \epsilon_i
+\label{eq:gelbach-decomp}
+\beta_d-\beta_d^f=\sum^K_{k=1}\hat{\pi}_k\hat{\theta}_k
 \end{equation}
 
-\noindent The same procedure works for testing the fishing mode, number of fish, and the bottomfeeder/game theories.
+where $\hat{\pi}_k$ represents the coefficient on demographic $d_z$ from regressing mechanism $M_k$ on $d$ and $\delta_j$. Each term in the summation represents the fraction of the exposure disparity accounted for by mechanism $k$. The Gelbach decomposition is independent of the order of mechanisms added. Standard errors are clustered by zip.  
 
-At-site advisory compliance merits a slightly more thorough note. I test this by limiting the sample to
-anglers who catch a fish with a serious advisory and running regression~\eqref{eq:main} for each demographic.
-For instance, if the coefficient on Hispanic is positive and significant in the Hispanic regression, this
-indicates that anglers from highly Hispanic zip codes who catch a fish with a serious advisory are more likely
-to eat it than anglers from non-Hispanic zip codes.
-
-I also test the analogous theory to at-site advisory compliance, which is that certain demographics may,
-through their fishing methodology, may be more likely to catch fish with serious advisories even when at the
-same site. I use the following regression to examine that theory:
-
-\begin{equation}
-\label{eq:caught}
-Z_i = \beta_0 + \beta_1\,\var{demographic}_z + \var{site}_s + \epsilon_i
-\end{equation}
-
-\noindent where $Z_i$ is the probability an angler will catch a fish with a serious advisory, rather than the
-probability an angler will consume a fish with a serious advisory. If the demographic coefficients in this
-regression are positive and significant, that would indicate that the demographic in question is more likely
-to catch fish with a serious advisory even when comparing anglers at the same site.

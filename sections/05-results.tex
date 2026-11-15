@@ -66,44 +66,17 @@ I begin with exploring the explanatory power of site choice and related mechanis
 
 Table~\ref{tab:site-fe} reports how much of fishing exposure is explained by site choice by adding site fixed effects. The “Added Site FE” row specifically compares anglers who go to the same fishing site by adding site fixed effects. (The “No Site FE” row shows the main regression results from Table~\ref{tab:main-results}, regression equation~\eqref{eq:main}). Site choice explains a substantive fraction of all disparities, suggesting that disparities are rooted in where people go fishing. The Hispanic, college education, and income disparities in particular are over 80\% explained by site choice, whereas the Black and unemployment disparities persist even when comparing anglers at the same sites. 
 
-\input{tables/tab-site-fixed-effects}
+\input{tables/tab-site-fixed-effects}\label{tab:site-fixed-effects}
 
 However, it is unclear what exactly about site choice drives differential exposure. I test four hypotheses: residential sorting (do minorities sort towards living near polluted sites?), differential WTP to avoid exposure (do minorites drive less to avoid pollution?), homophily-based sorting (do anglers avoid heavily-minority fishing sites, which are more polluted?), and other differential preferences (do minorities weight landing and shore fishing quality more in choosing sites, which correlates with site pollution)? 
 
-\input{tables/tab-mode_preference_firststage}
-The first-stage results address whether demographics differ substantially across these variables; these appear in Table~\ref{tab:mode_preference_firststage} , which reports results from ~\eqref{eq:first_stage}. As would be expected, driving time is highly significant and negative in predicting site choice; further sites are less likely to be selected. Advisory interactions are null; there appear to be no differences in WTP to avoid advisories in this context. Homophily is highly associated with site choice, replicating \textcite{backstrom2023}'s results that anglers avoid sites whose average visitor home zips are more Hispanic or Black than their own home zip's. In addition, anglers also avoid sites whose visitors come from less college-educated zipcodes. Finally, highly Hispanic and high-median logged income zipcode anglers are willing to drive longer for sites with higher landings, perhaps reflecting better access to information. 
+\input{tables/tab-mode_preference_firststage}\label{tab:mode_preference_firststage}
+The first-stage results address whether demographics differ substantially across these variables; these appear in Table~\ref{tab:mode_preference_firststage} , which reports results from ~\eqref{eq:first_stage}. As would be expected, driving time is highly significant and negative in predicting site choice; further sites are less likely to be selected. Advisory interactions are null; there appear to be no differences in WTP to avoid advisories in this context. Homophily is highly associated with site choice, replicating \textcite{backstrom2023}'s results that anglers avoid sites whose average visitor home zips are more Hispanic or Black than their own home zip's. In addition, anglers also avoid sites whose visitors come from less college-educated zipcodes. Finally, highly Hispanic and high-median-logged-income-zipcode anglers are willing to drive longer for sites with higher landings, perhaps reflecting better access to information. 
 
-To see whether these differential preferences and driving times explain differential exposure, I rerun the site choice model with these preferences equalized. 
+\input{tables/tab-expected_exposure_regressions}
+To see whether these differences in preferences and driving times explain differential exposure, I recompute site-angler probabilities with these differences equalized, calculate predicted exposure based on these new probabilities, and regress predicted exposure on demographics. Results appear in Table~\ref{tab}. The headline response is in homophily preferences, elimination of which reduces all disparities by about half or more although all coefficients remain significant.  Equalizing distance such that each site is equally far for all anglers minimally explains disparities if not masks them. Eliminating demographic spread in shore-landing response marginally explains disparities, while eliminating differential WTP to avoid advisories is inconsequential. I additionally equalized mode-specific amenities; however these results do not shift disparities, indicating demographic differences in fishing mode does not explain site-based pollution disparities. 
+
 (see Appendix~\ref{app:site-choice} for site characteristic summary statistics).
-
-
-On the other hand, anglers from highly Hispanic, college educated, or high-income zip codes are more willing
-to drive to avoid advisories; an angler from a 100\% Hispanic or college educated zip code would drive 3
-minutes longer to avoid an additional advisory than an angler from a 0\% Hispanic or college educated zip
-code. In all, the demographics that are less exposed, (Hispanic, college educated, and high-income) were all
-willing to drive more to avoid additional advisories, while the demographics who were more exposed were
-willing to drive less. However, it should be noted that this does not translate directly to causing exposure
-differences; recall that site choice only explains Hispanic, college education, and income disparities.
-Additionally, we are missing distance from sites as a potential explanation for exposure differences; one
-theory could be that anglers from highly college educated zip codes near University of Maryland where the
-sites are all very safe, and that’s why they are less exposed.
-
-For context, I include a map of the sites color-coded by the number of advisories they have. This map
-illustrates that the number of advisory a site has is distributed from 0-23; it may be more practical to
-interpret the above results in terms of how much more time a certain demographic will drive to avoid 5
-additional advisories rather than 1. That is, an angler from a 0\% Black zip code is willing to drive a little
-under 7 minutes more than an angler from a 100\% Black zip code to avoid an additional 5 advisories, an angler
-from a 0\% unemployed zip code is willing to drive 5 minutes longer than an angler from a 10\% unemployed home
-zip code, an angler from a 100\% Hispanic or college educated zip code would drive 15 minutes longer to avoid
-an additional 5 advisories than an angler from a 0\% Hispanic or college educated zip code.
-
-The map also shows, however, that in many areas being willing to drive 15 minutes longer doesn’t count for
-much. For example, if you live in Dahlgren, Virginia, where sites have 10-15 advisories, you have to drive an
-hour and ten minutes to get to Heathsville, Virginia, where sites have 5-10 advisories. Conversely, if an
-angler lives in Maryland east of the Chesapeake, it’s just about impossible for them to get to a site with more than 5 advisories no matter how apathetic they might be
-towards fishing pollution. In other words, willingness to drive to avoid advisories probably helps decrease
-one’s exposure to fish pollution, but in many places, no zip code demographic is willing to drive long enough
-to get to a site with a substantively different number of advisories.
 
 \begin{figure}[htbp]
 \centering
@@ -112,19 +85,14 @@ to get to a site with a substantively different number of advisories.
 \label{fig:map-advisories}
 \end{figure}
 
+\subsection{Racial Income Inequality Thesis}
+\input{tables/tab-economic-controls}
 
-Table~\ref{tab:econ-controls} examines the racial income inequality thesis by comparing a regression with only racial/ethnic demographic variables to a regression with both racial/ethnic demographics and economic controls. This addition only very slightly decreases the coefficient on the Black and Hispanic variables; the economic variables explain less than 11\% of the disparity, and both variables maintain at least marginal significance when adding controls. And in fact, only unemployment out of the economic variables has significance. Thus Table~\ref{tab:econ-controls} provides evidence against the income inequality thesis. 
-
+Table~\ref{tab:econ-controls} examines the racial income inequality thesis by comparing a regression with only racial/ethnic demographic variables to a regression with both racial/ethnic demographics and economic controls. This addition only very slightly decreases the coefficient on the Black and Hispanic variables; the economic variables explain less than 11\% of the disparity, and both variables maintain at least marginal significance when adding controls. And in fact, only unemployment out of the economic variables has significance. Thus Table~\ref{tab:econ-controls} indicates that racial disparities in exposure to environmental hazards do not solely operate through economic channels. 
 
 \subsection{At-Site Behavior Theories}\label{sec:results-at-site}
 
-Thus part of the explanation for differences in exposure lies in site choice; but Table~\ref{tab:site-fe}
-showed that even when comparing anglers at the same fishing site, anglers from highly Black, Hispanic, or
-unemployed zip codes were still more exposed than their nonblack, non-Hispanic, highly employed home zip code
-counterparts. Next, I explore whether these disparities are explained by at-site behavior: what species
-anglers are trying to catch, how much of their catch they eat, etc. Table~\ref{tab:at-site-black} shows how
-the coefficient on percent home zip code Black changes upon adding a different at-site control to the
-regression. Each control is given as the name of the column. “Bottomfeeder” refers to the angler’s desired
+Thus part of the explanation for differences in exposure lies in site choice; but Table~\ref{tab:site-fe} showed that even when comparing anglers at the same fishing site, anglers from highly Black or unemployed zip codes were still more exposed than their nonblack, employed zipcode counterparts. Next, I explore whether these disparities are explained by at-site behavior: what species anglers are trying to catch, how much of their catch they eat, etc. Table~\ref{tab:at-site-black} shows how the coefficient on percent home zip code Black changes upon adding a different at-site control to the regression. Each control is given as the name of the column. “Bottomfeeder” refers to the angler’s desired
 species being a bottomfeeder species, “Game” refers to the angler’s desired species being a game species,
 “Catch Disposition” refers to the proportion of the angler’s catch that they ate, “Avidity” refers to how
 often they go fishing, “Catch” refers to how many fish were caught, and “Mode” refers to fishing from dock or
