@@ -1,49 +1,27 @@
 % latex table generated in R 4.6.0 by xtable 1.8-8 package
-% Fri Nov 13 12:50:21 2026
+% Sun Nov 15 12:10:18 2026
 \begin{table}[ht]
 \centering
+\small\singlespacing
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lllll}
   \hline
 Term & OLS & OLS (corrected SE) & FGLS & Driving Minutes \\ 
   \hline
-\textit{Panel A: hand-picked specification} &  &  &  &  \\ 
-  Number of Advisories & 0.092*** & 0.092*** & 0.053** & 1.128** \\ 
-   & (0.024) & (0.026) & (0.025) &  \\ 
-  Retail Bait & 0.338 & 0.338 & 0.053 & 1.137 \\ 
-   & (0.348) & (0.362) & (0.359) &  \\ 
-  Number of Ramps & -0.007 & -0.007 & 0.035 & 0.759 \\ 
-   & (0.080) & (0.081) & (0.081) &  \\ 
-  Expected Catch Rate & 0.019 & 0.019 & 0.012 & 0.261 \\ 
-   & (0.019) & (0.021) & (0.021) &  \\ 
-  Constant & 1.929*** & 1.929** & 1.726* & -- \\ 
-   & (0.232) & (0.896) & (0.883) &  \\ 
-  \textit{Panel B: lasso-selected specification} &  &  &  &  \\ 
-  Number of Advisories & 0.074*** & 0.074*** & 0.047** & 1.004** \\ 
-   & (0.022) & (0.024) & (0.024) &  \\ 
-  Shore Fishery Available & 0.151 & 0.151 & 0.212 & 4.556 \\ 
-   & (0.318) & (0.331) & (0.329) &  \\ 
-  Boat Fishery Available & -1.229*** & -1.229** & -0.702 & -15.081 \\ 
-   & (0.458) & (0.496) & (0.488) &  \\ 
-  Shore Fishing Pressure & 1.842*** & 1.842*** & 1.246* & 26.756* \\ 
-   & (0.589) & (0.673) & (0.664) &  \\ 
-  Boat Fishing Pressure & 1.502*** & 1.502*** & 0.667 & 14.311 \\ 
-   & (0.354) & (0.453) & (0.433) &  \\ 
-  Shore Expected Landings & -0.049 & -0.049 & -0.033 & -0.716 \\ 
-   & (0.042) & (0.055) & (0.053) &  \\ 
-  Boat Expected Landings & 0.061* & 0.061 & 0.044 & 0.943 \\ 
-   & (0.036) & (0.040) & (0.039) &  \\ 
-  Constant & 2.128*** & 2.128** & 1.995** & -- \\ 
-   & (0.501) & (1.013) & (0.999) &  \\ 
-   \hline \multicolumn{5}{l}{\footnotesize Sites (free ASCs): 240. Base site 24111666 normalized to 0 and excluded.} \\
-\multicolumn{5}{l}{\footnotesize $\widehat{\sigma}^2_{\xi}$ = 4.728 (Panel A), 4.127 (Panel B); mean first-stage sampling variance = 1.135.} \\
-\multicolumn{5}{l}{\footnotesize Columns 2--3 use the first-stage ASC covariance (ZIP-clustered).} \\
-\multicolumn{5}{l}{\footnotesize Panel B selects from 27 penalized site characteristics by lasso ($\lambda_{\min}$ = 0.0963, 10-fold CV, errors whitened by $\Psi^{-1/2}$);} \\
-\multicolumn{5}{l}{\footnotesize 7 terms are forced in unpenalized (the advisory count and the six mode-specific attributes).} \\
-\multicolumn{5}{l}{\footnotesize Coefficients are refit in raw units, not shrunk.} \\
-\multicolumn{5}{l}{\footnotesize Standard errors on \emph{selected} controls are conditional on selection and are descriptive only.} \\
-\multicolumn{5}{l}{\footnotesize Driving minutes = FGLS coefficient $/$ 0.047, the first-stage travel-time coefficient. Point conversion only:} \\
-\multicolumn{5}{l}{\footnotesize it carries no standard error, so its stars are inherited from the FGLS column.} \\
-\multicolumn{5}{l}{\footnotesize * p$<$0.1; ** p$<$0.05; *** p$<$0.01} \\
+Number of Advisories & 0.074*** & 0.074*** & 0.045* & 0.966* \\ 
+   & (0.023) & (0.025) & (0.024) &  \\ 
+  Boat Slips & -0.002 & -0.002 & -0.002 & -0.047 \\ 
+   & (0.002) & (0.002) & (0.002) &  \\ 
+  Charter Boats Using Site & -0.067 & -0.067 & -0.080 & -1.725 \\ 
+   & (0.062) & (0.064) & (0.064) &  \\ 
+  Boat Maintenance/Repair & -0.918** & -0.918** & -0.658 & -14.183 \\ 
+   & (0.429) & (0.447) & (0.445) &  \\ 
+  Fishing Affected by Tide & -1.146*** & -1.146*** & -0.546* & -11.772* \\ 
+   & (0.284) & (0.327) & (0.311) &  \\ 
+  Constant & 3.026*** & 3.026*** & 2.419*** & -- \\ 
+   & (0.230) & (0.876) & (0.859) &  \\ 
+   \hline \multicolumn{5}{p{0.95\textwidth}}{\footnotesize Sites (free ASCs): 240. Base site 24111666 normalized to 0 and excluded. $\widehat{\sigma}^2_{\xi}$ = 4.450; mean first-stage sampling variance = 1.085. Columns 2--3 use the first-stage ASC covariance (ZIP-clustered). Selects from 30 site characteristics by lasso ($\lambda_{\min}$ = 0.105, 10-fold CV, errors whitened by $\Psi^{-1/2}$). \emph{No term is forced in}: every candidate is penalized, including the advisory count, and the constant is unpenalized only because it absorbs the ASC normalization. No fishing-pressure measure is a candidate: pressure is an outcome of site choice as much as an input to it, so the selected controls are site attributes that are pre-determined with respect to where anglers go. The first-stage model is unaffected and still prices mode-specific pressure. Coefficients are refit in raw units, not shrunk. Every standard error is conditional on the selection event and is descriptive only. Driving minutes = FGLS coefficient $/$ 0.046, the first-stage travel-time coefficient; a point conversion only, carrying no standard error, so its stars are inherited from the FGLS column. * p$<$0.1; ** p$<$0.05; *** p$<$0.01} \\
  \hline
 \end{tabular}
+\end{adjustbox}
 \end{table}
