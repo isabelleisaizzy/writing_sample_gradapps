@@ -23,6 +23,10 @@
 \usepackage{longtable}
 \usepackage{array}
 \usepackage{adjustbox}
+% sidewaystable, for the counterfactual-scenario table.  Eleven columns of
+% regression output do not fit a 6in portrait block: upright it has to be scaled
+% to 66% (about 6.6pt type) to fit, against 93% turned sideways.
+\usepackage{rotating}
 \usepackage[table]{xcolor}          % loads colortbl (\cellcolor)
 \usepackage{caption}
 \captionsetup{labelsep=colon}
