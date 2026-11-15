@@ -70,34 +70,13 @@ Table~\ref{tab:site-fe} reports how much of fishing exposure is explained by sit
 
 However, it is unclear what exactly about site choice drives differential exposure. I test four hypotheses: residential sorting (do minorities sort towards more polluted areas?), differential WTP to avoid exposure (do minorites drive less to avoid pollution?), homophily-based sorting (do anglers avoid heavily-minority fishing sites, which are also more polluted?), and other differential preferences (do minorities weight landing and shore fishing quality more in choosing sites, which correlates with site pollution)? 
 
-The first-stage results address whether demographics differ substantially across these variables; these appear in Table~\ref{tab:mode_preference_firststage}. 
-\input{tables/tab-mode_preference_firststage}, which reports results from ~\eqref{eq:first_stage}. 
+\input{tables/tab-mode_preference_firststage}
+The first-stage results address whether demographics differ substantially across these variables; these appear in Table~\ref{tab:mode_preference_firststage} , which reports results from ~\eqref{eq:first_stage}. As would be expected, driving time is highly significant and negative in predicting site choice; further sites are less likely to be selected. Advisory interactions are null; there appear to be no differences in WTP to avoid advisories in this context. Homophily is highly associated with site choice, replicating \textcite{backstrom2023}'s results that anglers avoid sites whose average visitor home zips are more Hispanic or Black than their own home zip's. In addition, anglers also avoid sites whose visitors come from less college-educated zipcodes. Finally, highly Hispanic and high-median logged income zipcode anglers are willing to drive longer for sites with higher landings, perhaps reflecting better access to information. 
+
 
 (see Appendix~\ref{app:site-choice} for site characteristic summary statistics).
 
-As would be expected, driving time between home zip and fishing site, number of serious advisories placed on a
-site, and catch rate (average number of fish caught at a site) are all highly significant in determining site
-choice. Other important factors include the presence of tackle shops, retail bait, and boat launching ramps.
-To contextualize the coefficients, we can divide them by the driving time coefficient to get how many minutes
-an average angler would drive for a certain site characteristic. This means an average angler drives about 10
-minutes to avoid a site with an additional 5 advisories on it, 3 minutes to get to a site with an additional
-ramp, 17 minutes to get to a site with a catch rate increase of 1, and 16 minutes to get to a site that offers
-retail bait. (For context, the max number of advisories at a site is 23.) I also include an advisory
-interaction with Virginia, since advisory systems vary between Virginia and Maryland. These results I mainly
-include to provide context for Table~\ref{tab:advisory-interactions}, which displays the results for after
-interacting number of advisories with demographic characteristics and controlling for the other site-level
-characteristics (see equation~\ref{eq:utility-interaction} under methodology).
-
 \input{tables/tab-advisory-interactions}
-
-I find that anglers from higher percentage Black and unemployed zip codes are significantly less willing to
-drive to avoid an advisory (as indicated by their positive coefficients). An angler from a 0\% Black zip code
-is willing to drive a little over a minute more than an angler from a 100\% Black zip code to avoid an
-additional advisory, while an angler from a 0\% unemployed zip code is willing to drive one minute longer than
-an angler from a 10\% unemployed home zip code. Recall from the summary statistics that anglers from high
-density Black zip codes on average drive five minutes longer than anglers from other demographic zip codes; it
-is possible that anglers from higher percentage Black zip codes are less willing to drive to avoid advisories
-because they are already driving more in general.
 
 On the other hand, anglers from highly Hispanic, college educated, or high-income zip codes are more willing
 to drive to avoid advisories; an angler from a 100\% Hispanic or college educated zip code would drive 3
