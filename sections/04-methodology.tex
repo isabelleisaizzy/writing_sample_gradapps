@@ -90,6 +90,19 @@ Parameters are calculated by maximizing log likelihood, where $c_{ij}$ is an ind
 LL_{\beta} = \sum^I_{i=1} \sum^J_{j=1} c_{ij}  * log(P_{ij})
 \end{equation}
 
+This model allows us to observe whether differential preferences and driving times exist across demographics. To see whether these differences actually explain differential exposure, I equalize site characteristics or differential WTP's and observe how much these changes shift the demographic coefficients in \eqref{eq:main}. First, I establish a baseline predicted exposure based on the angler's chosen mode, likelihood of going to each site, and LOO average site-mode exposure $\bar{y}_{jm}$:
+
+\begin{equation}
+\label{eq:predicted_exposure}
+\hat{Y}_{ij} = \sum^J_{j=1} P_{ij}*\bar{y}_{jm}
+\end{equation} 
+
+I then re-estimate the main regression \eqref{eq:main} on $\hat{Y}_{ij}$ to find site- and mode-predicted differential exposure across demographics. This yields the baseline demographic exposure coefficients that the remaining results will compare to. 
+
+Then one-at-a-time, I equalize some specific first-stage variable across sites or demographics to see how much is explained by said variable. For instance, to test whether homophily explains differential exposure, I consider a setting in which anglers do not have homophilic preferences by setting all homophily coefficients to zero. I similarly set differential WTP to avoid advisories and differential response to shore landing coefficients to zero to test whether these preference differences explain exposure differences. For analyzing whether driving times explains exposure differences, I set all times to the average driving time for all site-zip pairings.
+
+I then recompute probabilities for all site-angler pairs using the coefficients from the first stage model and my equalized coefficient in \eqref{eq:probability}. I predict angler $i$'s exposure using the new probabilities in \eqref{eq:predicted_exposure}. Finally, I run the main demographic regression \eqref{eq:main} on the new predicted exposures and compare its demographic coefficients to the baseline demographic coefficients. This procedure isolates the contribution of each variable to explaining variation in exposure levels across demographics. 
+
 \subsection{Racial Income Inequality Theory}\label{sec:method-income}
 
 Examining the racial income inequality thesis is relatively straightforward: adding economic demographic variables to a simple regression with only racial/ethnic variables would control for economic factors. If said thesis is correct, the coefficients on racial demographics in the regression 
