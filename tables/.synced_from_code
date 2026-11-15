@@ -21,6 +21,7 @@ tab-homophily_results.tex
 tab-income_bodies.tex
 tab-advisory-interactions.tex
 tab-interxn_results_UNCENTERED.tex
+tab-logit_coefs.tex
 tab-logit_results.tex
 tab-md_1.tex
 tab-md_3.tex
@@ -36,15 +37,18 @@ tab-murdock_second_stage.tex
 tab-murdock_second_stage_log.tex
 tab-no_site_fe_specs_UNCENTERED.tex
 tab-one_results.tex
+tab-probit_coefs.tex
 tab-probit_results.tex
 tab-economic-controls.tex
 tab-site_choice_asc_winner.tex
 tab-site_choice_asc_winner_UNCENTERED.tex
+tab-site-fixed-effects.tex
 tab-site_regs.tex
 tabA-site-characteristics-summary.tex
 tab-site-characteristics.tex
 tab-preferred-species.tex
 tab-summary_site_chars.tex
+tab-unweighted-probit-logit.tex
 tab-three_results.tex
 tab-topten_species.tex
 tab-travel_cost.tex
@@ -56,6 +60,8 @@ tab-va_5.tex
 tab-va_8.tex
 tab-va_half.tex
 tab-va_results.tex
+tab-weighted_logit_coefs.tex
 tab-weighted_logit_results.tex
+tab-weighted_probit_coefs.tex
 tab-weighted_probit_results.tex
 tab-zero_results.tex

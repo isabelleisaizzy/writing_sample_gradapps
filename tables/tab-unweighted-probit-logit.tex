@@ -1,31 +1,41 @@
-% Table 6
 \begin{table}[htbp]
 \centering
-\caption{Unweighted Linear, Probit, and Logit Results}
-\label{tab:robust-models}
-\footnotesize\singlespacing
+\caption{Linear, Probit and Logit Estimates of Advisory Exposure}
+\label{tab:unweighted-probit-logit}
+\small\singlespacing
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lcccccc}
+\begin{tabular}[t]{lcccccc}
 \toprule
- & Black & Hispanic & Unemployed & College Educated & Log(Income) & low-income \\
+  & Black & Hispanic & Unemployment & College Educated & Log(Income) & Low Income\\
 \midrule
-Weighted Linear & 0.091*** & $-$0.126** & 0.632** & $-$0.107** & $-$0.060** & 0.003* \\
- & (0.024) & (0.046) & (0.243) & (0.035) & (0.018) & (0.001) \\
-R2 Adj. & 0.007 & 0.002 & 0.005 & 0.004 & 0.007 & 0.004 \\
-\addlinespace[2pt]
-Unweighted Linear & 0.092*** & $-$0.061*** & 0.451*** & $-$0.076*** & $-$0.060*** & 0.003*** \\
- & (0.010) & (0.017) & (0.091) & (0.012) & (0.006) & (0.000) \\
-R2 Adj. & 0.009 & 0.000 & 0.004 & 0.003 & 0.010 & 0.005 \\
-\addlinespace[2pt]
-Unweighted Probit & 0.079*** & $-$0.076** & 0.330*** & $-$0.082*** & $-$0.001*** & 0.002*** \\
- & (0.008) & (0.029) & (0.059) & (0.014) & (0.000) & (0.000) \\
-AIC & 3743.1 & 3824.7 & 3795.5 & 3793.5 & 3685.7 & 3766.1 \\
-\addlinespace[2pt]
-Unweighted Logit & 0.073*** & $-$0.076* & 0.305*** & $-$0.085*** & $-$0.001*** & 0.002*** \\
- & (0.008) & (0.030) & (0.056) & (0.014) & (0.000) & (0.000) \\
-AIC & 3748.8 & 3825.0 & 3799.6 & 3792.7 & 3686.7 & 3768.2 \\
+\addlinespace[0.5em]
+\multicolumn{7}{l}{\textit{Weighted OLS}}\\
+\midrule \hspace{1em}Demographic Variable & 0.091*** & -0.126** & 0.632** & -0.107** & -0.060** & 0.003*\\
+\hspace{1em} & (0.024) & (0.046) & (0.243) & (0.035) & (0.018) & (0.001)\\
+\addlinespace[0.5em]
+\multicolumn{7}{l}{\textit{Unweighted OLS}}\\
+\midrule \hspace{1em}Demographic Variable & 0.092*** & -0.061*** & 0.451*** & -0.076*** & -0.060*** & 0.003***\\
+\hspace{1em} & (0.010) & (0.017) & (0.091) & (0.012) & (0.006) & (0.000)\\
+\addlinespace[0.5em]
+\multicolumn{7}{l}{\textit{Probit (AME)}}\\
+\midrule \hspace{1em}Demographic Variable & 0.079*** & -0.076** & 0.330*** & -0.082*** & -0.059*** & 0.002***\\
+\hspace{1em} & (0.008) & (0.029) & (0.059) & (0.014) & (0.006) & (0.000)\\
+\addlinespace[0.5em]
+\multicolumn{7}{l}{\textit{Weighted Probit (AME)}}\\
+\midrule \hspace{1em}Demographic Variable & 0.086*** & -0.176* & 0.541** & -0.118** & -0.060*** & 0.002**\\
+\hspace{1em} & (0.020) & (0.083) & (0.187) & (0.041) & (0.018) & (0.001)\\
+\addlinespace[0.5em]
+\multicolumn{7}{l}{\textit{Logit (AME)}}\\
+\midrule \hspace{1em}Demographic Variable & 0.073*** & -0.076* & 0.305*** & -0.085*** & -0.058*** & 0.002***\\
+\hspace{1em} & (0.008) & (0.030) & (0.056) & (0.014) & (0.006) & (0.000)\\
+\addlinespace[0.5em]
+\multicolumn{7}{l}{\textit{Weighted Logit (AME)}}\\
+\midrule \hspace{1em}Demographic Variable & 0.079*** & -0.183* & 0.497** & -0.119** & -0.059** & 0.002**\\
+\hspace{1em} & (0.019) & (0.090) & (0.168) & (0.042) & (0.018) & (0.001)\\
+\addlinespace[0.5em]
+Num.Obs. & 11237 & 11237 & 11231 & 11237 & 11162 & 11221\\
 \bottomrule
+\multicolumn{7}{l}{\rule{0pt}{1em}+ p $<$ 0.1, * p $<$ 0.05, ** p $<$ 0.01, *** p $<$ 0.001}\\
 \end{tabular}
 \end{adjustbox}
-\tablenote{\signote}
 \end{table}
