@@ -12,11 +12,11 @@ to identify any demographic level discrepancies in exposure to polluted fish:
 
 \begin{equation}
 \label{eq:main}
-Y_i = \beta_0 + \beta_1\,\var{demographic}_z + \alpha_i
+Y_i = \beta_0 + \beta_1\,d_z + \epsilon_i
 \end{equation}
 
 \noindent where $Y_i$ indicates whether the interviewed angler took home a fish with an advisory level at least as
-serious as “do not eat more than twice a month,” and $\var{demographic}_z$ represents the percentage of the
+serious as “do not eat more than twice a month,” and $d_z$ represents the percentage of the
 angler’s home zip code that is that demographic. Note that taking a fish home is taken as a proxy for
 consuming the fish for the purpose of this paper. The main regression uses weights in following with
 \textcite{backstrom2023}, which also uses the NOAA dataset to answer demographic questions about angling.
@@ -64,7 +64,7 @@ To examine whether these demographic disparities are explained by site choice, I
 
 \begin{equation}
 \label{eq:site-fe}
-Y_i = \beta_0 + \beta_1\,\var{demographic}_z + \var{site}_s + \alpha_i
+Y_i = \beta_0 + \beta_1\,d_z + \var{site}_s + \alpha_i
 \end{equation}
 
 Then, I use a conditional logit site choice model; these models predict what choice will be made from a finite list of options, and they assume that utility can be estimated linearly based on characteristics of the choice-maker and of the choice. This section explores whether pollution disparities are explained by residential sorting, differential preferences, homophily-based sorting, differential WTP to avoid pollution, and other differential preferences. Following \textcite{murdock2006}, I use a 2-stage model to remove confounding from unobserved site characteristics. Probability that angler $i$ picks site $j$ is modelled as
@@ -82,36 +82,31 @@ where $d_i$ refers to angler $i$'s home zip code demographics: percent Hispanic,
 
 $h_ij$ refers to the dissimilarity in demographics between site $j$ and home zipcode of angler $i$, addressing whether disparities can be explained by homophilic preferences. In following with \textcite{backstrom2023}'s preferred specification, I measure homophilic distance as the positive differences in percentage Black/Hispanic between site and home zipcode, literally $max(Site_{Black} - Home_{Black},0)$, thus assuming site percentage Black only matters if it is greater than an angler's home zip percentage Black. Departing from \textcite{backstrom2023} by using averaged site \textit{visitor} home zipcode demographics, rather than the site zipcode demographics. This is a more direct measure of angler demographics at the site, and indeed, homophily effects are consistently stronger using visitor home zipcode rather than site zipcode demographics. The AIC-minimized specification calculated college-educated-based homophily over income-based  homophily. 
 
-$l_{js}$ represents expected landing for shore anglers at site $j$; expected landing for boat anglers is excluded since it does not explain site choice. In accordance, $\beta_{l}$ represents the differential WTP of different demographics for higher landings. The AIC-minimized specification chose income over college education for interaction with expected landing. 
-
-Finally, $m_{ij}$ refers to mode-specific site characteristics interacted with angler mode, such as shore fishing expected landing. 
+$l_{js}$ represents expected landing for shore anglers at site $j$; expected landing for boat anglers is excluded since it does not explain site choice. In accordance, $\beta_{l}$ represents the differential WTP of different demographics for higher landings. The AIC-minimized specification chose income over college education for interaction with expected landing. Finally, $m_{ij}$ refers to mode-specific site characteristics interacted with angler mode, such as shore fishing expected landing. 
 
 Parameters are calculated by maximizing log likelihood, where $c_{ij}$ is an indicator of if angler $i$ chooses site $j$: 
 \begin{equation}
 \label{eq:log_likelihood}
-LL_{\beta} = \sum^I_{i=1} \sum^J_{j=1} c_{ij}  * log(P_{ij}
+LL_{\beta} = \sum^I_{i=1} \sum^J_{j=1} c_{ij}  * log(P_{ij})
 \end{equation}
 
 \subsection{Racial Income Inequality Theory}\label{sec:method-income}
 
-Examining the racial income inequality thesis is relatively straightforward: adding economic demographic
-variables to a simple regression with only racial/ethnic variables would control for economic factors. If said
-thesis is correct, the coefficients on racial demographics in the regression 
+Examining the racial income inequality thesis is relatively straightforward: adding economic demographic variables to a simple regression with only racial/ethnic variables would control for economic factors. If said thesis is correct, the coefficients on racial demographics in the regression 
 
 \begin{equation}
 \label{eq:race}
-Y_i = \beta_0 + \beta_1\,\var{Black}_z + \beta_2\,\var{Hispanic}_z + \alpha_i
+Y_i = \beta_0 + \beta_1\,\var{Black}_z + \beta_2\,\var{Hispanic}_z + \epsilon_i
 \end{equation}
 
 \noindent where $\var{Black}_z$ represents angler $i$’s home zip code percentage Black and $\var{Hispanic}_z$ represents
-angler $i$’s home zip code percentage Hispanic, should become insignificant when adding for economic variables
-in the following regression:
+angler $i$’s home zip code percentage Hispanic, should collapse when adding for economic variables in the following regression:
 
 \begin{equation}
 \label{eq:econ}
 \begin{split}
 Y_i ={}& \beta_0 + \beta_1\,\var{Black}_z + \beta_2\,\var{Hispanic}_z + \beta_3\,\var{income}_z \\
-& + \beta_4\,\var{unemployment}_z + \beta_5\,\var{college}_z + \alpha_i
+& + \beta_4\,\var{unemployment}_z + \beta_5\,\var{college}_z + \epsilon_i
 \end{split}
 \end{equation}
 
@@ -131,14 +126,14 @@ fish pollution exposure, I would compare the original model plus site fixed effe
 
 \begin{equation}
 \label{eq:site-fe-b}
-Y_i = \beta_0 + \beta_1\,\var{demographic}_z + \var{site}_s + \alpha_i
+Y_i = \beta_0 + \beta_1\,d_z + \var{site}_j + \epsilon_i
 \end{equation}
 
 \noindent to the same regression with catch disposition:
 
 \begin{equation}
 \label{eq:catch-disposition}
-Y_i = \beta_0 + \beta_1\,\var{demographic}_z + \var{site}_s + \beta_2\,\var{catchdisposition} + \alpha_i
+Y_i = \beta_0 + \beta_1\,\var{demographic}_z + \var{site}_s + \beta_2\,\var{catchdisposition} + \epsilon_i
 \end{equation}
 
 \noindent The same procedure works for testing the fishing mode, number of fish, and the bottomfeeder/game theories.
@@ -155,7 +150,7 @@ same site. I use the following regression to examine that theory:
 
 \begin{equation}
 \label{eq:caught}
-Z_i = \beta_0 + \beta_1\,\var{demographic}_z + \var{site}_s + \alpha_i
+Z_i = \beta_0 + \beta_1\,\var{demographic}_z + \var{site}_s + \epsilon_i
 \end{equation}
 
 \noindent where $Z_i$ is the probability an angler will catch a fish with a serious advisory, rather than the
