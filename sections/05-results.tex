@@ -64,17 +64,20 @@ I begin with exploring the explanatory power of site choice and related mechanis
 
 \subsection{Site Choice Theories}\label{sec:results-site-choice}
 
-Table~\ref{tab:site-fe} reports how much of fishing exposure is explained by site choice by adding site fixed effects. The “Added Site FE” row specifically compares anglers who go to the same fishing site by adding site fixed effects. (The “No Site FE” row shows the main regression results from Table~\ref{tab:main-results}, regression equation~\eqref{eq:main}). Site choice explains a substantive fraction of all disparities, suggesting that disparities are rooted in where people go fishing. The Hispanic, college education, and income disparities in particular are over 80\% explained by site choice, whereas the Black and unemployment disparities persist even when comparing anglers at the same sites. 
+\input{tables/tab-site-fe-gelbach.tex}
 
-\input{tables/tab-site-fixed-effects}\label{tab:site-fixed-effects}
+Table~\ref{tab:site-fe-gelbach} decomposes how much fishing exposure disparities are explained by site choice. (The “No Site FE” row shows the main regression results from Table~\ref{tab:main-results}, regression equation~\eqref{eq:main}). Site choice explains a substantive fraction of all disparities. The Hispanic, college education, and income disparities in particular are over 80\% explained by site choice, whereas the Black and unemployment disparities persist even when comparing anglers at the same sites. 
+
 
 However, it is unclear what exactly about site choice drives differential exposure. I test four hypotheses: residential sorting (do minorities sort towards living near polluted sites?), differential WTP to avoid exposure (do minorites drive less to avoid pollution?), homophily-based sorting (do anglers avoid heavily-minority fishing sites, which are more polluted?), and other differential preferences (do minorities weight landing and shore fishing quality more in choosing sites, which correlates with site pollution)? 
 
 \input{tables/tab-mode_preference_firststage}\label{tab:mode_preference_firststage}
-The first-stage results address whether demographics differ substantially across these variables; these appear in Table~\ref{tab:mode_preference_firststage} , which reports results from ~\eqref{eq:first_stage}. As would be expected, driving time is highly significant and negative in predicting site choice; further sites are less likely to be selected. Advisory interactions are null; there appear to be no differences in WTP to avoid advisories in this context. Homophily is highly associated with site choice, replicating \textcite{backstrom2023}'s results that anglers avoid sites whose average visitor home zips are more Hispanic or Black than their own home zip's. In addition, anglers also avoid sites whose visitors come from less college-educated zipcodes. Finally, highly Hispanic and high-median-logged-income-zipcode anglers are willing to drive longer for sites with higher landings, perhaps reflecting better access to information. 
+The first-stage results address whether demographics differ substantially across these variables; these appear in Table~\ref{tab:mode_preference_firststage} , which reports results from ~\eqref{eq:first_stage}. As would be expected, driving time is highly significant and negative in predicting site choice; further sites are less likely to be selected. Advisory interactions are null; there appear to be no differences in WTP to avoid advisories in this context. Homophily is highly predictive with site choice, replicating \textcite{backstrom2023}'s results that anglers avoid sites whose average visitor home zips are more Hispanic or Black than their own home zip's. In addition, I find anglers also avoid sites whose visitors come from less college-educated or more unemployed zipcodes. Coefficients appear extra large because they represent an angler from a 100\% non-Hispanic/Black/etc zip's willingness to drive to avoid a site with visitor home zips averaging 100\% that demographic. More reasonably scaled interpretations are that anglers are willing to drive 47 minutes to avoid sites whose visitors are on average from a zipcode 10 percentage points more Hispanic, 19 minutes to avoid sites whose visitors are from zipcodes 10 percentage points more Black, 8 minutes to avoid sites whose visitors are from zipcodes 1 percentage point more unemployed, and 28 minutes to avoid sites whose visitors are from zipcodes 10 percentage points less college educated. These magnitudes are comparable to willingness to drive for site amenities; shore anglers are willing to drive 45 minutes more than boat anglers for a shore fishery. 
+
+Finally, highly Hispanic and high-median-logged-income-zipcode anglers are willing to drive longer for sites with higher landings, perhaps reflecting better access to information. 
 
 \input{tables/tab-expected_exposure_regressions}
-To see whether these differences in preferences and driving times explain differential exposure, I recompute site-angler probabilities with these differences equalized, calculate predicted exposure based on these new probabilities, and regress predicted exposure on demographics. Results appear in Table~\ref{tab}. The headline response is in homophily preferences, elimination of which reduces all disparities by about half or more although all coefficients remain significant.  Equalizing distance such that each site is equally far for all anglers minimally explains disparities if not masks them. Eliminating demographic spread in shore-landing response marginally explains disparities, while eliminating differential WTP to avoid advisories is inconsequential. I additionally equalized mode-specific amenities; however these results do not shift disparities, indicating demographic differences in fishing mode does not explain site-based pollution disparities. 
+To see whether these differences in preferences and driving times explain differential exposure, I recompute site-angler probabilities with these differences equalized, calculate predicted exposure based on these new probabilities, and regress predicted exposure on demographics. Results appear in Table~\ref{tab:expected-exposure}. The headline response is in homophily preferences, elimination of which reduces all disparities by at least a quarter--although all coefficients remain significant.  Equalizing distance such that each site is equally far for all anglers minimally explains disparities if not masks them. Eliminating demographic spread in shore-landing response marginally explains disparities, while eliminating differential WTP to avoid advisories is inconsequential. I additionally equalized mode-specific amenities; however these results do not shift disparities, indicating behavioral differences in fishing mode does not explain site-based pollution disparities. 
 
 (see Appendix~\ref{app:site-choice} for site characteristic summary statistics).
 
@@ -92,102 +95,13 @@ Table~\ref{tab:econ-controls} examines the racial income inequality thesis by co
 
 \subsection{At-Site Behavior Theories}\label{sec:results-at-site}
 \input{tables/tab-economic-controls-gelbach}
-\input{tables/tab-at-site-gelbach}
-\input{tables/tab-at-site-gelbach-catch}
 \input{tables/tab-at-site-gelbach-catching}
 \input{tables/tab-at-site-gelbach-conditional}
-Part of the explanation for differences in exposure lies in site choice; but Table~\ref{tab:site-fe} showed that even when comparing anglers at the same fishing site, anglers from highly Black or unemployed zip codes were still more exposed than their nonblack, employed zip code counterparts. Next, I explore whether these disparities are explained by at-site behavioral differences: what species anglers are trying to catch, how much of their catch they eat, etc. Table~\ref{tab:at-site-black} shows how the coefficient on percent home zip code Black changes upon adding a different at-site control to the regression. Each control is given as the name of the column. “Bottomfeeder” refers to the angler’s desired
-species being a bottomfeeder species, “Game” refers to the angler’s desired species being a game species,
-“Catch Disposition” refers to the proportion of the angler’s catch that they ate, “Avidity” refers to how
-often they go fishing, “Catch” refers to how many fish were caught, and “Mode” refers to fishing from dock or
-shore. The “Site FE only” on the left provides the coefficient from the main regression for comparison.
+Part of the explanation for differences in exposure lies in site choice; but Table~\ref{tab:site-fe-gelbach} showed that even when comparing anglers at the same fishing site, anglers from highly Black or unemployed zip codes were still more exposed than their nonblack, employed zip code counterparts. Next, I explore whether these disparities are explained by at-site behavioral differences: what species anglers are trying to catch, how much of their catch they eat, etc. 
 
-If, for example, anglers from highly Black zip codes are more exposed because they eat more bottomfeeders (as
-found in \textcite{floyd2002}), the expected coefficient on Black would decrease when controlling for the
-angler trying to catch a bottomfeeder species. However, Table~\ref{tab:at-site-black} show that the Black
-coefficient is almost entirely unaffected by any of these at-site behavior control variables. This means the
-Black exposure disparity is not explained by racial differences in fishing mode, number of fish caught,
-fishing avidity, catch disposition, eating game or eating bottomfeeders. Figure~\ref{fig:coef-black}
-demonstrates the same information as Table~\ref{tab:at-site-black}: these at-site controls barely affect the
-Black coefficient, to the extent that the 95\% confidence interval around the Black coefficient never gets
-close to 0. These variables also do not explain the unemployment or Hispanic disparities, as seen in
-Figures~\ref{fig:coef-unemployment} and~\ref{fig:coef-hispanic}. The one exception is that catch disposition
-explains the Hispanic exposure disparity: after adding catch disposition, the Hispanic exposure disparity
-disappears. This, in tandem with the summary statistic that anglers from high-density Hispanic zip codes eat over 10 percentage
-points more of their catch than any other demographic, indicates that anglers from highly Hispanic zip codes
-experience higher levels of exposure than their non-Hispanic counterparts at the same site because they eat
-more of their catch.
+There are two main components to at-site behavioral differences: likelihood of catching a fish with an advisory, and likelihood of eating it conditional on catching it. Table~\ref{tab:at-site-gelbach-catching} decomposes the former. Although differences in likelihood of catching an advisory fish explains over a quarter of the Black and unemployed disparities in exposure, nothing observable explains why these demographics are more likely to catch toxic fish in the first place. Unobservable possibile explanations might include type of bait used, or depth of water at which anglers are fishing. 
 
-\input{tables/tab-at-site-black}
+Table~\ref{tab:at-site-gelbach-conditional} decomposes demographic disparities in how likely an angler is to eat a toxic fish conditional on catching it. This second component explains about 60\% and 74\% of the Black and unemployed at-site exposure disparities. Both Black and unemployed disparities are partially explained by preferences for bottomfeeder species, which are more likely to be polluted. Game species preferences, avidity, and fishing mode again do not explain any of the disparity. 
 
-\begin{figure}[htbp]
-\centering
-\figimg[0.9]{fig-black-coef-controls}
-\caption{Black Coefficient with Different At-Site Controls}
-\label{fig:coef-black}
-\end{figure}
+In sum, at-site disproportionate exposure of Black and unemployed zipcode anglers is explained more by likelihood of eating a fish conditional on catching a toxic one than of likelihood of catching a toxic fish, mirroring CITATION findings on minority anglers being more likely to be subsistence fishers. Although anglers from relatively unemployed home zipcodes are not necessarily racial minorities, it also makes sense for them to be more likely to fish for food since they have smaller incomes. 
 
-
-Another possible at-site behavior that would impact fish pollution exposure is whether an angler will throw a
-fish with a serious advisory back into the water rather than taking it home (ie, at-site advisory compliance).
-If an angler has at-site advisory compliance, they will throw fish with serious advisories back and thus be
-less exposed. I examine this possibility by limiting my dataset to anglers who caught a fish with a serious
-advisory and running regression~\eqref{eq:main}. If anglers from Blacker and more unemployed zip codes are
-exposed due to lower at-site advisory compliance, the Black and unemployed coefficients should be positive and significant.
-
-\begin{figure}[htbp]
-\centering
-\figimg[0.9]{fig-unemployment-coef-controls}
-\caption{Unemployment Coefficient with Different At-Site Controls}
-\label{fig:coef-unemployment}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\figimg[0.9]{fig-hispanic-coef-controls}
-\caption{Hispanic Coefficient with Different At-Site Controls}
-\label{fig:coef-hispanic}
-\end{figure}
-
-
-\input{tables/tab-advisory-compliance}
-
-Table~\ref{tab:compliance} shows that high-income and college-educated zipcode anglers do not have better
-at-site advisory compliance. However, we do observe a significant and positive coefficient on unemployment, as
-well as a positive and quite large coefficient on Black. More concretely, an angler’s home zipcode having a 1
-percentage point higher unemployment rate corresponds with them being 2.4 percentage points more likely to eat
-a fish with a serious advisory (conditional on catching a fish with a serious advisory). Notably, the
-significance levels across demographic regressions are lower partly because limiting the data dramatically
-reduced the number of observations from eleven thousand to one thousand. Thus differential at-site advisory
-awareness/compliance explains the unemployment exposure disparity, and possibly the Black disparity as well.
-
-The opposite theory of at-site advisory compliance is that disproportionately exposed populations are more
-likely to catch fish with serious advisories, rather than being less likely to comply with advisories. I look
-at this by regressing the outcome of catching a fish with a serious advisory (rather than eating a fish with a
-serious advisory) on demographic variables with site fixed effects. Only the coefficient on Black shows any
-significance, and only marginal at that. This implies that anglers from different demographic zip codes do not
-catch fish with serious advisories at different rates (which explains why none of the fishing methodology
-variables explained the demographic disparities), except for anglers from highly Black zip codes, who may
-catch fish with serious advisories at higher rates.
-
-In sum, disproportionate exposure to fishing pollution revolves around two choices: which site an angler decides to go to, and whether the angler decides to throw the fish back rather than eating it. Site
-choice explains the exposure disparities between highly college educated zip codes and less college educated
-zip codes, Hispanic and non-Hispanic zip codes, and high-income and low-income zip codes. Additionally, these
-three home zip code demographics that are disproportionately underexposed to fish pollution - high-income,
-college educated, and Hispanic - are also all willing to drive significantly longer than their low-income,
-non-college-educated, non-Hispanic home zip code counterparts.
-
-\input{tables/tab-caught-advisory-fish}
-
-\input{tables/tab-economic-controls}
-
-However, anglers from highly Hispanic, Black, and unemployed zip codes are more exposed to polluted fish even
-when comparing within the same site. (Recall that anglers from high-percentage Hispanic zip codes are both
-disproportionately underexposed overall and overexposed when comparing at the same site). These exposure
-disparities are explained by the choice to throw back a caught fish or not - eg, at-site advisory compliance
-as well as catch disposition. Anglers from highly Hispanic zip codes are more exposed because they eat more of
-their catch (higher catch dispositions). Anglers from highly unemployed zip codes are exposed because they are
-less advisory-compliant at the site (do not throw back fish with serious advisories after catching them).
-Anglers from high-percentage Black home zip codes may be more exposed because they are more likely to catch a
-fish with a serious advisory (even when comparing to nonBlack anglers at the same site).
