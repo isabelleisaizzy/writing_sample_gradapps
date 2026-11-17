@@ -9,41 +9,41 @@
   \hline
 Term & Coefficient & Minutes of Driving & p \\ 
   \hline
-Driving Time (min) & -0.046*** & --- & 0.000 \\ 
-   & (0.002) &  &  \\ 
-  Advisories x Hispanic & -0.021 & -0.4 & 0.861 \\ 
-   & (0.117) &  &  \\ 
-  Advisories x Black & -0.032 & -0.7 & 0.455 \\ 
-   & (0.043) &  &  \\ 
-  Advisories x Unemployment & -0.360 & -7.8 & 0.261 \\ 
-   & (0.320) &  &  \\ 
-  Hispanic Homophily & -21.919*** & -472.8 & 0.000 \\ 
-   & (2.808) &  &  \\ 
-  Black Homophily & -8.740*** & -188.5 & 0.000 \\ 
-   & (0.949) &  &  \\ 
-  Unemployment Homophily & -39.029*** & -841.9 & 0.000 \\ 
-   & (8.585) &  &  \\ 
-  Advisories x Log(Income) & -0.038 & -0.8 & 0.252 \\ 
-   & (0.033) &  &  \\ 
-  College Homophily & -13.165*** & -284.0 & 0.000 \\ 
-   & (1.282) &  &  \\ 
-  Shore Angler x Shore Fishery Available & 2.088*** & 45.0 & 0.000 \\ 
-   & (0.334) &  &  \\ 
-  Boat Angler x Boat Fishery Available & 3.282*** & 70.8 & 0.000 \\ 
-   & (0.460) &  &  \\ 
-  Shore Angler x Shore Expected Landing & 0.130*** & 2.8 & 0.001 \\ 
-   & (0.038) &  &  \\ 
-  Boat Angler x Boat Expected Landing & -0.028 & -0.6 & 0.386 \\ 
-   & (0.032) &  &  \\ 
-  Shore Angler x Shore Expected Landing x Hispanic & 0.361** & 7.8 & 0.029 \\ 
-   & (0.165) &  &  \\ 
-  Shore Angler x Shore Expected Landing x Black & 0.102 & 2.2 & 0.437 \\ 
-   & (0.131) &  &  \\ 
-  Shore Angler x Shore Expected Landing x Unemployment & -0.168 & -3.6 & 0.872 \\ 
-   & (1.047) &  &  \\ 
-  Shore Angler x Shore Expected Landing x Log(Income) & 0.166** & 3.6 & 0.041 \\ 
-   & (0.081) &  &  \\ 
+Driving Time (min) & -0.046*** & --- & 0.000 \\
+   & (0.002) &  &  \\
+  Advisories x Hispanic & -0.021 & -0.4 & 0.861 \\
+   & (0.117) &  &  \\
+  Advisories x Black & -0.032 & -0.7 & 0.455 \\
+   & (0.043) &  &  \\
+  Advisories x Log(Income) & -0.038 & -0.8 & 0.252 \\
+   & (0.033) &  &  \\
+  Advisories x Unemployment & -0.360 & -7.8 & 0.261 \\
+   & (0.320) &  &  \\
+  Hispanic Homophily & -21.919*** & -472.8 & 0.000 \\
+   & (2.808) &  &  \\
+  Black Homophily & -8.740*** & -188.5 & 0.000 \\
+   & (0.949) &  &  \\
+  College Homophily & -13.165*** & -284.0 & 0.000 \\
+   & (1.282) &  &  \\
+  Unemployment Homophily & -39.029*** & -841.9 & 0.000 \\
+   & (8.585) &  &  \\
+  Shore Angler x Shore Fishery Available & 2.088*** & 45.0 & 0.000 \\
+   & (0.334) &  &  \\
+  Boat Angler x Boat Fishery Available & 3.282*** & 70.8 & 0.000 \\
+   & (0.460) &  &  \\
+  Shore Angler x Shore Expected Landing & 0.130*** & 2.8 & 0.001 \\
+   & (0.038) &  &  \\
+  Boat Angler x Boat Expected Landing & -0.028 & -0.6 & 0.386 \\
+   & (0.032) &  &  \\
+  Shore Angler x Shore Expected Landing x Hispanic & 0.361** & 7.8 & 0.029 \\
+   & (0.165) &  &  \\
+  Shore Angler x Shore Expected Landing x Black & 0.102 & 2.2 & 0.437 \\
+   & (0.131) &  &  \\
+  Shore Angler x Shore Expected Landing x Log(Income) & 0.166** & 3.6 & 0.041 \\
+   & (0.081) &  &  \\
+  Shore Angler x Shore Expected Landing x Unemployment & -0.168 & -3.6 & 0.872 \\
+   & (1.047) &  &  \\
    \hline
-\multicolumn{4}{p{0.95\textwidth}}{\footnotesize Conditional logit with 240 free site ASCs (site 1 normalized to zero), fit by weighted pseudo-maximum likelihood on 11,162 choice occasions x 21 alternatives, weights \texttt{wp\_int}. Standard errors clustered by home ZIP (1042 clusters). Site-constant attributes (advisories, fishing pressure, expected landing) are absorbed by the ASCs; only their interactions are identified. ``Fishery available'' is NOAA's APAIS frame membership for that mode at that site, which separates the extensive margin from the pressure level; the two are separately identified by the 54 shore and 19 boat sites that are in the frame but rated zero throughout. Shore = \texttt{mode\_fx} 3, boat = 4, 5, 7. Advisory and shore-landing interactions are mean-centered; the mode indicators are not. Log-likelihood -8929.95. The specification also includes Shore Angler x Shore Pressure and Boat Angler x Boat Pressure, fitted and controlled for in every coefficient below but not shown. ZIP-clustered standard errors in parentheses beneath each coefficient. ``Driving Time Equivalent'' is $\beta_k/|\beta_{\mathrm{time}}|$: the minutes of driving that exactly offset one unit of that regressor, holding utility constant -- positive meaning minutes an angler will add to the drive to obtain it, negative meaning minutes added to avoid it. For an interaction it is the \emph{additional} minutes specific to that demographic or mode, on top of the base term, not a total. Units are the regressor's own as it enters the model, so a homophily share converts to the minutes separating an all-other-group site from an all-own-group one -- the ends of the range, not a marginal step. Driving time is the numeraire, so its own row is left blank. * p$<$0.1; ** p$<$0.05; *** p$<$0.01.}
+\multicolumn{4}{p{0.95\textwidth}}{\footnotesize Conditional logit with 240 free site ASCs (site 1 normalized to zero), fit by weighted pseudo-maximum likelihood on 11,162 choice occasions x 21 alternatives, weighted by NOAA site weights. Standard errors clustered by home ZIP (1042 clusters). Site-constant attributes (advisories, fishing pressure, expected landing) are absorbed by the ASCs; only their interactions are identified. ``Fishery available'' is NOAA's APAIS frame membership for that mode at that site. Advisory and shore-landing interactions are mean-centered; the mode indicators are not. Log-likelihood -8929.95. The specification also includes Shore Angler x Shore Pressure and Boat Angler x Boat Pressure, fitted and controlled for in every coefficient below but not shown. ZIP-clustered standard errors in parentheses beneath each coefficient. ``Driving Time Equivalent'' is $\beta_k/|\beta_{\mathrm{time}}|$. * p$<$0.1; ** p$<$0.05; *** p$<$0.01.}
 \end{tabular}
 \end{table}

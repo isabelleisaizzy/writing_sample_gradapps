@@ -4,59 +4,59 @@
 \label{tab:expected-exposure}
 \footnotesize\singlespacing
 \setlength{\tabcolsep}{3pt}
-{\normalsize\textbf{Panel A: Channels Common to All Anglers}}\par\vspace{2pt}
+{\normalsize\textbf{Panel A: Demographic-Based Channels}}\par\vspace{2pt}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lcccccccc}
+\begin{tabular}{lcccccccccc}
 \toprule
- & \begin{tabular}[b]{@{}c@{}}Actual\\Exposure\end{tabular} & \begin{tabular}[b]{@{}c@{}}Baseline\end{tabular} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Driving Time\\at Pop. Avg.\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Homophily\\Zeroed\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Advisory\\WTP Zeroed\end{tabular}} \\
-\cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
- &  &  & Coef. & \% Expl. & Coef. & \% Expl. & Coef. & \% Expl. \\
- & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) \\
+ & \begin{tabular}[b]{@{}c@{}}Actual\\Exposure\end{tabular} & \begin{tabular}[b]{@{}c@{}}Baseline\end{tabular} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Driving Time\\at Pop. Avg.\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Homophily\\Zeroed\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Advisory\\WTP Zeroed\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Landing Spread\\Zeroed\end{tabular}} \\
+\cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9} \cmidrule(lr){10-11}
+ &  &  & Coef. & \% Expl. & Coef. & \% Expl. & Coef. & \% Expl. & Coef. & \% Expl. \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) \\
 \midrule
-Black & 0.091** & 0.067*** & 0.083*** & -23.6 & 0.030** & 55.4 & 0.072*** & -7.8 \\
- & (0.040) & (0.018) & (0.013) &  & (0.012) &  & (0.018) &  \\
+Black & 0.091** & 0.067*** & 0.083*** & -23.6 & 0.030** & 55.4 & 0.072*** & -7.8 & 0.057*** & 14.7 \\
+ & (0.040) & (0.018) & (0.013) &  & (0.012) &  & (0.018) &  & (0.016) &  \\
 \addlinespace
-Hispanic & -0.129** & -0.108*** & -0.110*** & -1.2 & -0.080*** & 26.2 & -0.104*** & 4.4 \\
- & (0.052) & (0.020) & (0.018) &  & (0.015) &  & (0.020) &  \\
+Hispanic & -0.129** & -0.108*** & -0.110*** & -1.2 & -0.080*** & 26.2 & -0.104*** & 4.4 & -0.100*** & 8.1 \\
+ & (0.052) & (0.020) & (0.018) &  & (0.015) &  & (0.020) &  & (0.018) &  \\
 \addlinespace
-Log(Income) & -0.060** & -0.065*** & -0.077*** & -18.3 & -0.045*** & 30.6 & -0.061*** & 5.5 \\
- & (0.026) & (0.009) & (0.005) &  & (0.007) &  & (0.009) &  \\
+Log(Income) & -0.060** & -0.065*** & -0.077*** & -18.3 & -0.045*** & 30.6 & -0.061*** & 5.5 & -0.056*** & 13.8 \\
+ & (0.026) & (0.009) & (0.005) &  & (0.007) &  & (0.009) &  & (0.007) &  \\
 \addlinespace
-Unemployment & 0.710* & 0.295** & 0.478*** & -61.8 & -0.028 & 109.4 & 0.387** & -31.2 \\
- & (0.397) & (0.133) & (0.083) &  & (0.084) &  & (0.140) &  \\
+Unemployment & 0.710* & 0.295** & 0.478*** & -61.8 & -0.028 & 109.4 & 0.387** & -31.2 & 0.239* & 19.1 \\
+ & (0.397) & (0.133) & (0.083) &  & (0.084) &  & (0.140) &  & (0.119) &  \\
 \addlinespace
 \midrule
-Observations & 11,162 & 11,162 & 11,162 &  & 11,162 &  & 11,162 &  \\
+Observations & 11,162 & 11,162 & 11,162 &  & 11,162 &  & 11,162 &  & 11,162 &  \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \par\vspace{10pt}
 {\normalsize\textbf{Panel B: Mode-Specific Channels}}\par\vspace{2pt}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lccccccccccccc}
+\begin{tabular}{lccccccccccc}
 \toprule
- & \begin{tabular}[b]{@{}c@{}}Baseline\end{tabular} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Landing Spread\\Zeroed\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Shore Landing\\Equalized\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Shore Pressure\\Equalized\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Boat Pressure\\Equalized\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Shore Fishery\\Everywhere\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Boat Fishery\\Everywhere\end{tabular}} \\
-\cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8} \cmidrule(lr){9-10} \cmidrule(lr){11-12} \cmidrule(lr){13-14}
- &  & Coef. & \% Expl. & Coef. & \% Expl. & Coef. & \% Expl. & Coef. & \% Expl. & Coef. & \% Expl. & Coef. & \% Expl. \\
- & (9) & (10) & (11) & (12) & (13) & (14) & (15) & (16) & (17) & (18) & (19) & (20) & (21) \\
+ & \begin{tabular}[b]{@{}c@{}}Baseline\end{tabular} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Shore Landing\\Equalized\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Shore Pressure\\Equalized\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Boat Pressure\\Equalized\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Shore Fishery\\Everywhere\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Boat Fishery\\Everywhere\end{tabular}} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8} \cmidrule(lr){9-10} \cmidrule(lr){11-12}
+ &  & Coef. & \% Expl. & Coef. & \% Expl. & Coef. & \% Expl. & Coef. & \% Expl. & Coef. & \% Expl. \\
+ & (11) & (12) & (13) & (14) & (15) & (16) & (17) & (18) & (19) & (20) & (21) \\
 \midrule
-Black & 0.067*** & 0.057*** & 14.7 & 0.078*** & -15.9 & 0.090*** & -34.1 & 0.067*** & 0.8 & 0.068*** & -1.3 & 0.064*** & 4.9 \\
- & (0.018) & (0.016) &  & (0.021) &  & (0.020) &  & (0.018) &  & (0.018) &  & (0.018) &  \\
+Black & 0.067*** & 0.078*** & -15.9 & 0.090*** & -34.1 & 0.067*** & 0.8 & 0.068*** & -1.3 & 0.064*** & 4.9 \\
+ & (0.018) & (0.021) &  & (0.020) &  & (0.018) &  & (0.018) &  & (0.018) &  \\
 \addlinespace
-Hispanic & -0.108*** & -0.100*** & 8.1 & -0.114*** & -5.0 & -0.106*** & 2.4 & -0.107*** & 1.1 & -0.104*** & 4.1 & -0.109*** & -0.6 \\
- & (0.020) & (0.018) &  & (0.022) &  & (0.023) &  & (0.020) &  & (0.020) &  & (0.020) &  \\
+Hispanic & -0.108*** & -0.114*** & -5.0 & -0.106*** & 2.4 & -0.107*** & 1.1 & -0.104*** & 4.1 & -0.109*** & -0.6 \\
+ & (0.020) & (0.022) &  & (0.023) &  & (0.020) &  & (0.020) &  & (0.020) &  \\
 \addlinespace
-Log(Income) & -0.065*** & -0.056*** & 13.8 & -0.072*** & -10.4 & -0.072*** & -11.3 & -0.065*** & 0.5 & -0.064*** & 1.1 & -0.063*** & 3.2 \\
- & (0.009) & (0.007) &  & (0.010) &  & (0.009) &  & (0.009) &  & (0.008) &  & (0.008) &  \\
+Log(Income) & -0.065*** & -0.072*** & -10.4 & -0.072*** & -11.3 & -0.065*** & 0.5 & -0.064*** & 1.1 & -0.063*** & 3.2 \\
+ & (0.009) & (0.010) &  & (0.009) &  & (0.009) &  & (0.008) &  & (0.008) &  \\
 \addlinespace
-Unemployment & 0.295** & 0.239* & 19.1 & 0.308* & -4.4 & 0.422** & -42.8 & 0.297** & -0.6 & 0.300** & -1.5 & 0.284** & 3.7 \\
- & (0.133) & (0.119) &  & (0.148) &  & (0.152) &  & (0.135) &  & (0.132) &  & (0.131) &  \\
+Unemployment & 0.295** & 0.308* & -4.4 & 0.422** & -42.8 & 0.297** & -0.6 & 0.300** & -1.5 & 0.284** & 3.7 \\
+ & (0.133) & (0.148) &  & (0.152) &  & (0.135) &  & (0.132) &  & (0.131) &  \\
 \addlinespace
 \midrule
-Observations & 11,162 & 11,162 &  & 11,162 &  & 11,162 &  & 11,162 &  & 11,162 &  & 11,162 &  \\
+Observations & 11,162 & 11,162 &  & 11,162 &  & 11,162 &  & 11,162 &  & 11,162 &  \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \par\vspace{10pt}
-\par\vspace{3pt}{\footnotesize\raggedright \emph{Notes:} Each coefficient is a separate univariate regression of the column's outcome on the row's demographic; the table reports 4 demographics x 11 outcomes = 44 regressions, not 11 multivariate specifications. Column (1) uses actual exposure; all others use expected exposure, $\sum_j P(\text{site } j \mid \text{zip}, \text{mode}) \times P(\text{dne\_eaten}=1 \mid \text{site } j, \text{mode})$, over all 241 sites with both factors mode-specific. Baseline is that quantity under actual driving times; each counterfactual shuts off one channel. \emph{\% Expl.} is $100(1-\beta_{\text{column}}/\beta_{\text{baseline}})$, the share of the baseline gradient that channel accounts for. Negative values mean the channel was masking the disparity rather than creating it. The shares are descriptive: they carry no standard error, and the scenarios are neither nested nor mutually exclusive, so a row does not sum. Panel A's channels apply to every angler alike; Panel B's are mode-specific interactions, and because the underlying site attributes are site-constant their level effects are absorbed by the site fixed effects -- every Panel B scenario therefore moves a \emph{differential}, not the attribute's effect as such. Baseline repeats at the head of Panel B as the denominator of that panel's shares. All columns are interview level, weighted by \texttt{wp\_int}, over the same estimation sample, with standard errors clustered by home ZIP (CR2) in parentheses. Because every cell is its own regression, $R^2$ varies by cell and has no column-level value to report. *, **, and *** denote significance at the 10, 5, and 1 percent levels.\par}
+\par\vspace{3pt}{\footnotesize\raggedright \emph{Notes:} Each coefficient is a separate univariate regression of the column's outcome on the row's demographic; the table reports 4 demographics x 11 outcomes = 44 regressions, not 11 multivariate specifications. Column (1) uses actual exposure; all others use expected exposure, $\sum_j P(\text{site } j \mid \text{zip}, \text{mode}) \times P(\text{dne\_eaten}=1 \mid \text{site } j, \text{mode})$, over all 241 sites with both factors mode-specific. Baseline is that quantity under actual driving times; each counterfactual shuts off one channel. \emph{\% Expl.} is $100(1-\beta_{\text{column}}/\beta_{\text{baseline}})$, the share of the baseline gradient that channel accounts for. Negative values mean the channel was masking the disparity rather than creating it. The shares are descriptive: they carry no standard error, and the scenarios are neither nested nor mutually exclusive, so a row does not sum. Panel A's channels act through the angler's own demographics; Panel B's act on a site attribute, as mode-specific interactions, and because the underlying site attributes are site-constant their level effects are absorbed by the site fixed effects -- every Panel B scenario therefore moves a \emph{differential}, not the attribute's effect as such. Baseline repeats at the head of Panel B as the denominator of that panel's shares. All columns are interview level, weighted by \texttt{wp\_int}, over the same estimation sample, with standard errors clustered by home ZIP (CR2) in parentheses. Because every cell is its own regression, $R^2$ varies by cell and has no column-level value to report. *, **, and *** denote significance at the 10, 5, and 1 percent levels.\par}
 \end{sidewaystable}
