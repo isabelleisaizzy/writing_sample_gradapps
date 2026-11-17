@@ -64,7 +64,7 @@ To examine whether these demographic disparities are explained by site choice, I
 
 \begin{equation}
 \label{eq:site-fe}
-Y_i = \beta_0 + \beta_1\,d_z + \alpha_j + \epsilon_i
+Y_i = \beta_1\,d_z + \alpha_j + \epsilon_i
 \end{equation}
 
 Then, I use a conditional logit site choice model; these models predict what choice will be made from a finite list of options, and they assume that utility can be estimated linearly based on characteristics of the choice-maker and of the choice. This section explores whether pollution disparities are explained by residential sorting, differential preferences, homophily-based sorting, differential WTP to avoid pollution, and other differential preferences. Following \textcite{murdock2006}, I use a 2-stage model to remove confounding from unobserved site characteristics. Probability that angler $i$ picks site $j$ is modelled as
@@ -76,7 +76,7 @@ P_{ij} = e^{u_{ij}}/\sum^J_{k=1} e^{v_{ik}}
 The first stage regresses site utility on variables that depend on both angler $i$ and site $j$ (such as driving time), and site fixed effects $\delta_j$. 
 \begin{equation}
 \label{eq:first_stage}
-U_{ij} = \beta_0 + \beta_a a_j * d_i + \beta_h h_ij + \beta_l l_{j*shore} * d_i  + \beta_t t_{ij} \beta_m m_{ij}+ \delta_j
+U_{ij} = \beta_a a_j * d_i + \beta_h h_ij + \beta_l l_{j*shore} * d_i  + \beta_t t_{ij} \beta_m m_{ij}+ \delta_j
 \end{equation}
 where $d_i$ refers to angler $i$'s home zip code demographics: percent Hispanic, Black, college educated, plus mean logged income. Unemployment was excluded due to   $a_j$ refers to number of advisories at site $j$ in a proxy for site-specific pollution; $\beta_a$ reflects the differential WTP of each zipcode demographic to avoid advisories, except college education. The latter is excluded due to high correlation with income; to avoid collinearity between income and college education, the AIC-minimized specification is chosen for each demographic interaction.
 
@@ -133,7 +133,7 @@ I decompose at-site exposure disparities into catching a fish with an advisory o
 
 \begin{equation}
 \label{eq:gelbach-economic}
-Y_{ij} = \beta_0 + \beta_d^f d_z  + \sum^L_{k=1}\theta_kM_{kz} + \alpha_j + \epsilon_{ij}
+Y_{ij} = \beta_d^f d_z  + \sum^L_{k=1}\theta_kM_{kz} + \alpha_j + \epsilon_{ij}
 \end{equation}
 
 
