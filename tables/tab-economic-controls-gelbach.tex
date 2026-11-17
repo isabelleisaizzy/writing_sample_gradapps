@@ -1,0 +1,50 @@
+\begin{table}[htbp]
+\centering
+\caption{Decomposing the Race and Ethnicity Disparities into Economic Controls}
+\label{tab:econ-controls-gelbach}
+
+
+\small\singlespacing
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}[t]{lcccc}
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{2}{c}{Black} & \multicolumn{2}{c}{Hispanic} \\
+\cmidrule(l{3pt}r{3pt}){2-3} \cmidrule(l{3pt}r{3pt}){4-5}
+  & Contribution & \% of Base & Contribution & \% of Base\\
+\midrule
+Unemployment & 0.026 & 28.2 & 0.012 & -8.7\\
+ & (0.025) &  & (0.012) & \\
+College Educated & 0.006 & 6.7 & -0.001 & 0.9\\
+ & (0.014) &  & (0.003) & \\
+Low Income & -0.006 & -6.7 & -0.003 & 2.5\\
+ & (0.031) &  & (0.017) & \\
+Log(Income) & 0.023 & 25.0 & -0.003 & 2.2\\
+ & (0.035) &  & (0.007) & \\
+\midrule
+Total explained by economic controls & 0.049 & 53.3 & 0.004 & -3.2\\
+ & (0.039) &  & (0.026) & \\
+\quad Memo: income channel (Low Income + Log(Income)) & 0.017 & 18.3 & -0.006 & 4.7\\
+ & (0.025) &  & (0.020) & \\
+Base coefficient (race/ethnicity only) & 0.093* &  & -0.135** & \\
+ & (0.039) &  & (0.052) & \\
+Full coefficient (with economic controls) & 0.043 &  & -0.139* & \\
+ & (0.048) &  & (0.067) & \\
+Num.Obs. & 11,162 &  & 11,162 & \\
+\bottomrule
+\multicolumn{5}{l}{\rule{0pt}{1em}+ p $<$ 0.1, * p $<$ 0.05, ** p $<$ 0.01, *** p $<$ 0.001. Gelbach (2016) decomposition of the}\\
+\multicolumn{5}{l}{race/ethnicity coefficients in Table \ref{tab:econ-controls}, weighted by trip weights. Each row is}\\
+\multicolumn{5}{l}{one economic control's additive contribution to the fall in that demographic's coefficient when}\\
+\multicolumn{5}{l}{the controls are added; the four contributions sum to the Total row exactly. Shares are of the}\\
+\multicolumn{5}{l}{base coefficient, so they read as the fraction of the raw disparity that control accounts for; a}\\
+\multicolumn{5}{l}{negative share means the control moves the coefficient away from zero. Unlike Table}\\
+\multicolumn{5}{l}{\ref{tab:econ-controls}, whose two columns run on different samples (11,237 and 11,162), all three}\\
+\multicolumn{5}{l}{equations here run on the single common sample reported above, so the base coefficient is a}\\
+\multicolumn{5}{l}{refit. The memo row is the two income variables' joint contribution and is already included in}\\
+\multicolumn{5}{l}{the rows above it. Standard errors in parentheses are clustered on the angler's home ZIP code,}\\
+\multicolumn{5}{l}{the level every regressor here varies at; contributions are products of estimated coefficients,}\\
+\multicolumn{5}{l}{so theirs come from the delta method on the stacked system. They are not comparable to Table}\\
+\multicolumn{5}{l}{\ref{tab:econ-controls}'s heteroskedasticity-robust errors. Per-regressor detail is in}\\
+\multicolumn{5}{l}{\texttt{csvs/gelbach\_economic\_controls.csv}.}\\
+\end{tabular}
+\end{adjustbox}
+\end{table}

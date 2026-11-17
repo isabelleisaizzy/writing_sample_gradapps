@@ -1,0 +1,56 @@
+\begin{table}[htbp]
+\centering
+\caption{Decomposing the Exposure Disparities into Advisory-Fish Encounter}
+\label{tab:at-site-gelbach-catch}
+
+
+\small\singlespacing
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}[t]{lcccc}
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{2}{c}{Black} & \multicolumn{2}{c}{Unemployment} \\
+\cmidrule(l{3pt}r{3pt}){2-3} \cmidrule(l{3pt}r{3pt}){4-5}
+  & Contribution & \% of Base & Contribution & \% of Base\\
+\midrule
+Caught an Advisory Fish & 0.019+ & 39.7 & 0.103 & 26.3\\
+ & (0.011) &  & (0.091) & \\
+\midrule
+Base coefficient (site FE only) & 0.048* &  & 0.393+ & \\
+ & (0.023) &  & (0.227) & \\
+Full coefficient (+ caught an advisory fish) & 0.029+ &  & 0.290+ & \\
+ & (0.016) &  & (0.165) & \\
+\midrule
+\quad Memo: demographic gap in Caught an Advisory Fish [G] & 0.044+ &  & 0.240 & \\
+ & (0.025) &  & (0.206) & \\
+\quad Memo: effect of Caught an Advisory Fish on the outcome [g] & 0.432*** &  & 0.432*** & \\
+ & (0.033) &  & (0.033) & \\
+\quad Memo: disparity among anglers who caught one & 0.207 &  & 2.427* & \\
+ & (0.165) &  & (1.224) & \\
+\quad\quad (restricted sample N) & 1,340 &  & 1,340 & \\
+Pct. of base coefficient explained & 39.7 &  & 26.3 & \\
+Num.Obs. & 11,237 &  & 11,231 & \\
+\bottomrule
+\multicolumn{5}{l}{\rule{0pt}{1em}+ p $<$ 0.1, * p $<$ 0.05, ** p $<$ 0.01, *** p $<$ 0.001. Gelbach (2016) decomposition with a}\\
+\multicolumn{5}{l}{single added mediator, weighted by trip weights, site fixed effects absorbed in all three}\\
+\multicolumn{5}{l}{equations. With one mediator the decomposition has one term and the identity reads}\\
+\multicolumn{5}{l}{$b_{base} - b_{full} = G \times g$ exactly, where $G$ is from the auxiliary regression of}\\
+\multicolumn{5}{l}{catching an advisory fish on the demographic and $g$ is the mediator's coefficient in the full}\\
+\multicolumn{5}{l}{equation; both appear as memo rows. That auxiliary regression is Table \ref{tab:caught-advisory}}\\
+\multicolumn{5}{l}{refitted on this sample, and its coefficient is identical to that table's. The full coefficient}\\
+\multicolumn{5}{l}{is NOT the disparity among anglers who caught an advisory fish: the outcome is identically zero}\\
+\multicolumn{5}{l}{on every trip that caught none, so a pooled linear control blends the conditional slope with}\\
+\multicolumn{5}{l}{that structural zero at a weight of about 0.1. The last memo row is that conditional disparity}\\
+\multicolumn{5}{l}{estimated properly, by restricting the sample as in Table \ref{tab:compliance}; Table}\\
+\multicolumn{5}{l}{\ref{tab:at-site-gelbach-conditional} decomposes it, and Table}\\
+\multicolumn{5}{l}{\ref{tab:at-site-gelbach-catching} decomposes the $G$ row. All three decomposition equations run on}\\
+\multicolumn{5}{l}{the single common sample reported above, which is the maximal one for this specification and so}\\
+\multicolumn{5}{l}{is larger than Table \ref{tab:at-site-gelbach}'s by the trips missing fishing avidity; the base}\\
+\multicolumn{5}{l}{coefficient differs in the third decimal as a result.}\\
+\multicolumn{5}{l}{Standard errors in parentheses are clustered on the angler's home ZIP code, the level the}\\
+\multicolumn{5}{l}{demographic regressors vary at; the contribution is a product of estimated coefficients, so its}\\
+\multicolumn{5}{l}{error comes from the delta method on the stacked system. They are not comparable to the}\\
+\multicolumn{5}{l}{heteroskedasticity-robust errors in Tables \ref{tab:caught-advisory} and \ref{tab:compliance}.}\\
+\multicolumn{5}{l}{Per-regressor detail is in \texttt{csvs/gelbach\_catch\_channel.csv}.}\\
+\end{tabular}
+\end{adjustbox}
+\end{table}

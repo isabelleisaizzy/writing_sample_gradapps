@@ -1,0 +1,57 @@
+\begin{table}[htbp]
+\centering
+\caption{Decomposing the Disparity Among Anglers Who Caught an Advisory Fish}
+\label{tab:at-site-gelbach-conditional}
+
+
+\small\singlespacing
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}[t]{lcccc}
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{2}{c}{Black} & \multicolumn{2}{c}{Unemployment} \\
+\cmidrule(l{3pt}r{3pt}){2-3} \cmidrule(l{3pt}r{3pt}){4-5}
+  & Contribution & \% of Base & Contribution & \% of Base\\
+\midrule
+Bottomfeeder & 0.051 & 25.0 & 0.335 & 13.6\\
+ & (0.036) &  & (0.332) & \\
+Game & 0.001 & 0.5 & 0.013 & 0.5\\
+ & (0.004) &  & (0.047) & \\
+Avidity & -0.005 & -2.5 & 0.008 & 0.3\\
+ & (0.013) &  & (0.061) & \\
+Shore & -0.003 & -1.6 & 0.037 & 1.5\\
+ & (0.006) &  & (0.067) & \\
+\midrule
+Total explained by added mechanisms & 0.044 & 21.5 & 0.393 & 15.9\\
+ & (0.038) &  & (0.352) & \\
+Base coefficient (site FE only) & 0.206 &  & 2.470* & \\
+ & (0.165) &  & (1.229) & \\
+Full coefficient (all at-site mechanisms) & 0.161 &  & 2.077* & \\
+ & (0.156) &  & (1.053) & \\
+Pct. of base coefficient explained & 21.5 &  & 15.9 & \\
+Num.Obs. & 1,332 &  & 1,332 & \\
+\bottomrule
+\multicolumn{5}{l}{\rule{0pt}{1em}+ p $<$ 0.1, * p $<$ 0.05, ** p $<$ 0.01, *** p $<$ 0.001. Gelbach (2016) decomposition on the}\\
+\multicolumn{5}{l}{trips that caught a fish under a serious advisory, weighted by trip weights, site fixed effects}\\
+\multicolumn{5}{l}{absorbed in all three equations. Each row is one mechanism's additive contribution to the fall in}\\
+\multicolumn{5}{l}{the demographic's coefficient when the mechanisms are added; the four sum to the Total row}\\
+\multicolumn{5}{l}{exactly, and shares are of the base coefficient.}\\
+\multicolumn{5}{l}{THIS TABLE IS NOT ADDITIVE WITH TABLE \ref{tab:at-site-gelbach-catch}. That table asks how much}\\
+\multicolumn{5}{l}{of the full-sample within-site gap runs through \emph{encountering} an advisory fish, and its}\\
+\multicolumn{5}{l}{shares are of a base coefficient of 0.048 estimated on 11,237 trips. This one conditions on}\\
+\multicolumn{5}{l}{encounter and asks how much of the disparity remaining among the anglers who caught one runs}\\
+\multicolumn{5}{l}{through at-site behaviour; its shares are of a base coefficient of 0.206 estimated on those}\\
+\multicolumn{5}{l}{trips alone. The two percentages have different numerators, different denominators and different}\\
+\multicolumn{5}{l}{samples; adding them is meaningless.}\\
+\multicolumn{5}{l}{The base coefficient is Table \ref{tab:compliance}'s specification refitted on the 1,332 of its}\\
+\multicolumn{5}{l}{1,340 trips that also report fishing avidity. Standard errors in parentheses are clustered on the}\\
+\multicolumn{5}{l}{angler's home ZIP code, the level the demographic regressors vary at; contributions are products}\\
+\multicolumn{5}{l}{of estimated coefficients, so theirs come from the delta method on the stacked system. They are}\\
+\multicolumn{5}{l}{not comparable to Table \ref{tab:compliance}'s heteroskedasticity-robust errors, and the}\\
+\multicolumn{5}{l}{difference is substantive rather than decimal: the conditional Black disparity is not}\\
+\multicolumn{5}{l}{distinguishable from zero on this basis. Shore is an indicator for fishing from shore rather}\\
+\multicolumn{5}{l}{than from a boat, so the site fixed effects absorb every site that is purely one or the other}\\
+\multicolumn{5}{l}{and that row rests only on the mixed sites.}\\
+\multicolumn{5}{l}{Per-regressor detail is in \texttt{csvs/gelbach\_catch\_channel.csv}.}\\
+\end{tabular}
+\end{adjustbox}
+\end{table}
