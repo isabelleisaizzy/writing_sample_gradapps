@@ -12,6 +12,7 @@
 \cmidrule(l{3pt}r{3pt}){2-3} \cmidrule(l{3pt}r{3pt}){4-5}
   & Contribution & \% of Base & Contribution & \% of Base\\
 \midrule
+\multicolumn{5}{l}{\textit{Panel A. What explains the disparity in catching an advisory fish}}\\
 Bottomfeeder & 0.003 & 5.7 & 0.002 & 0.8\\
  & (0.003) &  & (0.018) & \\
 Game & 0.005 & 11.6 & 0.029 & 12.1\\
@@ -20,35 +21,51 @@ Avidity & -0.001 & -3.0 & -0.011 & -4.8\\
  & (0.002) &  & (0.014) & \\
 Shore & 0.001 & 1.1 & 0.003 & 1.1\\
  & (0.003) &  & (0.009) & \\
-\midrule
-Total explained by added mechanisms & 0.007 & 15.4 & 0.022 & 9.2\\
+Total explained by at-site mechanisms & 0.007 & 15.4 & 0.022 & 9.2\\
  & (0.005) &  & (0.028) & \\
 Base coefficient (site FE only) & 0.045+ &  & 0.241 & \\
  & (0.025) &  & (0.206) & \\
 Full coefficient (all at-site mechanisms) & 0.038 &  & 0.219 & \\
  & (0.026) &  & (0.202) & \\
-Pct. of base coefficient explained & 15.4 &  & 9.2 & \\
 Num.Obs. & 11,176 &  & 11,170 & \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel B. What catching an advisory fish explains, in turn}}\\
+Caught an Advisory Fish & 0.019+ & 39.7 & 0.103 & 26.3\\
+ & (0.011) &  & (0.091) & \\
+Base coefficient (site FE only) & 0.048* &  & 0.393+ & \\
+ & (0.023) &  & (0.227) & \\
+Full coefficient (+ caught an advisory fish) & 0.029+ &  & 0.290+ & \\
+ & (0.016) &  & (0.165) & \\
+\quad Memo: effect of catching one on eating one [g] & 0.432*** &  & 0.432*** & \\
+ & (0.033) &  & (0.033) & \\
+Num.Obs. & 11,237 &  & 11,231 & \\
 \bottomrule
-\multicolumn{5}{l}{\rule{0pt}{1em}+ p $<$ 0.1, * p $<$ 0.05, ** p $<$ 0.01, *** p $<$ 0.001. Gelbach (2016) decomposition of the}\\
-\multicolumn{5}{l}{disparity in CATCHING a fish under a serious advisory, weighted by trip weights, site fixed}\\
-\multicolumn{5}{l}{effects absorbed in all three equations. Each row is one mechanism's additive contribution to}\\
-\multicolumn{5}{l}{the fall in the demographic's coefficient when the mechanisms are added; the four sum to the}\\
-\multicolumn{5}{l}{Total row exactly, and shares are of the base coefficient.}\\
-\multicolumn{5}{l}{The base coefficient is Table \ref{tab:caught-advisory}'s specification, refitted on the trips}\\
-\multicolumn{5}{l}{that also report fishing avidity, and it is the same quantity that enters Table}\\
-\multicolumn{5}{l}{\ref{tab:at-site-gelbach-catch} as the auxiliary coefficient $G$. This table therefore asks}\\
-\multicolumn{5}{l}{what the ENCOUNTER channel is made of: Table \ref{tab:at-site-gelbach-catch} establishes that}\\
-\multicolumn{5}{l}{differential encounter carries about two fifths of the within-site disparity in eating an}\\
-\multicolumn{5}{l}{advisory fish, and the rows here ask how much of that encounter gap is in turn accounted for by}\\
-\multicolumn{5}{l}{what anglers do at the site.}\\
+\multicolumn{5}{l}{\rule{0pt}{1em}+ p $<$ 0.1, * p $<$ 0.05, ** p $<$ 0.01, *** p $<$ 0.001. Gelbach (2016) decompositions, weighted}\\
+\multicolumn{5}{l}{by trip weights, site fixed effects absorbed in every equation of both panels.}\\
+\multicolumn{5}{l}{PANEL A decomposes the disparity in CATCHING a fish under a serious advisory. Each row is one}\\
+\multicolumn{5}{l}{mechanism's additive contribution to the fall in the demographic's coefficient when the}\\
+\multicolumn{5}{l}{mechanisms are added; the four sum to the Total row exactly. Its base coefficient is Table}\\
+\multicolumn{5}{l}{\ref{tab:caught-advisory}'s specification refitted on the trips that also report fishing}\\
+\multicolumn{5}{l}{avidity, and shares in this panel are of that coefficient -- 0.045 for Black and 0.241 for}\\
+\multicolumn{5}{l}{unemployment.}\\
+\multicolumn{5}{l}{PANEL B is the context: what catching an advisory fish explains in turn. Its outcome is EATING}\\
+\multicolumn{5}{l}{one, on the full sample, with catching it as the single added mediator, so its decomposition has}\\
+\multicolumn{5}{l}{one term and reads $b_{base} - b_{full} = G \times g$ exactly -- where $G$ is Panel A's base}\\
+\multicolumn{5}{l}{coefficient and $g$, the memo row, is the effect of catching an advisory fish on eating one.}\\
+\multicolumn{5}{l}{Shares in this panel are of ITS base coefficient, 0.048 for Black and 0.393 for unemployment,}\\
+\multicolumn{5}{l}{which is a different quantity on a different sample from Panel A's. The two panels' percentages}\\
+\multicolumn{5}{l}{therefore have different denominators and must not be added or compared directly.}\\
+\multicolumn{5}{l}{Panel B's full coefficient is NOT the disparity among anglers who caught an advisory fish: the}\\
+\multicolumn{5}{l}{outcome is identically zero on every trip that caught none, so a pooled linear control blends the}\\
+\multicolumn{5}{l}{conditional slope with that structural zero at a weight of about 0.1. Table}\\
+\multicolumn{5}{l}{\ref{tab:compliance} estimates that conditional disparity properly by restricting the sample,}\\
+\multicolumn{5}{l}{and Table \ref{tab:at-site-gelbach-conditional} decomposes it.}\\
 \multicolumn{5}{l}{Shore is an indicator for fishing from shore rather than from a boat, so the site fixed effects}\\
 \multicolumn{5}{l}{absorb every site that is purely one or the other and that row rests only on the mixed sites.}\\
 \multicolumn{5}{l}{Standard errors in parentheses are clustered on the angler's home ZIP code, the level the}\\
 \multicolumn{5}{l}{demographic regressors vary at; contributions are products of estimated coefficients, so theirs}\\
-\multicolumn{5}{l}{come from the delta method on the stacked system. They are not comparable to Table}\\
-\multicolumn{5}{l}{\ref{tab:caught-advisory}'s heteroskedasticity-robust errors.}\\
-\multicolumn{5}{l}{Per-regressor detail is in \texttt{csvs/gelbach\_catch\_channel.csv}.}\\
+\multicolumn{5}{l}{come from the delta method on the stacked system. They are not comparable to the}\\
+\multicolumn{5}{l}{heteroskedasticity-robust errors in Tables \ref{tab:caught-advisory} and \ref{tab:site-fe}.}\\
 \end{tabular}
 \end{adjustbox}
 \end{table}
