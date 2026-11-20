@@ -2,13 +2,13 @@
 
 First, I identify demographic disparities in toxic fish exposure using an OLS regression and weighted data, checking for robustness with logit and probit models as well as unweighted data. I also run the regressions by state and at different “serious advisory” levels.
 
-I find that site choice explains the majority of these disparities and from there attempt to disentangle mechanisms using an RUM site choice model, such as diversity avoidance and proximity. I do this by running counterfactual scenarios with the RUM in which one variable (say, distance) is equalized across anglers or sites to calculate new site probabilities. Then I compute expected pollution exposure based off these new site probabilities combined with angler fishing mode. Finally, I regress predicted pollution exposure on demographics to see how much that one variable explains disparities. To inform disparities not explained by site choice, I add controls one-by-one to the main regression, such as fishing mode or site dummy variables. 
+I find that site choice explains the majority of these disparities and from there attempt to disentangle mechanisms using an RUM site choice model, such as diversity avoidance and proximity. I do this by running counterfactual scenarios with the RUM in which one variable (say, distance) is equalized across anglers or sites to calculate new site probabilities. Then I compute expected pollution exposure based off these new site probabilities combined with angler fishing mode. Finally, I regress predicted pollution exposure on demographics to see how much that one variable explains disparities. 
+
+To inform disparities not explained by site choice, I perform a Gelbach decomposition.  First, differential exposure is separated into probability of catching toxic fish and eating toxic fish conditional on catching one. Then I add covariates such as fishing mode or site dummy variables to analyze the contributions of each to disparities in both probabilities.
 
 \subsection{Identifying Demographic Disparities}\label{sec:method-disparities}
 
-I first conduct a simple ordinary least squares linear regression for each demographic with robust
-standard errors, with $i$ indicating individual and $z$ indicating zip code. The purpose of this regression is
-to identify any demographic level discrepancies in exposure to polluted fish:
+I first conduct a simple ordinary least squares linear regression for each demographic with robust standard errors, with $i$ indicating individual and $z$ indicating zip code. The purpose of this regression is to identify any demographic level discrepancies in exposure to polluted fish:
 
 \begin{equation}
 \label{eq:main}
@@ -17,8 +17,7 @@ Y_i = \beta_0 + \beta_1\,d_z + \epsilon_i
 
 \noindent where $Y_i$ indicates whether the interviewed angler took home a fish with an advisory level at least as
 serious as “do not eat more than twice a month,” and $d_z$ represents the percentage of the
-angler’s home zip code that is that demographic. Note that taking a fish home is taken as a proxy for
-consuming the fish for the purpose of this paper. The main regression uses weights in following with
+angler’s home zip code that is that demographic. Note that taking a fish home is taken as a proxy for consuming the fish for the purpose of this paper. The main regression uses weights in following with
 \textcite{backstrom2023}, which also uses the NOAA dataset to answer demographic questions about angling.
 However, there may be concerns that adding weights introduces unexpected biases and increase standard
 deviation; therefore I present unweighted results in the appendix. Results are broadly similar independent of weighting. 
@@ -78,9 +77,9 @@ The first stage regresses site utility on variables that depend on both angler $
 \label{eq:first_stage}
 U_{ij} = \beta_a a_j * d_i + \beta_h h_ij + \beta_l l_{j*shore} * d_i  + \beta_t t_{ij} \beta_m m_{ij}+ \delta_j
 \end{equation}
-where $d_i$ refers to angler $i$'s home zip code demographics: percent Hispanic, Black, and college educated. (Income was excluded due to collinearity with education). $a_j$ refers to number of advisories at site $j$ in a proxy for site-specific pollution; $\beta_a$ reflects the differential WTP of each zipcode demographic to avoid advisories, except college education. The latter is excluded due to high correlation with income; to avoid collinearity between income and college education, the AIC-minimized specification is chosen for each demographic interaction.
+where $d_i$ refers to angler $i$'s home zip code demographics: percent Hispanic, Black, unemployed, and college educated. (Income was excluded due to collinearity with education). $a_j$ refers to number of advisories at site $j$ in a proxy for site-specific pollution; $\beta_a$ reflects the differential WTP of each zipcode demographic to avoid advisories, except college education. The latter is excluded due to high correlation with income; to avoid collinearity between income and college education, the AIC-minimized specification is chosen for each demographic interaction.
 
-$h_ij$ refers to the dissimilarity in demographics between site $j$ and home zipcode of angler $i$, addressing whether disparities can be explained by homophilic preferences. In following with \textcite{backstrom2023}'s preferred specification, I measure homophilic distance as the positive differences in percentage Black/Hispanic between site and home zipcode, literally $max(Site_{Black} - Home_{Black},0)$, thus assuming site percentage Black only matters if it is greater than an angler's home zip percentage Black. Departing from \textcite{backstrom2023} by using averaged site \textit{visitor} home zipcode demographics, rather than the site zipcode demographics. This is a more direct measure of angler demographics at the site, and indeed, homophily effects are consistently stronger using visitor home zipcode rather than site zipcode demographics. The AIC-minimized specification calculated college-educated-based homophily over income-based  homophily. 
+$h_{ij}$ refers to the dissimilarity in demographics between site $j$ and home zipcode of angler $i$, addressing whether disparities can be explained by homophilic preferences. In following with \textcite{backstrom2023}'s preferred specification, I measure homophilic distance as the positive differences in percentage Black/Hispanic between site and home zipcode, literally $max(Site_{Black} - Home_{Black},0)$, thus assuming site percentage Black only matters if it is greater than an angler's home zip percentage Black. Departing from \textcite{backstrom2023} by using averaged site \textit{visitor} home zipcode demographics, rather than the site zipcode demographics. This is a more direct measure of angler demographics at the site, and indeed, homophily effects are consistently stronger using visitor home zipcode rather than site zipcode demographics. The AIC-minimized specification calculated college-educated-based homophily over income-based  homophily. 
 
 $l_{js}$ represents expected landing for shore anglers at site $j$; expected landing for boat anglers is excluded since it does not explain site choice. In accordance, $\beta_{l}$ represents the differential WTP of different demographics for higher landings. The AIC-minimized specification chose income over college education for interaction with expected landing. Finally, $m_{ij}$ refers to mode-specific site characteristics interacted with angler mode, such as shore fishing expected landing. 
 
