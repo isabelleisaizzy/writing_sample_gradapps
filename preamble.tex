@@ -39,6 +39,9 @@
 % \subsection, so every figure and table is typeset inside the (sub)section that
 % discusses it.
 \usepackage[section]{placeins}
+\usepackage{afterpage}   % \afterpage{\clearpage}: flush pending floats at the *next* page
+                         % break, so full-page tables are emitted before the text that
+                         % would otherwise be stranded on a mostly empty page.
 \makeatletter
 \let\zz@orig@subsection\subsection
 \renewcommand{\subsection}{\FloatBarrier\zz@orig@subsection}
