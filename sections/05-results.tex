@@ -25,21 +25,7 @@ All of these effect sizes are large relative to the mean likelihood of consuming
 
 However, especially as these effect sizes are so large, there may be a concern that the linear probability model estimates probabilities that exceed 1 or go beneath zero. Additionally, the weights increase standard deviation and potentially introduce other biases. To address these concerns, I run regression~\eqref{eq:main} with unweighted data, and then use probit and logit models also with unweighted data. Results are displayed in Table~\ref{tab:robust-models}; each table cell represents a different regression, where the column name is the name of the independent demographic variable, and the row name describes the regression model type. These alternative specs have similar signs and significance, if attenuated. 
 
-Another robustness check concerns the advisory systems. Since Maryland and Virginia have different methods of establishing fish advisories, results may reflect different fish advisory systems rather than demographic discrepancies, especially if Maryland and Virginia have large demographic differences. Table~\ref{tab:by-state} shows that the demographic coefficients in Maryland are essentially zero, while the demographic coefficients in Virginia are around twice as large as the coefficients in the combined Virginia-Maryland results. This implies that most of the demographic discrepancies identified come from Virginia. This is to be expected, as we saw earlier in the distribution of advisory levels by trip that Virginia was responsible for most of the trips that ate fish with “serious advisories.”
-
 \input{tables/tab-unweighted-probit-logit}
-
-\input{tables/tab-exposure-by-state}
-
-Since Maryland’s demographic results are null, one might hypothesize that Virginia’s advisories inflate the dangers of eating certain fish species. Virginia’s advisory levels only go up to “safe to eat twice a month,” so perhaps all fish that have even very small amounts of pollutant in them fall under that advisory level. In this scenario, the coefficients on overall demographics may be biased upwards if Virginia has a higher proportion of these demographics than Maryland.
-
-\input{tables/tab-md-va-demographics}
-
-For reference, Table~\ref{tab:md-va-demographics} shows demographic means of anglers’ home zip codes by state. Virginia has a higher home zip code percentage of Black residents, a lower percentage of college educated residents, and a smaller average median income. However, these percentage points differences in demographics across states are fairly small, on the order of 5\%. This indicates that the Black, income, and college
-coefficients from the main results may be biased upwards if Virginia’s advisories overestimate advisory severity, but only very slightly.
-
-In any case, as the coefficients on Black, Hispanic, Unemployment, College Educated, and Low-income within Virginia all are at least significant at the 5\% level, there is undeniably a disparity in fish pollution exposure across these demographics in Virginia if not in Maryland. It is also possible that Virginia has more serious advisories simply because Virginia is more polluted than Maryland (rather than because the advisory
-systems are different), in which case the coefficients are accurate.
 
 There may also be a concern that designating “serious advisory” as corresponding to “safe to eat 2 times a month” or less is an arbitrary decision that results are sensitive to. To address this concern, I run the same regression where a “serious advisory” corresponds to “safe to eat less than once a month”, “safe to eat once a month”, “safe to eat three times a month”, “safe to eat five times a month”, and “safe to eat eight times a month.” These levels are based off the distribution of trips by advisory level; there are no or very few trips that eat fish that are safe to eat at specifically the 4,6, or 7 times a month level. Note that each “serious advisory” level includes all the more severe advisory levels underneath it; for example, setting “serious advisory” as “safe to eat five times a month” means that advisory level “safe to eat three times a month” is also included as a “serious advisory.”
 
