@@ -1,0 +1,46 @@
+% =============================================================================
+%  Fishing for Answers: Explaining Environmental Justice Disparities in
+%  Chesapeake Bay Recreational Angling
+%  Isabelle Zheng -- Smith College Economics Honors Project, April 2024
+%
+%  Build:  pdflatex 30_page  ->  biber 30_page  ->  pdflatex 30_page  ->  pdflatex 30_page
+%          (or simply:  latexmk -pdf 30_page)
+% =============================================================================
+\documentclass[12pt,letterpaper]{article}
+\input{preamble}
+
+\begin{document}
+
+% --- Front matter ------------------------------------------------------------
+\input{sections/00-titlepage}
+\input{sections/00-abstract}
+
+% --- Main text (page numbering restarts at 1 after the title page) -------------
+\input{sections/01-introduction}
+\input{sections/02-literature-review}
+\input{sections/03-data}
+\input{sections/04-methodology}
+\input{sections/05-results}
+\input{sections/06-discussion}
+
+% --- Bibliography ----------------------------------------------------------------
+% Only works that are cited in the text are printed.  To print *every* entry in
+% refs.bib (as the original PDF did), uncomment the next line.
+% \nocite{*}
+\clearpage
+\printbibliography[title=Bibliography]
+
+% --- Appendices (pages and floats are numbered A.1, A.2, ...) -------------------
+\clearpage
+\appendix
+\pagenumbering{arabic}
+\renewcommand{\thepage}{A.\arabic{page}}
+\setcounter{table}{0}
+\renewcommand{\thetable}{A.\arabic{table}}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{A.\arabic{figure}}
+
+\input{sections/appendix-a}
+\input{sections/appendix-b}
+
+\end{document}
