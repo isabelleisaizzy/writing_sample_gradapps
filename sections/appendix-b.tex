@@ -157,3 +157,21 @@ serious advisories.
 \label{fig:map-placeholder}
 \end{figure}
 
+\subsection{Second Stage of the Site Choice Model}\label{app:second-stage}
+
+The first stage of the site choice model in~\eqref{eq:first_stage} absorbs every fixed site
+characteristic into the site fixed effects $\delta_j$, so it says nothing about \emph{which}
+attributes of a site make anglers want to go there. The second stage recovers that by regressing the
+estimated $\delta_j$ on observed site characteristics, following \textcite{murdock2006}.
+
+Table~\ref{tab:murdock-second-stage} reports the results. The ``Driving Minutes'' column rescales each
+FGLS coefficient by the first-stage travel-time coefficient, expressing it as the number of minutes an
+angler would drive for a one-unit change in that characteristic; it is a point conversion, so its
+significance markers are inherited from the FGLS column. Number of advisories enters positively, which
+is worth flagging: conditional on the site attributes selected here, more-advisoried sites are more
+attractive, not less. This is consistent with the null differential willingness to pay to avoid
+advisories found in the first stage, and suggests advisory counts proxy for unobserved site quality
+(advisories are issued where fish are caught) rather than deterring anglers.
+
+\input{tables/tab-murdock_second_stage}
+

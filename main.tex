@@ -12,7 +12,10 @@
 \begin{document}
 
 % --- Front matter ------------------------------------------------------------
-\input{sections/00-titlepage}
+% main.tex is the complete thesis, so it keeps the formal title page.  The length-limited
+% writing-sample builds (10/20/25/30_page) use sections/00-titlepage.tex, the abridged
+% cover that links back to the full version.
+\input{sections/00-titlepage-full}
 \input{sections/00-abstract}
 
 % --- Main text (page numbering restarts at 1 after the title page) -------------
