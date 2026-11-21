@@ -35,7 +35,7 @@ preferences. Summary statistics on this dataset can be found in Appendix~\ref{ap
 
 \subsection{Demographic Data}\label{sec:demographic-data}
 
-Since the NOAA survey does not include racial or economic variables, I use angler’s home zip code in conjunction with Census zip code data as proxies for demographics. This means I examine therelationship between demographics and fish pollution exposure via the effect of an increase in percentage of a certain demographic in an angler’s home zip code, rather than the effect of an angler being that certain demographic.
+Since the NOAA survey does not include racial or economic variables, I use angler’s home zip code in conjunction with Census zip code data as proxies for demographics. This means I examine the relationship between demographics and fish pollution exposure via the effect of an increase in percentage of a certain demographic in an angler’s home zip code, rather than the effect of an angler being that certain demographic.
 
 The demographic zip code dataset I use is the American Community Survey (ACS) 5-year estimates from the
 2018-2022 period. The ACS gathers
@@ -66,18 +66,13 @@ levels range from “Do not eat” to “Safe to eat 8 times a month,” while V
 \label{fig:trips-by-advisory}
 \end{figure}
 
-
 Figure~\ref{fig:trips-by-advisory} presents the (weighted) distribution of trips that consumed fish at each
-advisory level, with advisory level 10 substituting for trips that did not consume fish with any advisories.
-The highest number of fishing trips fall into this latter category: anglers are generally eating
-fish without any advisory warnings. Anglers fishing in Virginia constitute both the majority of anglers that eat fish
-with the most serious advisory warnings and the majority of anglers that eat fish with no advisory warnings.
-This may be because Virginia’s advisory levels only go up to 2 meals per month rather than Maryland’s 8 (the
+advisory level. The highest number of fishing trips have no advisory warning. Anglers fishing in Virginia constitute both the majority of anglers that eat fish with the most serious advisory warnings and the majority of anglers that eat fish with no advisory warnings. This may be because Virginia’s advisory levels only go up to 2 meals per month rather than Maryland’s 8 (the
 tiny sliver of Virginia at 5 meals per month reflects the trips in Virginia that go to the Potomac River,
 which is under Maryland’s system of advisories), or because Virginia’s bodies are more polluted.
 
 Thus for generalizability across states, I measure exposure to polluted fish as whether or not the fisherman
-brings home a fish with advisory level up to 2 (that is, a fish that is safe to eat up to twice per month). I label these advisories as “serious advisories.” This is because it is the least severe advisory level that is shared across Virginia and Maryland. Since these advisory systems are clearly different across state, I test the same regressions on states separately in the robustness checks. Additionally, as the “serious advisory” level of twice a month is somewhat arbitrary, I also regress exposure at different advisory levels in the robustness checks.
+brings home a fish with advisory level up to 2 (that is, a fish that is safe to eat up to twice per month). I label these advisories as “serious advisories,” and choose this level to measure because it is the least severe level that shared across Virginia and Maryland. Additionally, as the “serious advisory” level of twice a month is somewhat arbitrary, I also regress exposure at different advisory levels in the robustness checks.
 
 To connect advisories to a particular fishing trip in the NOAA fishing survey, I sort the fishing site to the
 appropriate state-drawn advisory body of water. To do this, I sort each fishing site to the closest advisory
@@ -126,77 +121,10 @@ Another important potential mechanism is distance. Figure~\ref{fig:map-advisorie
 \label{fig:map-advisories}
 \end{figure}
 
-A final potential mechanism might be species preference. If minorities prefer more polluted types of fish, such as game and bottomfeeder fish, this would explain disparities. Table~\ref{tab:preferred-species} displays the top five most popular species by
-demographic (again, using interviews from the top 10\% for percentage of home zip code that is a certain
-demographic to proxy for demographics). Bold and (b) denotes that the fish is a bottomfeeder, while (g) indicates a game fish (both of which accumulate higher levels of toxins than other fish types). While \textcite{floyd2002} find that preferred species vary by
+A final potential mechanism might be species preference. If minorities prefer more polluted types of fish, such as game and bottomfeeder fish, this would explain disparities. Table~\ref{tab:preferred-species} displays the top five most popular species by demographic (again, using interviews from the top 10\% for percentage of home zip code that is a certain demographic to proxy for demographics). Bold and (b) denotes that the fish is a bottomfeeder, while (g) indicates a game fish (both of which accumulate higher levels of toxins than other fish types). While \textcite{floyd2002} find that preferred species vary by
 demographics, Table~\ref{tab:preferred-species} shows little demographic variation in preferences for
 different types of fish.
 
 \input{tables/tab-preferred-species}
 
-\subsection{Data Limitations}\label{sec:data-limitations}
 
-The NOAA data indicates whether someone interviewed brings home a fish and I assume in this paper that this
-indicates that the fish is consumed. However, there is no information on how many servings of fish are being
-eaten, how often those servings are eaten, or how big those servings are. Therefore it is hard to say how
-dangerous consumption of a fish with an advisory really is.
-
-For example, suppose this paper finds that anglers from low-income zip codes are more exposed to fish
-pollution. It is possible that anglers from these low-income zip codes share their catch with many people,
-such that no one has more than one serving of fish once a month. Then if that fish has an advisory that is
-only as serious as “safe to eat once a month” or “safe to eat twice a month,” that angler and their family is
-actually consuming fish safely and the higher exposure rates are an overstatement. Alternatively, it is possible that anglers from high-income areas, despite
-bringing home fewer fish with serious advisories, eat all of the fish themselves and thus have perhaps three
-or more servings of a fish that is “safe to eat twice a month” – in which case they would be very exposed in a
-way that the data cannot pick up. For context, \textcite{burger1999} find that Black fishers in the Savannah
-river in South Carolina fish more often and eat larger serving sizes; \textcite{burger2002} similarly finds
-that in Newark’s Estuary, nonwhite fishers have higher fish consumption. If the same is true in the
-Chesapeake, the data used here may underestimate the pollution exposure of anglers from highly Black or
-Hispanic zip codes.
-
-Similarly, the data lacks information on whether the people consuming the caught fish are special populations
-for whom exposure is more dangerous; eg, pregnant women and children. If certain zipcode-level demographics of
-anglers are more likely to share their food with pregnant women and children, this paper does not pick up on
-the danger of that added exposure.
-
-Another limitation is that this regression design assumes an advisory level of “safe to eat 2 times a month”
-has equivalent meanings in Maryland and Virginia. However, as Maryland Virginia have different advisory
-systems, this may not be the case. To address this I run the main regression~\eqref{eq:main} by state and by
-advisory levels.
-
-Finally, this data uses Census zip-code level demographic variables rather than actual demographics.
-Consequently, in this paper I interpret my results as demonstrating the relationship between exposure and
-zipcode-level demographics, rather than individual angler demographics. This is because anglers of different
-demographics from the same zipcode may share characteristics that are associated with the zip-code level
-demographics.
-
-However, if I were to interpret my results as demonstrating the relationship between exposure and actual
-demographics, the usage of proxies may bias the demographic coefficients. One might imagine, for instance,
-that whites are more likely to be anglers than their nonwhite counterparts. In this case, the data would
-underestimate the strength of the relationship between being a racial minority and exposure to fish pollution.
-
-To examine this concern, I look at demographic results from a 2005 Virginia Polytechnic Institute and State
-University survey of anglers in the Chesapeake Bay. In this survey, anglers in Virginia and Maryland were
-asked to self-identify their race and provide information on their income and education level. Thus the survey
-provides an opportunity to compare how well this paper’s zip code demographic data corresponds to the actual
-demographics of the angling population in the Chesapeake. For better comparability, I compare the Virginia
-Polytechnic data not to the NOAA-and-Census data used in this paper, but to NOAA-and-Census data from the same
-general time period as the Virginia Polytechnic survey.
-
-Results show that the actual angling population is slightly less college educated and less Hispanic than the
-zip code proxies would indicate. This implies that this paper’s estimated effect of being from a 100\%
-Hispanic is an underestimate, while the estimated effect of being from a 100\% college educated zipcode an
-overestimate. A more detailed discussion of zip code proxies and the comparison with the Virginia Polytechnic
-survey can be found in Appendix~\ref{app:zip-proxies}.
-
-Survey response bias may also influence results. If certain demographics are more or less likely to agree to
-be interviewed by NOAA, the estimated coefficients on demographics’ relationship with fish pollution exposure
-may be biased. Reviewing the literature on survey response rates, it appears that across surveys that
-interview multiple demographics, white, college educated, employed populations are more willing to complete
-surveys \parencite{stone2023,sykes2010,couper2007,roberts2020}. This implies that this paper’s coefficients on
-percent home zip code Hispanic, percent home zip code Black, percent zip code unemployed, and median home zip
-code income are underestimates, while the coefficient on college education is an overestimate.
-
-This survey response bias literature in conjunction with zip code proxy biases indicate that the coefficient
-on an angler being college educated may be an overestimate, and that the coefficients associated with an
-angler being Hispanic, Black, higher-income, and unemployed are underestimates.
