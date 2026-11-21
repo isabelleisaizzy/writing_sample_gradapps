@@ -23,15 +23,13 @@ The coefficient for Hispanic has an unexpected sign; an angler’s home zip code
 
 All of these effect sizes are large relative to the mean likelihood of consuming fish with serious advisory of 4\%; for instance, the 1 percentage point decrease in likelihood of polluted fish consumption associated with an angler’s home zip code being 10 percentage points more college educated represents a 25\% decrease from the mean.
 
-However, especially as these effect sizes are so large, there may be a concern that the linear probability model estimates probabilities that exceed 1 or go beneath zero. Additionally, the weights increase standard deviation and potentially introduce other biases. To address these concerns, I run regression~\eqref{eq:main} with unweighted data, and then use probit and logit models also with unweighted data. Results are displayed in Table~\ref{tab:robust-models}; each table cell represents a different regression, where the column name is the name of the independent demographic variable, and the row name describes the regression model type. These alternative specs have similar signs and significance, if attenuated. 
+However, especially as these effect sizes are so large, there may be a concern that the linear probability model estimates probabilities that exceed 1 or go beneath zero. Additionally, the weights increase standard deviation and potentially introduce other biases. To address these concerns, I run regression~\eqref{eq:main} with unweighted data, and then use probit and logit models also with unweighted data. Results are displayed in Table~\ref{tab:unweighted-probit-logit}; each table cell represents a different regression, where the column name is the name of the independent demographic variable, and the row name describes the regression model type. These alternative specs have similar signs and significance, if attenuated. 
 
-\input{tables/tab-unweighted-probit-logit}
 
 There may also be a concern that designating “serious advisory” as corresponding to “safe to eat 2 times a month” or less is an arbitrary decision that results are sensitive to. To address this concern, I run the same regression where a “serious advisory” corresponds to “safe to eat less than once a month”, “safe to eat once a month”, “safe to eat three times a month”, “safe to eat five times a month”, and “safe to eat eight times a month.” These levels are based off the distribution of trips by advisory level; there are no or very few trips that eat fish that are safe to eat at specifically the 4,6, or 7 times a month level. Note that each “serious advisory” level includes all the more severe advisory levels underneath it; for example, setting “serious advisory” as “safe to eat five times a month” means that advisory level “safe to eat three times a month” is also included as a “serious advisory.”
 
 These results are shown in Table~\ref{tab:advisory-levels}. When changing the advisory level that “serious advisory”
 
-\input{tables/tab-by-advisory-level}
 
 corresponds to, the significance and signs on Black, unemployment, and low-income remain consistent; being from a zip code with higher percentages of Black, unemployed, or low-income residents consistently corresponds with being more exposed to pollution. Moreover, the coefficients on these Black and unemployment actually grow as more advisory levels are added. However, the coefficients on college education and log income lose significance when adding less severe advisories, although they remain negative. This may correspond to richer and more college educated populations being willing to eat fish with less severe advisories on them.
 
@@ -41,8 +39,6 @@ A quick look at advisory levels by state reveals in Table~\ref{tab:md-levels} th
 combined Virginia-Maryland results. This points to Hispanic fishing communities being heterogenous across state lines. 
 
 In sum, zipcode-level college education and log income disparities shrink in significance at less severe advisory levels. Additionally, anglers from highly Hispanic zip codes are significantly more exposed in Maryland and significantly less exposed in Virginia. Besides these cases, main regression disparity results are robust across model type, weighting, and advisory levels.
-\input{tables/tab-maryland-by-level}
-\input{tables/tab-virginia-by-level}
 
 \subsection{Examining Potential Mechanisms for Disparities in Exposure}\label{sec:results-mechanisms}
 I begin with exploring the explanatory power of site choice and related mechanisms on pollution disparities. From there I explore at-site behavioral differences as well as the racial-income hypothesis. As the coefficient on low-income is the inconsistently significant, I only investigate the other five demographic variables for the remainder of the paper: zip percent Black, Hispanic, unemployment, and median logged income. 
