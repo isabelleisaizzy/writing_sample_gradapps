@@ -73,6 +73,10 @@
 \newcommand{\figimg}[2][0.85]{%
   \includegraphics[width=#1\linewidth,height=0.72\textheight,keepaspectratio]{figures/#2}}
 
+% Driving-time equivalents quoted in the prose, regenerated with the first-stage
+% table so the sentences cannot drift from it.  See the header of that file.
+\input{tables/_firststage_numbers}
+
 % --- Bibliography (Chicago author-date, as in the original) ----------------------
 \usepackage[authordate,backend=biber,isbn=false]{biblatex-chicago}
 \addbibresource{refs.bib}

@@ -1,0 +1,35 @@
+% =============================================================================
+%  Driving-time equivalents quoted in the prose, in the units the prose uses.
+%
+%  GENERATED -- do not hand-edit. Written by
+%  code/scratchwork/mode_preference_firststage.R alongside
+%  tab-mode_preference_firststage.tex, and copied here by
+%  code/sync_outputs_to_writing_sample.sh. Hand edits are overwritten on the
+%  next sync, which is exactly how the table's \label and its
+%  "Coethnic-Amenity" row labels were lost before.
+%
+%  Each value is beta_k / |beta_time| from that table's "Minutes of Driving"
+%  column, rescaled to the increment the sentence quotes and rounded to a whole
+%  minute. The amenity shares are 0-1 in the model, so a 10-percentage-point
+%  move is one tenth of the tabled coefficient; unemployment is quoted per
+%  single percentage point, so one hundredth. Income is in $1,000s, so the $10k
+%  figure is ten times the tabled per-$1k value.
+% =============================================================================
+
+% Hispanic coethnic-amenity, per 10 pp more Hispanic than the angler's home ZIP
+\newcommand{\HispanicCoethnicMinutes}{47}
+
+% Black coethnic-amenity, per 10 pp more Black than the angler's home ZIP
+\newcommand{\BlackCoethnicMinutes}{18}
+
+% Unemployment-amenity, per 1 pp more unemployed than the angler's home ZIP
+\newcommand{\UnemploymentAmenityMinutes}{8}
+
+% Income-amenity, per $10,000 LOWER visitor median income than the home ZIP.
+% hom_income = pmin(visitors_income - home_income, 0), so the term is non-zero
+% only where a site's visitors are poorer than the angler's own ZIP and the
+% positive coefficient reads as avoidance of those sites.
+\newcommand{\IncomeAmenityMinutes}{12}
+
+% Shore angler x shore fishery available, vs a boat angler at the same site
+\newcommand{\ShoreFisheryMinutes}{46}

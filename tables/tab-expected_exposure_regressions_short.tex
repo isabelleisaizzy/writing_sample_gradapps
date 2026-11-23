@@ -1,0 +1,37 @@
+% Short-version (10-page) variant of tab-expected_exposure_regressions.tex:
+% Panel B (mode-specific channels) dropped and the table turned upright, so the
+% discussion can sit on the same page.  Upright the eleven columns run 477pt
+% against a 434pt block, so adjustbox scales them to 91% (about 9pt type).
+\begin{table}[htbp]
+\centering
+\caption{Expected Exposure Under Counterfactual Site-Choice Scenarios}
+\label{tab:expected-exposure}
+\footnotesize\singlespacing
+\setlength{\tabcolsep}{2pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lcccccccccc}
+\toprule
+ & \begin{tabular}[b]{@{}c@{}}Actual\\Exposure\end{tabular} & \begin{tabular}[b]{@{}c@{}}Baseline\end{tabular} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Driving Time\\at Pop. Avg.\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Demographic-\\Amenity Zeroed\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Advisory\\WTP Zeroed\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Landing Spread\\Zeroed\end{tabular}} \\
+\cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9} \cmidrule(lr){10-11}
+ &  &  & Coef. & \% Expl. & Coef. & \% Expl. & Coef. & \% Expl. & Coef. & \% Expl. \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) \\
+\midrule
+Black & 0.091** & 0.067*** & 0.083*** & -23.6 & 0.030** & 55.4 & 0.072*** & -7.8 & 0.057*** & 14.7 \\
+ & (0.040) & (0.018) & (0.013) &  & (0.012) &  & (0.018) &  & (0.016) &  \\
+\addlinespace
+Hispanic & -0.129** & -0.108*** & -0.110*** & -1.2 & -0.080*** & 26.2 & -0.104*** & 4.4 & -0.100*** & 8.1 \\
+ & (0.052) & (0.020) & (0.018) &  & (0.015) &  & (0.020) &  & (0.018) &  \\
+\addlinespace
+Log(Income) & -0.060** & -0.065*** & -0.077*** & -18.3 & -0.045*** & 30.6 & -0.061*** & 5.5 & -0.056*** & 13.8 \\
+ & (0.026) & (0.009) & (0.005) &  & (0.007) &  & (0.009) &  & (0.007) &  \\
+\addlinespace
+Unemployment & 0.710* & 0.295** & 0.478*** & -61.8 & -0.028 & 109.4 & 0.387** & -31.2 & 0.239* & 19.1 \\
+ & (0.397) & (0.133) & (0.083) &  & (0.084) &  & (0.140) &  & (0.119) &  \\
+\addlinespace
+\midrule
+Observations & 11,162 & 11,162 & 11,162 &  & 11,162 &  & 11,162 &  & 11,162 &  \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\vspace{3pt}{\footnotesize\raggedright \emph{Notes:} Each coefficient is a separate univariate regression of the column's outcome on the row's demographic. Column (1) uses actual exposure; all others use expected exposure. Baseline reflects expected exposure based solely off of mode and site; each counterfactual shuts off one potential mechanism channel. All columns are interview level, weighted by NOAA interview weights, with standard errors clustered by home ZIP (CR2) in parentheses. *, **, and *** denote significance at the 10, 5, and 1 percent levels.\par}
+\end{table}

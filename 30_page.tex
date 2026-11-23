@@ -49,9 +49,7 @@ and over eleven thousand observations.
 \end{figure}
 
 
-I additionally use NOAA’s registry of fishing sites when examining whether certain demographics are more willing to drive to avoid advisories (government issued warnings on which fish are toxic to eat). This dataset contains site characteristics such as the presence of
-boating ramps, which I use as controls to isolate the effect of a site having advisories on angler
-preferences. Summary statistics on this dataset can be found in Appendix~\ref{app:site-choice}.
+I additionally use NOAA’s registry of fishing sites when examining whether certain demographics are more willing to drive to avoid advisories (government issued warnings on which fish are toxic to eat). This dataset contains site characteristics such as the presence of shore fishing, which I use to interact with demographics to observe differential amenity preferences across demographics. Summary statistics on this dataset can be found in Appendix~\ref{app:site-choice}.
 
 \subsection{Demographic Data}\label{sec:demographic-data}
 
@@ -76,7 +74,7 @@ To measure exposure to toxic fish, I use state government issued fishing advisor
 The two datasets vary in a few ways. The Maryland set of advisories has a much smaller number of water bodies (371) than the Virginia set (1,020), reflecting that Virginia allows advisories
 to vary by location more than Maryland does. (One can also see this in the maps of advisory bodies shown in
 Appendix~\ref{app:methods}). Another difference lies in the range of advisory levels; Maryland’s advisory
-levels range from “Do not eat” to “Safe to eat 8 times a month,” while Virginia’s range from “Do not eat” to “Safe to eat 1 serving size 2 times a month.” Additionally, Maryland’s advisory dataset contains advisories for PFOS (a chemical used in non stick and stain resistant items), PCB’s, mercury, and pesticides, while Virginia’s advisory pollutants are mercury, PCB’s, dioxins (a toxic chemical created from incinerating trash), and kepone (a pesticide). 
+levels range from “Do not eat” to “Safe to eat 8 times a month,” while Virginia’s range from “Do not eat” to “Safe to eat 1 serving size 2 times a month.” Additionally, Maryland’s advisory dataset contains advisories for PFOS (a chemical used in non stick and stain resistant items), PCB’s, mercury, and pesticides, while Virginia’s advisory pollutants are mercury, PCB’s, dioxins (a toxic chemical created from incinerating trash), and kepone (a pesticide).\footnote{This assumes an advisory level of “safe to eat 2 times a month” has equivalent meanings in Maryland and Virginia; the two states run different advisory systems, so this may not hold.}
 
 \begin{figure}[htbp]
 \centering
@@ -158,10 +156,6 @@ for whom exposure is more dangerous; eg, pregnant women and children. If certain
 anglers are more likely to share their food with pregnant women and children, this paper does not pick up on
 the danger of that added exposure.
 
-Another limitation is that this regression design assumes an advisory level of “safe to eat 2 times a month”
-has equivalent meanings in Maryland and Virginia. However, as Maryland and Virginia have different advisory
-systems, this may not be the case.
-
 Finally, this data uses Census zip-code level demographic variables rather than actual demographics.
 Consequently, results only demonstrate the relationship between exposure and zipcode-level demographics, rather than individual angler demographics. This is because anglers of different demographics from the same zipcode may share characteristics that are associated with the zip-code level demographics.
 
@@ -179,15 +173,15 @@ Polytechnic data not to the NOAA-and-Census data used in this paper, but to NOAA
 general time period as the Virginia Polytechnic survey.
 
 Results show that the actual angling population is slightly less college educated and less Hispanic than the
-zip code proxies would indicate. This implies that this paper’s estimated effect of being from a 100\%
-Hispanic is an underestimate, while the estimated effect of being from a 100\% college educated zipcode an
+zip code proxies would indicate. This implies that this paper’s estimated effect of being from a highly
+Hispanic zipcode is an underestimate, while the estimated effect of being from a highly educated zipcode an
 overestimate. A more detailed discussion of zip code proxies and the comparison with the Virginia Polytechnic
 survey can be found in Appendix~\ref{app:zip-proxies}.
 
 Survey response bias may also influence results. If certain demographics are more or less likely to agree to
 be interviewed by NOAA, the estimated coefficients on demographics’ relationship with fish pollution exposure
 may be biased. Reviewing the literature on survey response rates, it appears that across surveys that
-interview multiple demographics, white, college educated, employed populations are more willing to complete
+interview multiple demographics, white, college educated, and employed populations are more willing to complete
 surveys \parencite{stone2023,sykes2010,couper2007,roberts2020}. This implies that this paper’s coefficients on
 percent home zip code Hispanic, percent home zip code Black, percent zip code unemployed, and median home zip
 code income are underestimates, while the coefficient on college education is an overestimate.

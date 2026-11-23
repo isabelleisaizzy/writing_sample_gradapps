@@ -14,7 +14,7 @@
 % --- Front matter ------------------------------------------------------------
 \input{sections/00-titlepage}
 \begin{abstract}
-\noindent This paper studies environmental justice through the lens of exposure to toxic fish in the Chesapeake Bay. I combine eleven thousand NOAA Marine Recreational Information Program intercept interviews from 2021--2022 with state fish consumption advisories and Census ZIP code demographics. I find that having a home zipcode with a 10 percentage point higher share of Black residents are about 1 percentage point more likely to consume contaminated fish; this disparity is half-explained by site choice. I then conduct a two-stage random utility site choice model, which finds that anglers are willing to drive 19 minutes to avoid sites 10 percentage points more Black than their home zipcode (controlling for a vector of covariates including driving times and site fixed effects). Running a counterfactual simulation where anglers have no coethnic-amenity preferences halves the disparity. Similar analyses are performed on other exposure disparities across other zipcode demographics, including income, unemployment, and Hispanic ethnicity. Results suggest coethnic-amenity preferences may create environmental justice disparities even without explicit discrimination. Policy suggestions include incentivizing cross-demographic mixing, remediating specific water bodies, and reducing overall exposure by disincentivizing fishing at polluted sites. 
+\noindent This paper studies environmental justice through the lens of exposure to toxic fish in the Chesapeake Bay. I combine eleven thousand NOAA Marine Recreational Information Program intercept interviews from 2021--2022 with state fish consumption advisories and Census ZIP code demographics. I find that having a home zipcode with a 10 percentage point higher share of Black residents are about 1 percentage point more likely to consume contaminated fish; this disparity is half-explained by site choice. I then conduct a two-stage random utility site choice model, which finds that anglers are willing to drive \BlackCoethnicMinutes{} minutes to avoid sites 10 percentage points more Black than their home zipcode (controlling for a vector of covariates including driving times and site fixed effects). Running a counterfactual simulation where anglers have no coethnic-amenity preferences halves the disparity. Similar analyses are performed on other exposure disparities across other zipcode demographics, including income, unemployment, and Hispanic ethnicity. Results suggest coethnic-amenity preferences may create environmental justice disparities even without explicit discrimination. Policy suggestions include incentivizing cross-demographic mixing, remediating specific water bodies, and reducing overall exposure by disincentivizing fishing at polluted sites. 
 \end{abstract}
 
 % --- Main text (page numbering restarts at 1 after the title page) -------------
@@ -50,7 +50,7 @@ I first conduct a simple OLS linear regression for each demographic with robust 
 
 \begin{equation}
 \label{eq:main}
-Y_i = \beta_0 + \beta_1\,d_z + \epsilon_i
+Y_i = \beta_0 + \beta_d\,d_z + \epsilon_i
 \end{equation}
 
 \noindent where $Y_i$ indicates whether the interviewed angler took home a fish with an advisory level at least as
@@ -62,40 +62,42 @@ angler’s home zip code that is that demographic. Note that taking a fish home 
 
 \subsection{Site Choice Theories}\label{sec:method-site-choice}
 
-To examine whether these demographic disparities are explained by site choice, I add site fixed effects to the original model~\eqref{eq:main} for each demographic:
+To examine whether these demographic disparities are explained by site choice, I add site fixed effects to the original model~\eqref{eq:main} for each demographic (the intercept is absorbed by the site fixed effects $\alpha_j$):
 
 \begin{equation}
 \label{eq:site-fe}
-Y_i = \beta_1^f\,d_z + \alpha_j + \epsilon_i
+Y_{ij} = \beta_d^f\,d_z + \alpha_j + \epsilon_{ij}
 \end{equation}
 
 Similar to analyses of the gender wage gap, I use a Gelbach decomposition to observe how powerful site FE are in explaining disparities:
 \begin{equation}
 \label{eq:gelbach-decomp}
-\beta_d-\beta_d^f=\sum^J_{j=1}\hat{\pi}_j\alpha_k
+\beta_d-\beta_d^f=\sum^J_{j=1}\hat{\pi}_j\alpha_j
 \end{equation} 
 where $\hat{\pi}_j$ represents the coefficient on demographic $d_z$ from regressing exposure on each site $j$ with $d_z$. Each term in the summation represents the fraction of the exposure disparity accounted for by site $j$. Standard errors are clustered by zip. 
 
 Then, I use a conditional logit site choice model; these models predict what choice will be made from a finite list of options, and they assume that utility can be estimated linearly based on characteristics of the choice-maker and of the choice. This section explores whether pollution disparities are explained by residential sorting, differential preferences, demographic-amenity sorting, or differential WTP to avoid pollution. Following \textcite{murdock2006}, I use a 2-stage model to remove confounding from unobserved site characteristics. Probability that angler $i$ picks site $j$ is modelled as
 \begin{equation}
 \label{eq:probability}
-P_{ij} = e^{u_{ij}}/\sum^J_{k=1} e^{v_{ik}} 
+P_{ij} = \frac{e^{V_{ij}}}{\sum^J_{k=1} e^{V_{ik}}}
 \end{equation}
+
+\noindent where $V_{ij}$ is the deterministic component of utility, specified in \eqref{eq:first_stage} below; $k$ indexes the sites in angler $i$'s choice set; and total utility is $U_{ij} = V_{ij} + \varepsilon_{ij}$.
 
 The first stage regresses site utility on variables that depend on both angler $i$ and site $j$ (such as driving time), and site fixed effects $\delta_j$. As such the first stage is the relevant part of the model for understanding environmental justice disparities, and the point of focus of this paper. 
 \begin{equation}
 \label{eq:first_stage}
-U_{ij} = \beta_a a_j * d_i + \beta_h h_ij + \beta_l l_{j*shore} * d_i  + \beta_t t_{ij} + \beta_m m_{ij}+D_{ij}+ \delta_j
+V_{ij} = \beta_a\,a_j d_z + \beta_h h_{ij} + \beta_l\,\mathbf{1}\{m_i = \text{shore}\}\,l_{js} d_z  + \beta_t t_{ij} + \beta_q q_{ij} + \delta_j
 \end{equation}
-where $d_i$ refers to angler $i$'s home zip code demographics: percent Hispanic, Black, unemployed, and college educated. (Income was excluded due to collinearity with education). $a_j$ refers to number of advisories at site $j$ in a proxy for site-specific pollution; $\beta_a$ reflects the differential WTP of each zipcode demographic to avoid advisories, except college education. The latter is excluded due to high correlation with income. Finally, $D_{ij}$ represents driving time from site j to angler i's zipcode.
+where $d_z$ refers to angler $i$'s home zip code demographics: percent Hispanic, Black, unemployed, and college educated. (Income was excluded due to collinearity with education). $d_z$ is a vector and $\beta_a$, $\beta_h$, $\beta_l$ and $\beta_q$ are conformable vectors of coefficients, one entry per demographic, and $m_i \in \{\text{shore}, \text{boat}\}$ denotes angler $i$'s fishing mode. $a_j$ refers to number of advisories at site $j$ in a proxy for site-specific pollution; $\beta_a$ reflects the differential WTP of each zipcode demographic to avoid advisories, except college education. The latter is excluded due to high correlation with income. Finally, $t_{ij}$ represents driving time from site $j$ to angler $i$'s zipcode. Because every regressor in \eqref{eq:first_stage} varies only at the home-zip $\times$ mode level, $P_{ij}$ is constant within home zip and mode.
 
-$h_{ij}$ refers to the homophilic distance in demographics between site $j$ and home zipcode of angler $i$, defined as the positive differences in percentage Black/Hispanic between site and home zipcode, literally $max(Site_{Black} - Home_{Black},0)$ in following with \textcite{backstrom2023}'s preferred specification. This measure assumes site percentage Black only matters if it is greater than an angler's home zip percentage Black. I depart from \textcite{backstrom2023} by using averaged site \textit{visitor} home zipcode demographics, rather than the site zipcode demographics. This is a more direct measure of angler demographics at the site, and I find demographic-amenity effects are consistently stronger using visitor home zipcode rather than site zipcode demographics. 
-$l_{js}$ represents expected landing for shore anglers at site $j$; expected landing for boat anglers is excluded since it does not explain site choice. In accordance, $\beta_{l}$ represents the differential WTP of different demographics for higher landings.  Finally, $m_{ij}$ refers to mode-specific site characteristics interacted with angler mode, such as shore fishing expected landing. 
+$h_{ij}$ refers to the demographic-amenity distance between site $j$ and the home zipcode of angler $i$, defined as the positive differences in percentage Black/Hispanic between site and home zipcode, literally $\max\{\var{Site}_{\var{Black}} - \var{Home}_{\var{Black}},\,0\}$, in following with \textcite{backstrom2023}'s preferred specification (homophily, in that paper's terms). This measure assumes site percentage Black only matters if it is greater than an angler's home zip percentage Black. I depart from \textcite{backstrom2023} by using averaged site \textit{visitor} home zipcode demographics, rather than the site zipcode demographics. This is a more direct measure of angler demographics at the site, and I find demographic-amenity effects are consistently stronger using visitor home zipcode rather than site zipcode demographics. 
+$l_{js}$ represents expected landing for shore anglers at site $j$; expected landing for boat anglers is excluded since it does not explain site choice. In accordance, $\beta_{l}$ represents the differential WTP of different demographics for higher landings.  Finally, $q_{ij}$ collects the remaining mode-specific site characteristics interacted with angler mode: fishery availability for the angler's mode, mode-specific fishing pressure, and boat expected landing for boat anglers.
 
 Parameters are calculated by maximizing log likelihood, where $c_{ij}$ is an indicator of if angler $i$ chooses site $j$: 
 \begin{equation}
 \label{eq:log_likelihood}
-LL_{\beta} = \sum^I_{i=1} \sum^J_{j=1} c_{ij}  * log(P_{ij})
+LL_{\beta} = \sum^I_{i=1} \sum^J_{j=1} c_{ij}\,\log(P_{ij})
 \end{equation}
 
 This model allows us to observe whether differential preferences and driving times exist across demographics. The second stage shows the effects of fixed site characteristics of utility independent of angler characteristics, and thus are not relevant to this paper although results are included in the Appendix.
@@ -106,7 +108,7 @@ First, I establish a baseline predicted exposure based on the angler's chosen mo
 
 \begin{equation}
 \label{eq:predicted_exposure}
-\hat{Y}_{ij} = \sum^J_{j=1} P_{ij}*\bar{y}_{jm}
+\hat{Y}_{ij} = \sum^J_{j=1} P_{ij}\,\bar{y}_{jm}
 \end{equation} 
 
 I then re-estimate the main regression \eqref{eq:main} on $\hat{Y}_{ij}$ to find site- and mode-predicted differential exposure across demographics. This yields the baseline demographic exposure coefficients that the remaining results will compare to. From there probabilities are recomputed for all site-angler pairs using the coefficients from the first stage model and the equalized coefficient in \eqref{eq:probability}. I predict angler $i$'s exposure using the new probabilities in \eqref{eq:predicted_exposure}. Finally, I run the main demographic regression \eqref{eq:main} on the new predicted exposures and compare its demographic coefficients to the baseline demographic coefficients. This procedure isolates the contribution of each variable to explaining variation in exposure levels across demographics. 
@@ -125,29 +127,27 @@ serious advisory. Most demographic results display significance and the expected
 Black, unemployed, or low-income an angler’s home zip code is, the more likely they are to consume a fish with
 a serious advisory. The higher percentage college educated or the higher log median income an angler’s home zip code is, the less likely they are to consume a fish with a serious advisory.
 
-Coefficients can be interpreted as the associated, non-causal effect of an angler’s home zip code being 100\% percent Black, Hispanic, etc. Column 1 for instance shows that a 10 percentage point increase in zip code percent Black is associated with a 0.9 percentage point increase in likelihood of consuming a fish with a serious advisory. All of these effect sizes are large relative to the mean likelihood of consuming fish with serious advisory of 4\%.
+Coefficients can be interpreted as the associated, non-causal effect of an angler’s home zip code being 100\% Black, Hispanic, etc. Column 1 for instance shows that a 10 percentage point increase in zip code percent Black is associated with a 0.9 percentage point increase in likelihood of consuming a fish with a serious advisory. All of these effect sizes are large relative to the mean likelihood of consuming fish with serious advisory of 4\%.
 
 I run robustness checks with unweighted data, logit/probit models rather than OLS, and at different definitions of 'serious advisory'; results are broadly similar across signs and significance (see Appendix Table~\ref{tab:unweighted-probit-logit} and Appendix Table~\ref{tab:advisory-levels}).
-
-\subsection{Examining Potential Mechanisms for Disparities in Exposure}\label{sec:results-mechanisms}
 
 \subsection{Site Choice Theories}\label{sec:results-site-choice}
 \input{tables/tab-site-fe-gelbach.tex}
 \input{tables/tab-mode_preference_firststage}\label{tab:mode_preference_firststage}
-\input{tables/tab-expected_exposure_regressions}
+\input{tables/tab-expected_exposure_regressions_short}
 Table~\ref{tab:site-fe-gelbach} decomposes how much fishing exposure disparities are explained by site choice. Site choice explains a substantive fraction of all disparities, in particular Hispanic, college education, and income disparities. 
 
 However, it is unclear what exactly about site choice drives differential exposure. I test four hypotheses: residential sorting, differential WTP to avoid exposure, demographic-amenity sorting, and other differential preferences.
 
-% Tables 3 and 4 are each a full page, so LaTeX defers them past the remaining text of
-% this subsection, leaving that text alone on a mostly blank page.  Flushing the float
-% queue at the next page break puts the two tables on the two pages that follow, and the
+% Table 3 is a full page, so LaTeX defers it (and Table 4 behind it) past the remaining
+% text of this subsection, leaving that text alone on a mostly blank page.  Flushing the
+% float queue at the next page break puts the tables on the pages that follow, and the
 % remaining text after them.
 \afterpage{\clearpage}
 
-The first-stage results identify angler-site effects, and notably differences in demographic preferences; these appear in Table~\ref{tab:mode_preference_firststage} , which reports results from ~\eqref{eq:first_stage}. As would be expected, driving time is highly significant and negative in predicting site choice. Advisory interactions are null; there appear to be no differences in WTP to avoid advisories in this context. An alternative version was run with expected likelihood of catching a fish with an advisory on it rather than number of advisories, and results were also null. Coethnic-amenity preference is highly predictive of site choice, replicating \textcite{backstrom2023}'s results that anglers avoid sites whose average visitor home zips are more Hispanic or Black than their own home zip's; I find additional demographic-amenity preferences for sites whose visitors come from zipcodes with similar levels of unemployment and income. Notably, anglers are willing to drive 47 minutes to avoid sites whose visitors are on average from a zipcode 10 percentage points more Hispanic, and 28 minutes to avoid sites whose visitors are from zipcodes 10 percentage points less college educated. These magnitudes are comparable to willingness to drive for site amenities; shore anglers are willing to drive 45 minutes more than boat anglers for a shore fishery. I also find differential willingness to drive for sites with higher landings, perhaps reflecting better access to information. 
+The first-stage results identify angler-site effects, and notably differences in demographic preferences; these appear in Table~\ref{tab:mode_preference_firststage} , which reports results from ~\eqref{eq:first_stage}. As would be expected, driving time is highly significant and negative in predicting site choice. Advisory interactions are null; there appear to be no differences in WTP to avoid advisories in this context.\footnote{An alternative version was run with expected likelihood of catching a fish with an advisory on it rather than number of advisories, and results were also null.} Coethnic-amenity preference is highly predictive of site choice, replicating \textcite{backstrom2023}'s results that anglers avoid sites whose average visitor home zips are more Hispanic or Black than their own home zip's; I find anglers also avoid sites whose visitors come from lower-income or more unemployed zipcodes. Notably, anglers are willing to drive \HispanicCoethnicMinutes{} minutes to avoid sites whose visitors are on average from a zipcode 10 percentage points more Hispanic, \BlackCoethnicMinutes{} minutes to avoid sites whose visitors are from zipcodes 10 percentage points more Black, and \IncomeAmenityMinutes{} minutes to avoid sites whose visitors are from zipcodes with \$10{,}000 lower median income. These magnitudes are comparable to willingness to drive for site amenities; shore anglers are willing to drive \ShoreFisheryMinutes{} minutes more than boat anglers for a shore fishery. I also find differential willingness to drive for sites with higher landings, perhaps reflecting better access to information. 
 
-To see whether these differences in preferences and driving times explain differential exposure, I use the RUM to recompute site-angler probabilities with said differences equalized, calculate predicted exposure based on these new probabilities, and regress predicted exposure on demographics. Results appear in Table~\ref{tab:expected-exposure}. The headline response is in demographic-amenity preferences, elimination of which reduces all disparities by at least a quarter--although all coefficients remain significant. Eliminating demographic spread in shore-landing response marginally explains disparities, while eliminating differential WTP to avoid advisories, equalizing distance, and equalizing availability of mode-specific amenities is inconsequential.
+To see whether these differences in preferences and driving times explain differential exposure, I use the RUM to recompute site-angler probabilities with said differences equalized, calculate predicted exposure based on these new probabilities, and regress predicted exposure on demographics. Results appear in Table~\ref{tab:expected-exposure}. The headline response is in demographic-amenity preferences, elimination of which reduces all disparities by at least a quarter--although all coefficients remain significant. Eliminating demographic spread in shore-landing response marginally explains disparities, while eliminating differential WTP to avoid advisories and equalizing distance is inconsequential. Equalizing the availability of mode-specific amenities across sites is likewise inconsequential; those results are omitted here for space.
 
 %______________________________________________________________________________________________________________
 \section{Discussion}\label{sec:discussion}
@@ -158,7 +158,7 @@ The headline finding of demographic-amenity preferences, or avoidance of at-site
 
 There are two approaches to reducing these disparities. One is to incentivize cross-racial mingling at sites to equalize exposure, for example by increasing fish populations at cleaner sites usually frequented by anglers from highly white/employed/high income zipcodes and adding more boat ramps to less-clean sites. In an economic sense, this may make everyone worse off due to codemographic-amenity preferences, or alternatively create new equilibria with new disparities. Additionally, it seems suboptimal to increase toxic exposure for whiter/higher income populations just so that exposure is equal. 
 
-The second approach is to reduce overall pollution exposure, which reduces disparity size and does not necessarily obstruct codemographic-amenity preferences. Unlike with residential pollution, in the angling setting it is not required that some people be exposed to toxins; while someone always has to live near a toxic waste site, someone does not always have to go to a heavily polluted fishing site. Therefore we could disincentivize going to toxic sites, such as by adding a fee to them. This would also directly contribute to shrinking exposure gaps, since minority and low-income groups are presumably less willing to pay. 
+The second approach is to reduce overall pollution exposure, which reduces disparity size and does not necessarily obstruct codemographic-amenity preferences. Unlike with residential pollution, in the angling setting it is not required that some people be exposed to toxins; while someone always has to live near a toxic waste site, someone does not always have to go to a heavily polluted fishing site. Therefore we could disincentivize going to toxic sites, such as by adding a fee to them. This would also directly contribute to shrinking exposure gaps, since minority and low-income groups are presumably less willing to pay. A more direct version of this approach is to remediate the most polluted water bodies---the James River, the Potomac River basin, the Elk River, and the Middle River---which together receive over 65,000 fishing trips each and where anglers are more likely than not to catch a fish with a serious advisory; cleaning the Middle River in particular would address disparities rather than just attenuate them, as the average Middle River angler comes from a zip code that is above-median percent Black and percent unemployed. See Appendix~\ref{app:clean} for more information.
 
 % --- Bibliography ----------------------------------------------------------------
 % Only works that are cited in the text are printed.  To print *every* entry in
