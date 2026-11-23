@@ -162,12 +162,19 @@ differences in income or other economic factors
 
 \subsection{Site Choice Theories}\label{sec:method-site-choice}
 
-To examine whether these demographic disparities are explained by site choice, I add site fixed effects to the original model~\eqref{eq:main} for each demographic and observe :
+To examine whether these demographic disparities are explained by site choice, I add site fixed effects to the original model~\eqref{eq:main} for each demographic:
 
 \begin{equation}
 \label{eq:site-fe}
-Y_i = \beta_1\,d_z + \alpha_j + \epsilon_i
+Y_i = \beta_1^f\,d_z + \alpha_j + \epsilon_i
 \end{equation}
+
+Similar to analyses of the gender wage gap, I use a Gelbach decomposition to observe how powerful site FE are in explaining disparities:
+\begin{equation}
+\label{eq:gelbach-decomp}
+\beta_d-\beta_d^f=\sum^J_{j=1}\hat{\pi}_j\alpha_k
+\end{equation} 
+where $\hat{\pi}_j$ represents the coefficient on demographic $d_z$ from regressing exposure on each site $j$ with $d_z$. Each term in the summation represents the fraction of the exposure disparity accounted for by site $j$. Standard errors are clustered by zip. 
 
 Then, I use a conditional logit site choice model; these models predict what choice will be made from a finite list of options, and they assume that utility can be estimated linearly based on characteristics of the choice-maker and of the choice. This section explores whether pollution disparities are explained by residential sorting, differential preferences, demographic-amenity sorting, differential WTP to avoid pollution, and other differential preferences. Following \textcite{murdock2006}, I use a 2-stage model to remove confounding from unobserved site characteristics. Probability that angler $i$ picks site $j$ is modelled as
 \begin{equation}
@@ -178,12 +185,12 @@ P_{ij} = e^{u_{ij}}/\sum^J_{k=1} e^{v_{ik}}
 The first stage regresses site utility on variables that depend on both angler $i$ and site $j$ (such as driving time), and site fixed effects $\delta_j$. As such the first stage is the relevant part of the model for understanding environmental justice disparities, and the point of focus of this paper. 
 \begin{equation}
 \label{eq:first_stage}
-U_{ij} = \beta_a a_j * d_i + \beta_h h_ij + \beta_l l_{j*shore} * d_i  + \beta_t t_{ij} \beta_m m_{ij}+ \delta_j
+U_{ij} = \beta_a a_j * d_i + \beta_h h_ij + \beta_l l_{j*shore} * d_i  + \beta_t t_{ij} + \beta_m m_{ij}+D_{ij}+ \delta_j
 \end{equation}
-where $d_i$ refers to angler $i$'s home zip code demographics: percent Hispanic, Black, unemployed, and college educated. (Income was excluded due to collinearity with education). $a_j$ refers to number of advisories at site $j$ in a proxy for site-specific pollution; $\beta_a$ reflects the differential WTP of each zipcode demographic to avoid advisories, except college education. The latter is excluded due to high correlation with income.
+where $d_i$ refers to angler $i$'s home zip code demographics: percent Hispanic, Black, unemployed, and college educated. (Income was excluded due to collinearity with education). $a_j$ refers to number of advisories at site $j$ in a proxy for site-specific pollution; $\beta_a$ reflects the differential WTP of each zipcode demographic to avoid advisories, except college education. The latter is excluded due to high correlation with income. Finally, $D_{ij}$ represents driving time from site j to angler i's zipcode.
 
 $h_{ij}$ refers to the dissimilarity in demographics between site $j$ and home zipcode of angler $i$, addressing whether disparities can be explained by demographic-amenity preferences. In following with \textcite{backstrom2023}'s preferred specification, I measure homophilic distance as the positive differences in percentage Black/Hispanic between site and home zipcode, literally $max(Site_{Black} - Home_{Black},0)$, thus assuming site percentage Black only matters if it is greater than an angler's home zip percentage Black. I depart from \textcite{backstrom2023} by using averaged site \textit{visitor} home zipcode demographics, rather than the site zipcode demographics. This is a more direct measure of angler demographics at the site, and I find demographic-amenity effects are consistently stronger using visitor home zipcode rather than site zipcode demographics. 
-$l_{js}$ represents expected landing for shore anglers at site $j$; expected landing for boat anglers is excluded since it does not explain site choice. In accordance, $\beta_{l}$ represents the differential WTP of different demographics for higher landings. The AIC-minimized specification chose income over college education for interaction with expected landing. Finally, $m_{ij}$ refers to mode-specific site characteristics interacted with angler mode, such as shore fishing expected landing. 
+$l_{js}$ represents expected landing for shore anglers at site $j$; expected landing for boat anglers is excluded since it does not explain site choice. In accordance, $\beta_{l}$ represents the differential WTP of different demographics for higher landings.  Finally, $m_{ij}$ refers to mode-specific site characteristics interacted with angler mode, such as shore fishing expected landing. 
 
 Parameters are calculated by maximizing log likelihood, where $c_{ij}$ is an indicator of if angler $i$ chooses site $j$: 
 \begin{equation}

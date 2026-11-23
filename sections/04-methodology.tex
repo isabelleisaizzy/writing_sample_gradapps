@@ -28,36 +28,27 @@ different advisory levels in case results are sensitive to what is considered a 
 
 The purpose of this first regression is only to identify a disparity in exposure rates, not to identify demographic identity as a cause of exposure (and indeed, arguing that biological identity itself causes exposure to pollution independently of income, institutions, or other pathways seems improbable). Thus there are no controls attached. 
 
-\subsection{Examining Potential Mechanisms for Disparities in Exposure}\label{sec:method-mechanisms}
+\subsection{Conceptual Framework: Potential Mechanisms for Exposure Disparities}\label{sec:method-mechanisms}
 
 To better contextualize these pathways, I present a brief narration of the choices and factors that may influence a recreational angler’s exposure to fish pollution:
 
 \begin{enumerate}[nosep]
-  \item A recreational angler decides to go fishing. She is either a shore angler or a boat angler (this will be referred to as fishing mode)
-  \item They decide where they are going to fish, based on potential factors such as driving time and site amenities, such as the availability of boat ramps for boat anglers. 
-  \item The angler arrives at the site and fishes by shore or by boat (fishing mode). 
-  \item After catching a fish, they either throw it back into the water or take it home to consume. 
+  \item Fishing Mode -- A recreational angler $i$ in zip code $z$ is either a shore angler or a boat angler (this is known as fishing mode $m$). Her likelihood of being a shore angler is related to her zipcodes' demographics $d_z$; since boating is comparatively expensive, minorities and low-income groups are more likely to be shore anglers.
+  \item Site Choice -- She decides where to fish, based on which site brings her the most utility. The utility of each site depends on factors such as driving time from $z$ and the presence of site amenities. Some site amenities are mode-specific, such as boat ramps. The utility of other site characteristics may vary by $d_z$, such as angler demographics at a specific site or presence of a specific fish species. 
+  \item At-Site Behavior -- The angler arrives at the site and fishes. After catching a fish, she either throws it back into the water or takes it home to consume. Decisions at-site are entangled with $d_z$, as minorities in environmental research are more likely to be subsistence fishers, prefer bottomfeeders and game fish, and consume larger servings.
 \end{enumerate}
-
-I explore the following potential pathways or theories that may explain why different demographics face
-different levels of fish pollution:
-
-\begin{enumerate}[nosep]
-  \item Racial income inequality thesis – most of racial inequality in pollution exposure can be attributed to
-differences in income or other economic factors
-  \item Residential sorting - minorities live closer to polluted sites
-  \item Demographic-amenity sorting - anglers sort towards sites with similar demographic characteristics
-  \item Differential WTP to avoid pollution - college educated, white, or high-income demographics are more willing to drive to get to cleaner fishing sites
-    \item Other differential preferences - minorities might prefer shore fishing, high consumption levels, or specific fish species, which could correlate with pollution
-  \item Behavioral Differences - certain demographics may be more likely to practice at-site advisory compliance, that is, they will release a fish with an advisory on it rather than consuming it
-\end{enumerate}
-
-\noindent These theories broadly fall into three categories: site choice, at-site behaviors, and the racial-income inequality thesis. 
-
 
 \subsection{Site Choice Theories}\label{sec:method-site-choice}
 
-To examine whether these demographic disparities are explained by site choice, I add site fixed effects to the original model~\eqref{eq:main} for each demographic:
+This section explores the following possible mechanisms behind site choice that might explain disparities:
+\begin{enumerate}[nosep]
+  \item Residential sorting - minorities live closer to polluted sites.
+  \item Demographic-amenity sorting - anglers sort towards sites with similar demographic characteristics
+  \item Differential WTP to avoid pollution - college educated, white, or high-income demographics are more willing to drive to get to cleaner fishing sites
+ \item Other differential site preferences - minorities might prefer sites with shore amenities
+\end{enumerate}
+
+To examine whether these demographic disparities are explained by site choice in the first place, I add site fixed effects to the original model~\eqref{eq:main} for each demographic:
 
 \begin{equation}
 \label{eq:site-fe}
@@ -80,14 +71,14 @@ P_{ij} = e^{u_{ij}}/\sum^J_{k=1} e^{v_{ik}}
 The first stage, and the focus of the model, regresses site utility on variables that depend on both angler $i$ and site $j$ (such as driving time), and site fixed effects $\delta_j$. As such the first stage is the relevant part of the model for understanding environmental justice disparities, and the point of focus of this paper. 
 \begin{equation}
 \label{eq:first_stage}
-U_{ij} = \beta_a a_j * d_i + \beta_h h_ij + \beta_l l_{j*shore} * d_i  + \beta_t t_{ij} \beta_m m_{ij}+ \delta_j
+U_{ij} = \beta_a a_j * d_i + \beta_h h_ij + \beta_l l_{j*shore} * d_i  + \beta_t t_{ij} + \beta_m m_{ij}+D_{ij}+ \delta_j
 \end{equation}
-where $d_i$ refers to angler $i$'s home zip code demographics: percent Hispanic, Black, unemployed, and college educated. (Income was excluded due to collinearity with education). $a_j$ refers to number of advisories at site $j$ in a proxy for site-specific pollution; $\beta_a$ reflects the differential WTP of each zipcode demographic to avoid advisories, except college education. The latter is excluded due to high correlation with income.
+where $d_i$ refers to angler $i$'s home zip code demographics: percent Hispanic, Black, unemployed, and college educated. (Income was excluded due to collinearity with education). $a_j$ refers to number of advisories at site $j$ in a proxy for site-specific pollution; $\beta_a$ reflects the differential WTP of each zipcode demographic to avoid advisories, except college education. The latter is excluded due to high correlation with income. Finally, $D_{ij}$ represents driving time from site j to angler i's zipcode.
 
 $h_{ij}$ refers to the dissimilarity in demographics between site $j$ and home zipcode of angler $i$, addressing whether disparities can be explained by demographic-amenity preferences. In following with \textcite{backstrom2023}'s preferred specification, I measure homophilic distance as the positive differences in percentage Black/Hispanic between site and home zipcode, literally $max(Site_{Black} - Home_{Black},0)$, thus assuming site percentage Black only matters if it is greater than an angler's home zip percentage Black. Departing from \textcite{backstrom2023} by using averaged site \textit{visitor} home zipcode demographics, rather than the site zipcode demographics. This is a more direct measure of angler demographics at the site, and indeed, demographic-amenity effects are consistently stronger using visitor home zipcode rather than site zipcode demographics. 
 
 $l_{js}$ represents expected landing for shore anglers at site $j$; expected landing for boat anglers is excluded since it does not explain site choice. In accordance, $\beta_{l}$ represents the differential WTP of different demographics for higher landings. Finally, $m_{ij}$ refers to mode-specific site characteristics interacted with angler mode, such as shore fishing expected landing. 
-
+u
 Parameters are calculated by maximizing log likelihood, where $c_{ij}$ is an indicator of if angler $i$ chooses site $j$: 
 \begin{equation}
 \label{eq:log_likelihood}
