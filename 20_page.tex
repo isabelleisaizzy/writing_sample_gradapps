@@ -102,12 +102,6 @@ and as few as 0.
 %_____________________________________________________________________________________________________________
 \section{Methodology}\label{sec:methodology}
 
-First, I identify demographic disparities in toxic fish exposure using an OLS regression and weighted data, checking for robustness with logit and probit models as well as unweighted data. I also run the regressions by state and at different “serious advisory” levels.
-
-I find that site choice explains the majority of these disparities and from there attempt to disentangle mechanisms using an RUM site choice model, such as demographic-amenity preferences and proximity. I do this by running counterfactual scenarios with the RUM in which one variable (say, distance) is equalized across anglers or sites to calculate new site probabilities. Then I compute expected pollution exposure based off these new site probabilities combined with angler fishing mode. Finally, I regress predicted pollution exposure on demographics to see how much that one variable explains disparities. 
-
-To inform disparities not explained by site choice, I perform a Gelbach decomposition.  First, differential exposure is separated into probability of catching toxic fish and eating toxic fish conditional on catching one. Then I add covariates such as fishing mode or site dummy variables to analyze the contributions of each to disparities in both probabilities.
-
 \subsection{Identifying Demographic Disparities}\label{sec:method-disparities}
 
 I first conduct a simple ordinary least squares linear regression for each demographic with zip-clustered standard errors, with $i$ indicating individual and $z$ indicating zip code. The purpose of this regression is to identify any demographic level discrepancies in exposure to polluted fish:
@@ -188,7 +182,7 @@ Parameters are calculated by maximizing log likelihood, where $c_{ij}$ is an ind
 LL_{\beta} = \sum^I_{i=1} \sum^J_{j=1} c_{ij}\,\log(P_{ij})
 \end{equation}
 
-This model allows us to observe whether differential preferences and driving times exist across demographics.\footnote{The sums in \eqref{eq:probability} and \eqref{eq:log_likelihood} are written over all $J$ sites, but the estimation uses a sampled choice set of 21 out of the 241 sites.} The second stage shows the effects of fixed site characteristics of utility. I regress the site ASC's $\delta_j$ from the first stage on LASSO'd site characteristics, plus any characteristics that were interacted in the first stage. 
+This model allows us to observe whether differential preferences and driving times exist across demographics.\footnote{The sums in \eqref{eq:probability} and \eqref{eq:log_likelihood} are written over all $J$ sites but estimation uses a sampled choice set of the chosen site plus 20 alternatives drawn uniformly from the 241 Chesapeake sites.} The second stage shows the effects of fixed site characteristics of utility. I regress the site ASC's $\delta_j$ from the first stage on LASSO'd site characteristics, plus any characteristics that were interacted in the first stage. 
 
 To see whether preferential differences actually explain differential exposure, I equalize site characteristics or differential WTP's and observe how much these changes shift the demographic coefficients in \eqref{eq:main}. First, I establish a baseline predicted exposure based on the angler's chosen mode, likelihood of going to each site, and LOO average site-mode exposure $\bar{y}_{jm}$:
 
@@ -206,11 +200,6 @@ I then recompute probabilities for all site-angler pairs using the coefficients 
 
 %_______________________________________________________________________________________________________________
 \section{Results}\label{sec:results}
-
-First I establish disparities in exposure between different demographics and run robustness checks. Next, I add site fixed effects to observe how much of the disparities are explained by where different demographics fish. Finding that site fixed effects do explain a large part of the college and income disparities, I run a random utility site choice model to see if these same demographics are more
-willing to drive to avoid known pollution, as proxied by a site’s number of advisories. As Hispanic, Black,
-and unemployment disparities still exist after controlling for site choice, I then add controls for various
-at-site behaviors to observe whether these behaviors explain the disparity.
 
 \subsection{Identifying Demographic Disparities}\label{sec:results-disparities}
 
