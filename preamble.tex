@@ -23,6 +23,11 @@
 \usepackage{longtable}
 \usepackage{array}
 \usepackage{adjustbox}
+% float: provides the [H] placement specifier, i.e. "set this table exactly here, as an
+% ordinary block rather than a float".  Needed for the 10-page's counterfactual table: a
+% float declared anywhere near the \afterpage{\clearpage} in the results section gets
+% flushed onto a float-only page, and float pages never carry body text.
+\usepackage{float}
 % sidewaystable, for the counterfactual-scenario table.  Eleven columns of
 % regression output do not fit a 6in portrait block: upright it has to be scaled
 % to 66% (about 6.6pt type) to fit, against 93% turned sideways.

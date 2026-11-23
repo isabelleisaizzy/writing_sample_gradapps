@@ -2,7 +2,12 @@
 % Panel B (mode-specific channels) dropped and the table turned upright, so the
 % discussion can sit on the same page.  Upright the eleven columns run 477pt
 % against a 434pt block, so adjustbox scales them to 91% (about 9pt type).
-\begin{table}[htbp]
+%
+% [H], not [htbp]: as a float this lands on a float-only page (the results section
+% flushes the float queue with \afterpage{\clearpage}, and float pages carry no body
+% text), leaving the table marooned in white space at roughly 40% of a page tall.
+% [H] sets it in place, so the discussion that follows runs underneath it.
+\begin{table}[H]
 \centering
 \caption{Expected Exposure Under Counterfactual Site-Choice Scenarios}
 \label{tab:expected-exposure}
