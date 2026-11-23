@@ -46,7 +46,7 @@ exposure, I use Virginia and Maryland’s government fish advisories.
 
 \subsection{Identifying Demographic Disparities}\label{sec:method-disparities}
 
-I first conduct a simple OLS linear regression for each demographic with standard errors clustered on the angler's home zip code, with $i$ indicating individual and $z$ indicating zip code. The purpose of this regression is to identify any demographic level discrepancies in exposure to polluted fish, not to identify demographic identity as a cause of exposure. Thus there are no controls attached:
+I first conduct a simple OLS linear regression for each demographic with zip-clustered standard errors, with $i$ indicating individual and $z$ indicating zip code. The purpose of this regression is to identify any demographic level discrepancies in exposure to polluted fish, not to identify demographic identity as a cause of exposure. Thus there are no controls attached:
 
 \begin{equation}
 \label{eq:main}
@@ -74,7 +74,7 @@ Similar to analyses of the gender wage gap, I use a Gelbach decomposition to obs
 \label{eq:gelbach-decomp}
 \beta_d-\beta_d^f=\sum^J_{j=1}\hat{\pi}_j\alpha_j
 \end{equation} 
-where $\hat{\pi}_j$ represents the coefficient on demographic $d_z$ from regressing exposure on each site $j$ with $d_z$. Each term in the summation represents the fraction of the exposure disparity accounted for by site $j$. Standard errors are again clustered by zip. 
+where $\hat{\pi}_j$ represents the coefficient on demographic $d_z$ from regressing exposure on each site $j$ with $d_z$. Each term in the summation represents the fraction of the exposure disparity accounted for by site $j$. Standard errors are clustered by zip. 
 
 Then, I use a conditional logit site choice model; these models predict what choice will be made from a finite list of options, and they assume that utility can be estimated linearly based on characteristics of the choice-maker and of the choice. This section explores whether pollution disparities are explained by residential sorting, differential preferences, demographic-amenity sorting, or differential WTP to avoid pollution. Following \textcite{murdock2006}, I use a 2-stage model to remove confounding from unobserved site characteristics. Probability that angler $i$ picks site $j$ is modelled as
 \begin{equation}

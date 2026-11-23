@@ -8,7 +8,7 @@ To inform disparities not explained by site choice, I perform a Gelbach decompos
 
 \subsection{Identifying Demographic Disparities}\label{sec:method-disparities}
 
-I first conduct a simple ordinary least squares linear regression for each demographic with standard errors clustered on the angler's home zip code, with $i$ indicating individual and $z$ indicating zip code. The purpose of this regression is to identify any demographic level discrepancies in exposure to polluted fish:
+I first conduct a simple ordinary least squares linear regression for each demographic with zip-clustered standard errors, with $i$ indicating individual and $z$ indicating zip code. The purpose of this regression is to identify any demographic level discrepancies in exposure to polluted fish:
 
 \begin{equation}
 \label{eq:main}
@@ -58,9 +58,9 @@ Y_{ij} = \beta_d^f\,d_z + \alpha_j + \epsilon_{ij}
 Similar to analyses of the gender wage gap, I use a Gelbach decomposition to observe how powerful site FE are in explaining disparities:
 \begin{equation}
 \label{eq:gelbach-decomp}
-\beta_d-\beta_d^f=\sum^J_{j=1}\hat{\pi}_j\alpha_j
+\beta_d-\beta_d^f=\sum_{j=1}^J\hat{\pi}_j\alpha_j
 \end{equation} 
-where $\hat{\pi}_j$ represents the coefficient on demographic $d_z$ from regressing exposure on each site $j$ with $d_z$. Each term in the summation represents the fraction of the exposure disparity accounted for by site $j$. Standard errors are again clustered by zip. 
+where $\hat{\pi}_j$ represents the coefficient from regressing each site dummy $j$ on $d_z$. Each term in the summation represents the contribution to the exposure disparity accounted for by site $j$. Standard errors are clustered by zip. 
 
 Then, I use a conditional logit site choice model; these models predict what choice will be made from a finite list of options, and they assume that utility can be estimated linearly based on characteristics of the choice-maker and of the choice. This section explores whether pollution disparities are explained by residential sorting, differential preferences, demographic-amenity sorting, differential WTP to avoid pollution, and other differential preferences. Following \textcite{murdock2006}, I use a 2-stage model to remove confounding from unobserved site characteristics. Probability that angler $i$ picks site $j$ is modelled as
 \begin{equation}
@@ -70,14 +70,14 @@ P_{ij} = \frac{e^{V_{ij}}}{\sum^J_{k=1} e^{V_{ik}}}
 
 \noindent where $V_{ij}$ is the deterministic component of utility, specified in \eqref{eq:first_stage} below; $k$ indexes the sites in angler $i$'s choice set; and total utility is $U_{ij} = V_{ij} + \varepsilon_{ij}$.
 
-The first stage regresses site utility on variables that depend on both angler $i$ and site $j$ (such as driving time), and site fixed effects $\delta_j$. As such the first stage is the relevant part of the model for understanding environmental justice disparities, and the point of focus of this paper.
+The first stage runs a Maximum Likelihood Estimation (MLE), estimating coefficients of variables that affect angler utility through the interaction of angler and site characteristics (for instance, driving times) and site fixed effects. Since we are interested in how angler demographics differentially affect site choice, the first stage is the point of focus in this model.
 \begin{equation}
 \label{eq:first_stage}
 V_{ij} = \beta_a\,a_j d_z + \beta_h h_{ij} + \beta_l\,\mathbf{1}\{m_i = \text{shore}\}\,l_{js} d_z  + \beta_t t_{ij} + \beta_q q_{ij} + \delta_j
 \end{equation}
-where $d_z$ refers to angler $i$'s home zip code demographics: percent Hispanic, Black, unemployed, and college educated. (Income was excluded due to collinearity with education). $d_z$ is a vector and $\beta_a$, $\beta_h$, $\beta_l$ and $\beta_q$ are conformable vectors of coefficients, one entry per demographic. $a_j$ refers to number of advisories at site $j$ in a proxy for site-specific pollution; $\beta_a$ reflects the differential WTP of each zipcode demographic to avoid advisories, except college education. The latter is excluded due to high correlation with income. Finally, $t_{ij}$ represents driving time from site $j$ to angler $i$'s zipcode. Because every regressor in \eqref{eq:first_stage} varies only at the home-zip $\times$ mode level, $P_{ij}$ is constant within home zip and mode.
+where $d_z$ refers to angler $i$'s home zip code demographics: percent Hispanic, Black, unemployed, and college educated. (Income was excluded due to collinearity with education). $d_z$ is a vector and $\beta_a$, $\beta_h$, $\beta_l$ and $\beta_q$ are conformable vectors of coefficients, one entry per demographic. $a_j$ refers to number of advisories at site $j$ in a proxy for site-specific pollution; $\beta_a$ reflects the differential WTP of each zipcode demographic to avoid advisories. Finally, $t_{ij}$ represents driving time from site $j$ to angler $i$'s zipcode. Because every regressor in \eqref{eq:first_stage} varies only at the home-zip $\times$ mode level, $P_{ij}$ is constant within home zip and mode.
 
-$h_{ij}$ refers to the dissimilarity in demographics between site $j$ and home zipcode of angler $i$, addressing whether disparities can be explained by demographic-amenity preferences. In following with \textcite{backstrom2023}'s preferred specification (homophily, in that paper's terms), I measure demographic-amenity distance as the positive differences in percentage Black/Hispanic between site and home zipcode, literally $\max\{\var{Site}_{\var{Black}} - \var{Home}_{\var{Black}},\,0\}$, thus assuming site percentage Black only matters if it is greater than an angler's home zip percentage Black. I depart from \textcite{backstrom2023} by using averaged site \textit{visitor} home zipcode demographics, rather than the site zipcode demographics. This is a more direct measure of angler demographics at the site, and I find demographic-amenity effects are consistently stronger using visitor home zipcode rather than site zipcode demographics.
+$h_{ij}$ refers to the dissimilarity in demographics between site $j$ and home zipcode of angler $i$, addressing whether disparities can be explained by demographic-amenity preferences. In following with \textcite{backstrom2023}'s preferred specification (homophily, in that paper's terms), I measure demographic-amenity distance as the positive differences in percentage Black/Hispanic between site and home zipcode, literally $\max\{\var{Site}_{\var{Black}} - \var{Home}_{\var{Black}},\,0\}$, thus assuming site percentage Black only matters if it is greater than an angler's home zip percentage Black. I depart from \textcite{backstrom2023} by using averaged site \textit{visitor} home zipcode demographics, rather than the site zipcode demographics. This is a more direct measure of angler demographics at the site, and I find demographic-amenity effects are consistently stronger using visitor home zipcode rather than site zipcode demographics. I also add measures of economic homophily preferences, which I measure as $\min\{\var{Site}_{\var{income}} - \var{Home}_{\var{income}},\,0\}$; this similarly assumes homophily only matters if the site is lower-income than an angler's home site. 
 
 $l_{js}$ represents expected landing for shore anglers at site $j$; expected landing for boat anglers is excluded since it does not explain site choice. In accordance, $\beta_{l}$ represents the differential WTP of different demographics for higher landings. Finally, $q_{ij}$ collects the remaining mode-specific site characteristics interacted with angler mode: fishery availability for the angler's mode, mode-specific fishing pressure, and boat expected landing for boat anglers.
 
@@ -89,16 +89,16 @@ LL_{\beta} = \sum^I_{i=1} \sum^J_{j=1} c_{ij}\,\log(P_{ij})
 
 This model allows us to observe whether differential preferences and driving times exist across demographics. The second stage shows the effects of fixed site characteristics of utility. I regress the site ASC's $\delta_j$ from the first stage on LASSO'd site characteristics, plus any characteristics that were interacted in the first stage. 
 
-To see whether preferential differences actually explain differential exposure, I equalize site characteristics or differential WTP's and observe how much these changes shift the demographic coefficients in \eqref{eq:main}. First, I establish a baseline predicted exposure based on the angler's chosen mode, likelihood of going to each site, and LOO average site-mode exposure $\bar{y}_{jm}$:
+To see whether preferential differences actually explain differential exposure, I equalize site characteristics or differential WTP's and observe how much these changes shift the demographic coefficients in \eqref{eq:main}. First, I establish a baseline predicted exposure based on the angler's chosen mode, likelihood of going to each site, and average site-mode exposure $\bar{y}_{jm}$:
 
 \begin{equation}
 \label{eq:predicted_exposure}
-\hat{Y}_{ij} = \sum^J_{j=1} P_{ij}\,\bar{y}_{jm}
+\hat Y_i = \sum_j P_{ij},\bar y_{j m_i}
 \end{equation} 
 
 I then re-estimate the main regression \eqref{eq:main} on $\hat{Y}_{ij}$ to find site- and mode-predicted differential exposure across demographics. This yields the baseline demographic exposure coefficients that the remaining results will compare to. 
 
-Then one-at-a-time, I equalize some specific first-stage variable across sites or demographics to see how much is explained by said variable. For instance, to test whether demographic-amenity preferences explain differential exposure, I consider a setting in which anglers do not have demographic-amenity preferences by setting all demographic-amenity coefficients to zero. I similarly set differential WTP to avoid advisories and differential response to shore landing coefficients to zero to test whether these preference differences explain exposure differences. For analyzing whether driving times explains exposure differences, I set all times to the average driving time for all site-zip pairings.
+Then one-at-a-time, I equalize some specific first-stage variable across sites or demographics to see how much is explained by said variable. For instance, to test whether demographic-amenity preferences explain differential exposure, I consider a setting in which anglers do not have demographic-amenity preferences by setting all demographic-amenity coefficients to zero. I similarly set differential WTP to avoid advisories and differential response to shore landing coefficients to zero to test whether these preference differences explain exposure differences. For analyzing whether driving times explains exposure differences, I set driving times to a specific site $j$ to be the same across all anglers; the chosen time for each site is the average driving time for each angler. 
 
 I then recompute probabilities for all site-angler pairs using the coefficients from the first stage model and my equalized coefficient in \eqref{eq:probability}. I predict angler $i$'s exposure using the new probabilities in \eqref{eq:predicted_exposure}. Finally, I run the main demographic regression \eqref{eq:main} on the new predicted exposures and compare its demographic coefficients to the baseline demographic coefficients. This procedure isolates the contribution of each variable to explaining variation in exposure levels across demographics. 
 
@@ -115,7 +115,7 @@ Y_{i} = \beta_0 + \beta_d^f d_z  + \sum^L_{k=1}\theta_k E_{kz} + \epsilon_i
 
 One may suspect that demographic behavioral differences onsite may contribute to pollution disparities. Tested possibilities include differential species, consumption, and fishing mode preferences as well as differences in fishing avidity (how often one goes fishing). 
 
-I decompose at-site exposure disparities into catching a fish with an advisory on it and eating a fish with an advisory on it once caught. More literally, note $\Pr(\text{exposure})_j = \Pr(\text{caught toxic})_j \cdot \Pr(\text{ate} \mid \text{caught toxic})_j$. Then, I use a Gelbach decomposition as before. I decompose on both component probabilities to see how much preferential/behavioral mechanisms $M_1,\dots,M_L$ explain exposure differences. Site fixed effects are included across the decomposition to isolate within-site variation:
+I decompose at-site exposure disparities into catching a fish with an advisory on it versus eating a fish with an advisory on it once caught with a Gelbach decomposition as before. I decompose on both component probabilities to see how much preferential/behavioral mechanisms $M_1,\dots,M_L$ explain exposure differences. Site fixed effects are included across the decomposition to isolate within-site variation:
 
 \begin{equation}
 \label{eq:gelbach-at-site}
