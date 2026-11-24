@@ -6,7 +6,7 @@
 %  tab-mode_preference_firststage.tex, and copied here by
 %  code/sync_outputs_to_writing_sample.sh. Hand edits are overwritten on the
 %  next sync, which is exactly how the table's \label and its
-%  "Coethnic-Amenity" row labels were lost before.
+%  "Homophily" row labels were lost before.
 %
 %  Each value is beta_k / |beta_time| from that table's "Minutes of Driving"
 %  column, rescaled to the increment the sentence quotes and rounded to a whole
@@ -16,16 +16,16 @@
 %  figure is ten times the tabled per-$1k value.
 % =============================================================================
 
-% Hispanic coethnic-amenity, per 10 pp more Hispanic than the angler's home ZIP
+% Hispanic racial homophily, per 10 pp more Hispanic than the angler's home ZIP
 \newcommand{\HispanicCoethnicMinutes}{47}
 
-% Black coethnic-amenity, per 10 pp more Black than the angler's home ZIP
+% Black racial homophily, per 10 pp more Black than the angler's home ZIP
 \newcommand{\BlackCoethnicMinutes}{18}
 
-% Unemployment-amenity, per 1 pp more unemployed than the angler's home ZIP
+% Unemployment homophily, per 1 pp more unemployed than the angler's home ZIP
 \newcommand{\UnemploymentAmenityMinutes}{8}
 
-% Income-amenity, per $10,000 LOWER visitor median income than the home ZIP.
+% Economic homophily, per $10,000 LOWER visitor median income than the home ZIP.
 % hom_income = pmin(visitors_income - home_income, 0), so the term is non-zero
 % only where a site's visitors are poorer than the angler's own ZIP and the
 % positive coefficient reads as avoidance of those sites.
