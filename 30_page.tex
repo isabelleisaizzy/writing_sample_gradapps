@@ -23,7 +23,7 @@
 I use four different data sources in this paper. The first is survey data from the National Oceanic and
 Atmospheric Association, which contains data from interviews of various anglers in the Chesapeake. I also use
 NOAA’s fishing site registry, which contains the coordinates and characteristics of fishing sites in the
-Chesapeake. To get demographic data, I use Census zip-code level data. Finally, for data on fish pollution
+Chesapeake. To get demographic data, I use Census ZIP code level data. Finally, for data on fish pollution
 exposure, I use Virginia and Maryland’s government fish advisories.
 
 \subsection{Fishing Data}\label{sec:fishing-data}
@@ -34,17 +34,17 @@ NOAA sends interviewers to sites on their site registry to ask anglers about the
 To correct for nonrandom site sampling, I follow \textcite{lovell2014} and \textcite{backstrom2023} in using NOAA’s sampling weights, which are interpretable as the number of trips each observation represents. These
 sample weights also correct for nonrandom sampling concerning time of day, day of week, and the proportion of anglers at the site that the interviewer is able to interview in a given shift.
 
-To limit the data to anglers who might be expected to fish regularly in the Chesapeake Bay, I restrict the sample to interviews of anglers whose home zip codes are 50 miles away or less from a NOAA registry fishing
-site located in the Chesapeake Bay. A map of the sites and zip codes explored in this paper appears in Figure~\ref{fig:sites-zipcodes}: the dark pink dots represent NOAA registry fishing sites in the Chesapeake
-Bay, the gray and blue zip codes together are all zip codes within 50 miles of a Chesapeake NOAA registry
-fishing site, and the blue zip codes alone are all the zip codes that anglers reported coming from. As would be expected, zip codes that anglers report coming from become more sparse the further away the zip code is
-from a fishing site. Note that the NOAA site registry does not include fishing sites in the Washington, D.C. area. In total, my final NOAA dataset encompasses over two hundred fishing sites, about a thousand zip codes,
+To limit the data to anglers who might be expected to fish regularly in the Chesapeake Bay, I restrict the sample to interviews of anglers whose home ZIP codes are 50 miles away or less from a NOAA registry fishing
+site located in the Chesapeake Bay. A map of the sites and ZIP codes explored in this paper appears in Figure~\ref{fig:sites-zipcodes}: the dark pink dots represent NOAA registry fishing sites in the Chesapeake
+Bay, the gray and blue ZIP codes together are all ZIP codes within 50 miles of a Chesapeake NOAA registry
+fishing site, and the blue ZIP codes alone are all the ZIP codes that anglers reported coming from. As would be expected, ZIP codes that anglers report coming from become more sparse the further away the ZIP code is
+from a fishing site. Note that the NOAA site registry does not include fishing sites in the Washington, D.C. area. In total, my final NOAA dataset encompasses over two hundred fishing sites, about a thousand ZIP codes,
 and over eleven thousand observations.
 
 \begin{figure}[htbp]
 \centering
 \figimg{fig-sites-and-zipcodes}
-\caption{Chesapeake Bay Fishing Sites and Zipcodes}
+\caption{Chesapeake Bay Fishing Sites and ZIP Codes}
 \label{fig:sites-zipcodes}
 \end{figure}
 
@@ -53,9 +53,9 @@ I additionally use NOAA’s registry of fishing sites when examining whether cer
 
 \subsection{Demographic Data}\label{sec:demographic-data}
 
-Since the NOAA survey does not include racial or economic variables, I use angler’s home zip code in conjunction with Census zip code data as proxies for demographics. This means I examine the relationship between demographics and fish pollution exposure via the effect of an increase in percentage of a certain demographic in an angler’s home zip code, rather than the effect of an angler being that certain demographic.
+Since the NOAA survey does not include racial or economic variables, I use angler’s home ZIP code in conjunction with Census ZIP code data as proxies for demographics. This means I examine the relationship between demographics and fish pollution exposure via the effect of an increase in percentage of a certain demographic in an angler’s home ZIP code, rather than the effect of an angler being that certain demographic.
 
-The demographic zip code dataset I use is the American Community Survey (ACS) 5-year estimates from the
+The demographic ZIP code dataset I use is the American Community Survey (ACS) 5-year estimates from the
 2018-2022 period. The ACS gathers demographic information for the United States Census Bureau to be used by community leaders, businesses, and
 government officials. The survey selects households randomly every year, with the caveat that no address is
 selected more than once every five years \parencite{griffin2022}. The survey response rate has a
@@ -64,7 +64,7 @@ high response rate of 85\%, with the survey being conducted on multiple platform
 \input{tables/tab-demographic-summary}
 
 Table~\ref{tab:demographic-summary} displays demographic summary statistics at the NOAA interview level; for
-example, the average interviewed angler's home zipcode is 61\% white.  These statistics show average levels of unemployment and a slightly above-average median income compared to the nation. The standard deviation also shows that there substantial variation in these
+example, the average interviewed angler's home ZIP code is 61\% white.  These statistics show average levels of unemployment and a slightly above-average median income compared to the nation. The standard deviation also shows that there substantial variation in these
 demographic variables to exploit.
 
 \subsection{Advisory Data}\label{sec:advisory-data}
@@ -106,7 +106,7 @@ This paper aims to identify potential mechanisms that facilitate disproportionat
 Table~\ref{tab:mechanism-summary} shows summary statistics for numeric variables relevant to these mechanisms,
 as well as summary statistics for the outcome variable “Ate Fish with an Advisory” (where Advisory is short
 for Serious Advisory). Anglers had about a 14\% chance of catching a fish with a serious advisory and a 6\%
-chance of bringing home a fish with an advisory (I assume this corresponds to consuming said fish). The “Catch Disposition” row refers to the proportion of fish an angler ate compared to the number of fish they caught. The median angler caught one fish, ate no fish, and drove about 45 minutes from their home zipcode. 
+chance of bringing home a fish with an advisory (I assume this corresponds to consuming said fish). The “Catch Disposition” row refers to the proportion of fish an angler ate compared to the number of fish they caught. The median angler caught one fish, ate no fish, and drove about 45 minutes from their home ZIP code. 
 
 \begin{figure}[htbp]
 \centering
@@ -119,21 +119,21 @@ chance of bringing home a fish with an advisory (I assume this corresponds to co
 \input{tables/tab-mechanism-summary}
 
 Examining these variables by demographic, each row in Table~\ref{tab:mechanisms-by-demographic} represents
-summary statistics for anglers who come from zip codes in the top 10\% highest percentage of a certain
-demographic of residents in home zip code. For instance, the second row represents anglers from the 10\% of
-zip codes with the highest percentage of white residents. Anglers from highly Hispanic zipcodes by far drive the longest and have the highest catch dispositions; high density Black zipcodes drive less. Highly white zip codes have the lowest catch dispositions, affirming the environmental research literature that shows racial minorities with higher catch dispositions
+summary statistics for anglers who come from ZIP codes in the top 10\% highest percentage of a certain
+demographic of residents in home ZIP code. For instance, the second row represents anglers from the 10\% of
+ZIP codes with the highest percentage of white residents. Anglers from highly Hispanic ZIP codes by far drive the longest and have the highest catch dispositions; high density Black ZIP codes drive less. Highly white ZIP codes have the lowest catch dispositions, affirming the environmental research literature that shows racial minorities with higher catch dispositions
 \parencite{burger2002,floyd2002,gibson2005}.
 
 \input{tables/tab-mechanisms-by-demographic}
 
-In terms of number of fish caught, anglers from high density Black and Hispanic home zip codes bring in the most fish at 10 fish per trip, while anglers from very white or low-income home zip codes tend to catch fewer
+In terms of number of fish caught, anglers from high density Black and Hispanic home ZIP codes bring in the most fish at 10 fish per trip, while anglers from very white or low-income home ZIP codes tend to catch fewer
 fish. None of these mechanism variables in Table~\ref{tab:mechanisms-by-demographic} vary between different
-demographic zip codes by more than one standard deviation; different demographics appear to drive similar
+demographic ZIP codes by more than one standard deviation; different demographics appear to drive similar
 driving times, eat similar proportions of their catch, and catch a similar number of fish.
 
 Another important potential mechanism is distance. Pollution levels depend on water body, which means it is geographically clustered; if more minorities live near these clusters, this may explain demographic disparities. 
 
-A final potential mechanism might be species preference. If minorities prefer more polluted types of fish, such as game and bottomfeeder fish, this would explain disparities. Table~\ref{tab:preferred-species} displays the top five most popular species by demographic (again, using interviews from the top 10\% for percentage of home zip code that is a certain
+A final potential mechanism might be species preference. If minorities prefer more polluted types of fish, such as game and bottomfeeder fish, this would explain disparities. Table~\ref{tab:preferred-species} displays the top five most popular species by demographic (again, using interviews from the top 10\% for percentage of home ZIP code that is a certain
 demographic to proxy for demographics). Bold and (b) denotes that the fish is a bottomfeeder, while (g) indicates a game fish (both of which accumulate higher levels of toxins than other fish types). While \textcite{floyd2002} find that preferred species vary by
 demographics, Table~\ref{tab:preferred-species} shows little demographic variation in preferences for
 different types of fish.
@@ -148,16 +148,16 @@ different types of fish.
 The NOAA data indicates whether someone interviewed brings home a fish and I assume in this paper that this
 indicates that the fish is consumed. However, there is no information on how many servings of fish are being
 eaten, how often those servings are eaten, or how big those servings are. Therefore it is hard to say how
-dangerous consumption of a fish with an advisory really is. For example, it is possible that anglers from highly Black zip codes share their catch with many people, such that no one has more than one serving of fish once a month. Alternatively, it is possible that anglers from high-income areas, despite bringing home fewer fish with serious advisories, eat all of the fish themselves and thus have perhaps three or more servings of a fish that is “safe to eat twice a month” – in which case they would be very exposed in a way that the data cannot pick up. For context, \textcite{burger1999} find that Black fishers in the Savannah river in South Carolina fish more often and eat larger serving sizes; \textcite{burger2002} similarly finds that in Newark’s Estuary, nonwhite fishers have higher fish consumption. If the same is true in the Chesapeake, the data used here may underestimate the pollution exposure of anglers from highly Black or
-Hispanic zip codes.
+dangerous consumption of a fish with an advisory really is. For example, it is possible that anglers from highly Black ZIP codes share their catch with many people, such that no one has more than one serving of fish once a month. Alternatively, it is possible that anglers from high-income areas, despite bringing home fewer fish with serious advisories, eat all of the fish themselves and thus have perhaps three or more servings of a fish that is “safe to eat twice a month” – in which case they would be very exposed in a way that the data cannot pick up. For context, \textcite{burger1999} find that Black fishers in the Savannah river in South Carolina fish more often and eat larger serving sizes; \textcite{burger2002} similarly finds that in Newark’s Estuary, nonwhite fishers have higher fish consumption. If the same is true in the Chesapeake, the data used here may underestimate the pollution exposure of anglers from highly Black or
+Hispanic ZIP codes.
 
 Similarly, the data lacks information on whether the people consuming the caught fish are special populations
-for whom exposure is more dangerous; eg, pregnant women and children. If certain zipcode-level demographics of
+for whom exposure is more dangerous; eg, pregnant women and children. If certain ZIP code-level demographics of
 anglers are more likely to share their food with pregnant women and children, this paper does not pick up on
 the danger of that added exposure.
 
-Finally, this data uses Census zip-code level demographic variables rather than actual demographics.
-Consequently, results only demonstrate the relationship between exposure and zipcode-level demographics, rather than individual angler demographics. This is because anglers of different demographics from the same zipcode may share characteristics that are associated with the zip-code level demographics.
+Finally, this data uses Census ZIP code level demographic variables rather than actual demographics.
+Consequently, results only demonstrate the relationship between exposure and ZIP code-level demographics, rather than individual angler demographics. This is because anglers of different demographics from the same ZIP code may share characteristics that are associated with the ZIP code level demographics.
 
 If I were to interpret my results as demonstrating the relationship between exposure and actual
 demographics, the usage of proxies may bias the demographic coefficients. One might imagine, for instance,
@@ -167,15 +167,15 @@ underestimate the strength of the relationship between being a racial minority a
 To examine this concern, I look at demographic results from a 2005 Virginia Polytechnic Institute and State
 University survey of anglers in the Chesapeake Bay. In this survey, anglers in Virginia and Maryland were
 asked to self-identify their race and provide information on their income and education level. Thus the survey
-provides an opportunity to compare how well this paper’s zip code demographic data corresponds to the actual
+provides an opportunity to compare how well this paper’s ZIP code demographic data corresponds to the actual
 demographics of the angling population in the Chesapeake. For better comparability, I compare the Virginia
 Polytechnic data not to the NOAA-and-Census data used in this paper, but to NOAA-and-Census data from the same
 general time period as the Virginia Polytechnic survey.
 
 Results show that the actual angling population is slightly less college educated and less Hispanic than the
-zip code proxies would indicate. This implies that this paper’s estimated effect of being from a highly
-Hispanic zipcode is an underestimate, while the estimated effect of being from a highly educated zipcode an
-overestimate. A more detailed discussion of zip code proxies and the comparison with the Virginia Polytechnic
+ZIP code proxies would indicate. This implies that this paper’s estimated effect of being from a highly
+Hispanic ZIP code is an underestimate, while the estimated effect of being from a highly educated ZIP code an
+overestimate. A more detailed discussion of ZIP code proxies and the comparison with the Virginia Polytechnic
 survey can be found in Appendix~\ref{app:zip-proxies}.
 
 Survey response bias may also influence results. If certain demographics are more or less likely to agree to
@@ -183,18 +183,17 @@ be interviewed by NOAA, the estimated coefficients on demographics’ relationsh
 may be biased. Reviewing the literature on survey response rates, it appears that across surveys that
 interview multiple demographics, white, college educated, and employed populations are more willing to complete
 surveys \parencite{stone2023,sykes2010,couper2007,roberts2020}. This implies that this paper’s coefficients on
-percent home zip code Hispanic, percent home zip code Black, percent zip code unemployed, and median home zip
-code income are underestimates, while the coefficient on college education is an overestimate.
+percent home ZIP code Hispanic, percent home ZIP code Black, percent ZIP code unemployed, and median home ZIP code income are underestimates, while the coefficient on college education is an overestimate.
 
-This survey response bias literature in conjunction with zip code proxy biases indicate that the coefficient
+This survey response bias literature in conjunction with ZIP code proxy biases indicate that the coefficient
 on an angler being college educated may be an overestimate, and that the coefficients associated with an
 angler being Hispanic, Black, higher-income, and unemployed are underestimates.
 
 \subsection{Discussion \& Policy Recommendations}\label{sec:policy}
 
-The headline finding of homophilic preferences, or avoidance of at-site diversity, is consistent with a Schelling-segregation type dynamic behind site choice, in which minor racial homophily magnifies such that sites are effectively segregated even without discriminatory mechanisms. This begs the question of how heavily minority sites became polluted in the first place. We observe from the first stage results that there already exist differential site-amenity preferences by demographic, such as higher expected shore landings. There are potentially many other unobserved differential site-amenity preferences, which may happen to correlate with pollution. Interestingly, highly Hispanic zipcode anglers are consistently less exposed than other demographics, the opposite sign one would expect; this may be because their particular preferences correlate with cleaner sites. (Note that the model controls for differential preferences towards pollution in the form of interacting demographics with site number of advisories and finds null differences; this is not a story of differential willingness to pay to avoid pollution). Further research examining how sites have evolved over time, in both pollution levels and demographic attendance, would be informative. 
+The headline finding of homophilic preferences, or avoidance of at-site diversity, is consistent with a Schelling-segregation type dynamic behind site choice, in which minor racial homophily magnifies such that sites are effectively segregated even without discriminatory mechanisms. This begs the question of how heavily minority sites became polluted in the first place. We observe from the first stage results that there already exist differential site-amenity preferences by demographic, such as higher expected shore landings. There are potentially many other unobserved differential site-amenity preferences, which may happen to correlate with pollution. Interestingly, highly Hispanic ZIP code anglers are consistently less exposed than other demographics, the opposite sign one would expect; this may be because their particular preferences correlate with cleaner sites. (Note that the model controls for differential preferences towards pollution in the form of interacting demographics with site number of advisories and finds null differences; this is not a story of differential willingness to pay to avoid pollution). Further research examining how sites have evolved over time, in both pollution levels and demographic attendance, would be informative. 
 
-There are two approaches to reducing these disparities. One is to incentivize cross-racial mingling at sites to equalize exposure, for example by increasing fish populations at cleaner sites usually frequented by anglers from highly white/employed/high income zipcodes and adding more boat ramps to less-clean sites. In an economic sense, this may make everyone worse off due to homophilic preferences, or alternatively create new equilibria with new disparities. Additionally, it seems suboptimal to increase toxic exposure for whiter/higher income populations just so that exposure is equal. 
+There are two approaches to reducing these disparities. One is to incentivize cross-racial mingling at sites to equalize exposure, for example by increasing fish populations at cleaner sites usually frequented by anglers from highly white/employed/high income ZIP codes and adding more boat ramps to less-clean sites. In an economic sense, this may make everyone worse off due to homophilic preferences, or alternatively create new equilibria with new disparities. Additionally, it seems suboptimal to increase toxic exposure for whiter/higher income populations just so that exposure is equal. 
 
 The second approach is to reduce overall pollution exposure, which reduces disparity size and does not necessarily obstruct homophilic preferences. Unlike with residential pollution, in the angling setting it is not required that some people be exposed to toxins; while someone always has to live near a toxic waste site, someone does not always have to go to a heavily polluted fishing site. Therefore we could disincentivize going to toxic sites, such as by adding a fee to them. This would also directly contribute to shrinking exposure gaps, since minority and low-income groups are presumably less willing to pay. 
 
@@ -202,9 +201,9 @@ A more direct version of this approach is to clean the most polluted areas from 
 
 Sections or bodies of water that would be most effective to clean are the James River, the Potomac River basin, the Elk River, and the Middle River. I judge effectiveness here by how likely an angler is to catch a fish with a serious advisory at the water body in question, as well as by how many angling trips these water bodies receive. When anglers fish at the water bodies listed below, they are more likely than not to catch a fish with a serious advisory. These water bodies also received over 65,000 fishing trips each from 2021-2022.
 
-Cleaning Middle River is particularly effective at addressing exposure disparities rather than just attenuation, as the average Middle River angler is from a zip code that is above-median percent Black and percent unemployed, as well as below-median in education and income. See Appendix~\ref{app:clean} for more information on water bodies that would be most effective to clean.
+Cleaning Middle River is particularly effective at addressing exposure disparities rather than just attenuation, as the average Middle River angler is from a ZIP code that is above-median percent Black and percent unemployed, as well as below-median in education and income. See Appendix~\ref{app:clean} for more information on water bodies that would be most effective to clean.
 
-Finally, an important aspect of these disparities not covered in this paper is how directly the differential exposure translates to medical issues. Hospital records concerning diagnoses known to correlate with mercury and PFAS should be linked to zipcodes known to consume more toxic fish. This directly weights how urgent a policy intervention is.
+Finally, an important aspect of these disparities not covered in this paper is how directly the differential exposure translates to medical issues. Hospital records concerning diagnoses known to correlate with mercury and PFAS should be linked to ZIP codes known to consume more toxic fish. This directly weights how urgent a policy intervention is.
 
 % --- Bibliography ----------------------------------------------------------------
 % Only works that are cited in the text are printed.  To print *every* entry in

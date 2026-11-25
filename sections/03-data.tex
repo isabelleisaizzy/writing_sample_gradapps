@@ -3,7 +3,7 @@
 I use four different data sources in this paper. The first is survey data from the National Oceanic and
 Atmospheric Association, which contains data from interviews of various anglers in the Chesapeake. I also use
 NOAA’s fishing site registry, which contains the coordinates and characteristics of fishing sites in the
-Chesapeake. To get demographic data, I use Census zip-code level data. Finally, for data on fish pollution
+Chesapeake. To get demographic data, I use Census ZIP code level data. Finally, for data on fish pollution
 exposure, I use Virginia and Maryland’s government fish advisories.
 
 \subsection{Fishing Data}\label{sec:fishing-data}
@@ -14,28 +14,28 @@ NOAA sends interviewers to sites on their site registry to ask anglers about the
 To correct for nonrandom site sampling, I follow \textcite{lovell2014} and \textcite{backstrom2023} in using NOAA’s sampling weights, which are interpretable as the number of trips each observation represents. These
 sample weights also correct for nonrandom sampling concerning time of day, day of week, and the proportion of anglers at the site that the interviewer is able to interview in a given shift.
 
-To limit the data to anglers who might be expected to fish regularly in the Chesapeake Bay, I restrict the sample to interviews of anglers whose home zip codes are 50 miles away or less from a NOAA registry fishing
-site located in the Chesapeake Bay. A map of the sites and zip codes explored in this paper appears in Figure~\ref{fig:sites-zipcodes}: the dark pink dots represent NOAA registry fishing sites in the Chesapeake
-Bay, the gray and blue zip codes together are all zip codes within 50 miles of a Chesapeake NOAA registry
-fishing site, and the blue zip codes alone are all the zip codes that anglers reported coming from. As would be expected, zip codes that anglers report coming from become more sparse the further away the zip code is
-from a fishing site. Note that the NOAA site registry does not include fishing sites in the Washington, D.C. area. In total, my final NOAA dataset encompasses over two hundred fishing sites, about a thousand zip codes,
+To limit the data to anglers who might be expected to fish regularly in the Chesapeake Bay, I restrict the sample to interviews of anglers whose home ZIP codes are 50 miles away or less from a NOAA registry fishing
+site located in the Chesapeake Bay. A map of the sites and ZIP codes explored in this paper appears in Figure~\ref{fig:sites-zipcodes}: the dark pink dots represent NOAA registry fishing sites in the Chesapeake
+Bay, the gray and blue ZIP codes together are all ZIP codes within 50 miles of a Chesapeake NOAA registry
+fishing site, and the blue ZIP codes alone are all the ZIP codes that anglers reported coming from. As would be expected, ZIP codes that anglers report coming from become more sparse the further away the ZIP code is
+from a fishing site. Note that the NOAA site registry does not include fishing sites in the Washington, D.C. area. In total, my final NOAA dataset encompasses over two hundred fishing sites, about a thousand ZIP codes,
 and over eleven thousand observations.
 
 \begin{figure}[htbp]
 \centering
 \figimg{fig-sites-and-zipcodes}
-\caption{Chesapeake Bay Fishing Sites and Zipcodes}
+\caption{Chesapeake Bay Fishing Sites and ZIP Codes}
 \label{fig:sites-zipcodes}
 \end{figure}
 
 
-I additionally use NOAA’s registry of fishing sites when examining whether certain demographics are more willing to drive to avoid advisories (government issued warnings on which fish are toxic to eat). This dataset contains site characteristics such as the presence of shore fishing, which I use to interact with demographics to observe differential amenity preferences across demographics. I use the interview dataset to create additional site-level characteristics, such as average visitor homezip demographics or expected landings.
+I additionally use NOAA’s registry of fishing sites when examining whether certain demographics are more willing to drive to avoid advisories (government issued warnings on which fish are toxic to eat). This dataset contains site characteristics such as the presence of shore fishing, which I use to interact with demographics to observe differential amenity preferences across demographics. I use the interview dataset to create additional site-level characteristics, such as average visitor home ZIP code demographics or expected landings.
 
 \subsection{Demographic Data}\label{sec:demographic-data}
 
-Since the NOAA survey does not include racial or economic variables, I use angler’s home zip code in conjunction with Census zip code data as proxies for demographics. This means I examine the relationship between demographics and fish pollution exposure via the effect of an increase in percentage of a certain demographic in an angler’s home zip code, rather than the effect of an angler being that certain demographic.
+Since the NOAA survey does not include racial or economic variables, I use angler’s home ZIP code in conjunction with Census ZIP code data as proxies for demographics. This means I examine the relationship between demographics and fish pollution exposure via the effect of an increase in percentage of a certain demographic in an angler’s home ZIP code, rather than the effect of an angler being that certain demographic.
 
-The demographic zip code dataset I use is the American Community Survey (ACS) 5-year estimates from the
+The demographic ZIP code dataset I use is the American Community Survey (ACS) 5-year estimates from the
 2018-2022 period. The ACS gathers
 demographic information for the United States Census Bureau to be used by community leaders, businesses, and
 government officials. The survey selects households randomly every year, with the caveat that no address is
@@ -45,7 +45,7 @@ high response rate of 85\%, with the survey being conducted on multiple platform
 \input{tables/tab-demographic-summary}
 
 Table~\ref{tab:demographic-summary} displays demographic summary statistics at the NOAA interview level; for
-example, the average interviewed angler's home zipcode is 61\% white.  These statistics show average levels of unemployment and a slightly above-average median income compared to the nation. The standard deviation also shows that there substantial variation in these
+example, the average interviewed angler's home ZIP code is 61\% white.  These statistics show average levels of unemployment and a slightly above-average median income compared to the nation. The standard deviation also shows that there substantial variation in these
 demographic variables to exploit.
 
 \subsection{Advisory Data}\label{sec:advisory-data}
@@ -86,7 +86,7 @@ This paper aims to identify potential mechanisms that facilitate disproportionat
 Table~\ref{tab:mechanism-summary} shows summary statistics for numeric variables relevant to these mechanisms,
 as well as summary statistics for the outcome variable “Ate Fish with an Advisory” (where Advisory is short
 for Serious Advisory). Anglers had about a 14\% chance of catching a fish with a serious advisory and a 6\%
-chance of bringing home a fish with an advisory (I assume this corresponds to consuming said fish). The “Catch Disposition” row refers to the proportion of fish an angler ate compared to the number of fish they caught. The median angler caught one fish, ate no fish, and drove about 45 minutes from their home zipcode. 
+chance of bringing home a fish with an advisory (I assume this corresponds to consuming said fish). The “Catch Disposition” row refers to the proportion of fish an angler ate compared to the number of fish they caught. The median angler caught one fish, ate no fish, and drove about 45 minutes from their home ZIP code. 
 
 \begin{figure}[htbp]
 \centering
@@ -99,16 +99,16 @@ chance of bringing home a fish with an advisory (I assume this corresponds to co
 \input{tables/tab-mechanism-summary}
 
 Examining these variables by demographic, each row in Table~\ref{tab:mechanisms-by-demographic} represents
-summary statistics for anglers who come from zip codes in the top 10\% highest percentage of a certain
-demographic of residents in home zip code. For instance, the second row represents anglers from the 10\% of
-zip codes with the highest percentage of white residents. Anglers from highly Hispanic zipcodes by far drive the longest and have the highest catch dispositions; high density Black zipcodes drive less. Highly white zip codes have the lowest catch dispositions, affirming the environmental research literature that shows racial minorities with higher catch dispositions
+summary statistics for anglers who come from ZIP codes in the top 10\% highest percentage of a certain
+demographic of residents in home ZIP code. For instance, the second row represents anglers from the 10\% of
+ZIP codes with the highest percentage of white residents. Anglers from highly Hispanic ZIP codes by far drive the longest and have the highest catch dispositions; high density Black ZIP codes drive less. Highly white ZIP codes have the lowest catch dispositions, affirming the environmental research literature that shows racial minorities with higher catch dispositions
 \parencite{burger2002,floyd2002,gibson2005}.
 
 \input{tables/tab-mechanisms-by-demographic}
 
-In terms of number of fish caught, anglers from high density Black and Hispanic home zip codes bring in the most fish at 10 fish per trip, while anglers from very white or low-income home zip codes tend to catch fewer
+In terms of number of fish caught, anglers from high density Black and Hispanic home ZIP codes bring in the most fish at 10 fish per trip, while anglers from very white or low-income home ZIP codes tend to catch fewer
 fish. None of these mechanism variables in Table~\ref{tab:mechanisms-by-demographic} vary between different
-demographic zip codes by more than one standard deviation; different demographics appear to drive similar
+demographic ZIP codes by more than one standard deviation; different demographics appear to drive similar
 driving times, eat similar proportions of their catch, and catch a similar number of fish.
 
 Another important potential mechanism is distance. Figure~\ref{fig:map-advisories} shows the number of serious advisories per site. Pollution as proxied by advisories is clearly geographically clustered; if more minorities live near these clusters, this may explain demographic disparities. 
@@ -119,7 +119,7 @@ Another important potential mechanism is distance. Figure~\ref{fig:map-advisorie
 \label{fig:map-advisories}
 \end{figure}
 
-A final potential mechanism might be species preference. If minorities prefer more polluted types of fish, such as game and bottomfeeder fish, this would explain disparities. Table~\ref{tab:preferred-species} displays the top five most popular species by demographic (again, using interviews from the top 10\% for percentage of home zip code that is a certain demographic to proxy for demographics). Bold and (b) denotes that the fish is a bottomfeeder, while (g) indicates a game fish (both of which accumulate higher levels of toxins than other fish types). While \textcite{floyd2002} find that preferred species vary by
+A final potential mechanism might be species preference. If minorities prefer more polluted types of fish, such as game and bottomfeeder fish, this would explain disparities. Table~\ref{tab:preferred-species} displays the top five most popular species by demographic (again, using interviews from the top 10\% for percentage of home ZIP code that is a certain demographic to proxy for demographics). Bold and (b) denotes that the fish is a bottomfeeder, while (g) indicates a game fish (both of which accumulate higher levels of toxins than other fish types). While \textcite{floyd2002} find that preferred species vary by
 demographics, Table~\ref{tab:preferred-species} shows little demographic variation in preferences for
 different types of fish.
 

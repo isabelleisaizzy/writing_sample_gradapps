@@ -8,7 +8,7 @@ To inform disparities not explained by site choice, I perform a Gelbach decompos
 
 \subsection{Identifying Demographic Disparities}\label{sec:method-disparities}
 
-I first conduct a simple ordinary least squares linear regression for each demographic with zip-clustered standard errors, with $i$ indicating individual and $z$ indicating zip code. The purpose of this regression is to identify any demographic level discrepancies in exposure to polluted fish:
+I first conduct a simple ordinary least squares linear regression for each demographic with ZIP-clustered standard errors, with $i$ indicating individual and $z$ indicating ZIP code. The purpose of this regression is to identify any demographic level discrepancies in exposure to polluted fish:
 
 \begin{equation}
 \label{eq:main}
@@ -17,7 +17,7 @@ Y_i = \beta_0 + \beta_d\,d_z + \epsilon_i
 
 \noindent where $Y_i$ indicates whether the interviewed angler took home a fish with an advisory level at least as
 serious as “do not eat more than twice a month,” and $d_z$ represents the percentage of the
-angler’s home zip code that is that demographic. Note that taking a fish home is taken as a proxy for consuming the fish for the purpose of this paper. The main regression uses weights in following with
+angler’s home ZIP code that is that demographic. Note that taking a fish home is taken as a proxy for consuming the fish for the purpose of this paper. The main regression uses weights in following with
 \textcite{backstrom2023}, which also uses the NOAA dataset to answer demographic questions about angling.
 However, there may be concerns that adding weights introduces unexpected biases and increase standard
 deviation; therefore I present unweighted results in the appendix. Results are broadly similar independent of weighting. 
@@ -33,7 +33,7 @@ The purpose of this first regression is only to identify a disparity in exposure
 To better contextualize these pathways, I present a brief narration of the choices and factors that may influence a recreational angler’s exposure to fish pollution:
 
 \begin{enumerate}[nosep]
-  \item Fishing Mode -- A recreational angler $i$ in zip code $z$ is either a shore angler or a boat angler (this is known as fishing mode $m$). Her likelihood of being a shore angler is related to her zipcodes' demographics $d_z$; since boating is comparatively expensive, minorities and low-income groups are more likely to be shore anglers.
+  \item Fishing Mode -- A recreational angler $i$ in ZIP code $z$ is either a shore angler or a boat angler (this is known as fishing mode $m$). Her likelihood of being a shore angler is related to her ZIP codes' demographics $d_z$; since boating is comparatively expensive, minorities and low-income groups are more likely to be shore anglers.
   \item Site Choice -- She decides where to fish, based on which site brings her the most utility. The utility of each site depends on factors such as driving time from $z$ and the presence of site amenities. Some site amenities are mode-specific, such as boat ramps. The utility of other site characteristics may vary by $d_z$, such as angler demographics at a specific site or presence of a specific fish species. 
   \item At-Site Behavior -- The angler arrives at the site and fishes. After catching a fish, she either throws it back into the water or takes it home to consume. Decisions at-site are entangled with $d_z$, as minorities in environmental research are more likely to be subsistence fishers, prefer bottomfeeders and game fish, and consume larger servings.
 \end{enumerate}
@@ -60,7 +60,7 @@ Similar to analyses of the gender wage gap, I use a Gelbach decomposition to obs
 \label{eq:gelbach-decomp}
 \beta_d-\beta_d^f=\sum_{j=1}^J\hat{\pi}_j\alpha_j
 \end{equation} 
-where $\hat{\pi}_j$ represents the coefficient from regressing each site dummy $j$ on $d_z$. Each term in the summation represents the contribution to the exposure disparity accounted for by site $j$. Standard errors are clustered by zip. 
+where $\hat{\pi}_j$ represents the coefficient from regressing each site dummy $j$ on $d_z$. Each term in the summation represents the contribution to the exposure disparity accounted for by site $j$. Standard errors are clustered by ZIP code. 
 
 Then, I use a conditional logit site choice model; these models predict what choice will be made from a finite list of options, and they assume that utility can be estimated linearly based on characteristics of the choice-maker and of the choice. This section explores whether pollution disparities are explained by residential sorting, differential preferences, homophily-based sorting, differential WTP to avoid pollution, and other differential preferences. Following \textcite{murdock2006}, I use a 2-stage model to remove confounding from unobserved site characteristics. Probability that angler $i$ picks site $j$ is modelled as
 \begin{equation}
@@ -75,9 +75,9 @@ The first stage runs a Maximum Likelihood Estimation (MLE), estimating coefficie
 \label{eq:first_stage}
 V_{ij} = \beta_a\,a_j d_z + \beta_h h_{zj} + \beta_l\,\mathbf{1}\{m_i = \text{shore}\}\,l_{js} d_z  + \beta_t t_{zj} + \beta_q q_{ij} + \delta_j
 \end{equation}
-where $d_z$ refers to angler $i$'s home zip code demographics: percent Hispanic, Black, unemployed, and college educated. (Income was excluded due to collinearity with education). $d_z$ is a vector and $\beta_a$, $\beta_h$, $\beta_l$ and $\beta_q$ are vectors of coefficients, one entry per demographic. $a_j$ refers to number of advisories at site $j$ in a proxy for site-specific pollution; $\beta_a$ reflects the differential WTP of each zipcode demographic to avoid advisories. Finally, $t_{zj}$ represents driving time from site $j$ to angler $i$'s home zipcode $z$.\footnote{The advisory and shore-landing interactions in \eqref{eq:first_stage} are mean-centered, so that the site fixed effects $\delta_j$ absorb the advisory level effect evaluated at the average angler rather than at a hypothetical zip code with zero of every demographic.}
+where $d_z$ refers to angler $i$'s home ZIP code demographics: percent Hispanic, Black, unemployed, and college educated. (Income was excluded due to collinearity with education). $d_z$ is a vector and $\beta_a$, $\beta_h$, $\beta_l$ and $\beta_q$ are vectors of coefficients, one entry per demographic. $a_j$ refers to number of advisories at site $j$ in a proxy for site-specific pollution; $\beta_a$ reflects the differential WTP of each ZIP code demographic to avoid advisories. Finally, $t_{zj}$ represents driving time from site $j$ to angler $i$'s home ZIP code $z$.\footnote{The advisory and shore-landing interactions in \eqref{eq:first_stage} are mean-centered, so that the site fixed effects $\delta_j$ absorb the advisory level effect evaluated at the average angler rather than at a hypothetical ZIP code with zero of every demographic.}
 
-$h_{zj}$ refers to the dissimilarity in demographics between site $j$ and home zipcode $z$ of angler $i$, addressing whether disparities can be explained by homophilic preferences. In following with \textcite{backstrom2023}'s preferred specification, I measure homophilic distance as the positive differences in percentage Black/Hispanic between site and home zipcode, literally $\max\{\var{Site}_{\var{Black}} - \var{Home}_{\var{Black}},\,0\}$. This assumes site percentage Black only matters if it is greater than an angler's home zip percentage Black. I depart from \textcite{backstrom2023} by using averaged site \textit{visitor} home zipcode demographics, rather than the site zipcode demographics. This is a more direct measure of angler demographics at the site, and I find homophily effects are consistently stronger using visitor home zipcode rather than site zipcode demographics. I also add measures of economic homophily preferences, which I measure as $\min\{\var{Site}_{\var{income}} - \var{Home}_{\var{income}},\,0\}$; this similarly assumes homophily only matters if the site is lower-income than an angler's home site. 
+$h_{zj}$ refers to the dissimilarity in demographics between site $j$ and home ZIP code $z$ of angler $i$, addressing whether disparities can be explained by homophilic preferences. In following with \textcite{backstrom2023}'s preferred specification, I measure homophilic distance as the positive differences in percentage Black/Hispanic between site and home ZIP code, literally $\max\{\var{Site}_{\var{Black}} - \var{Home}_{\var{Black}},\,0\}$. This assumes site percentage Black only matters if it is greater than an angler's home ZIP code percentage Black. I depart from \textcite{backstrom2023} by using averaged site \textit{visitor} home ZIP code demographics, rather than the site ZIP code demographics. This is a more direct measure of angler demographics at the site, and I find homophily effects are consistently stronger using visitor home ZIP code rather than site ZIP code demographics. I also add measures of economic homophily preferences, which I measure as $\min\{\var{Site}_{\var{income}} - \var{Home}_{\var{income}},\,0\}$; this similarly assumes homophily only matters if the site is lower-income than an angler's home site. 
 
 $l_{js}$ represents expected landing for shore anglers at site $j$; expected landing for boat anglers is excluded since it does not explain site choice. In accordance, $\beta_{l}$ represents the differential WTP of different demographics for higher landings. Finally, $q_{ij}$ collects the remaining mode-specific site characteristics interacted with angler mode: fishery availability for the angler's mode, mode-specific fishing pressure, and boat expected landing for boat anglers.
 
@@ -106,7 +106,7 @@ I then recompute probabilities for all site-angler pairs using the coefficients 
 
 Examining the racial income inequality thesis is relatively straightforward. I perform a Gelbach decomposition similar to the one I used with site fixed effects, with the base regression including only racial or ethnic demographics and the additional controls being economic variables. 
 
-More precisely, the base specification is the main spec \eqref{eq:main}, simply regressing exposure on angler home zip percentage Black or Hispanic. I add candidate economic/income mechanisms $E_1,\dots,E_L$ (homezip unemployment, college education rate, and median logged income):
+More precisely, the base specification is the main spec \eqref{eq:main}, simply regressing exposure on angler home ZIP code percentage Black or Hispanic. I add candidate economic/income mechanisms $E_1,\dots,E_L$ (home ZIP code unemployment, college education rate, and median logged income):
 
 \begin{equation}
 \label{eq:gelbach-economic}
