@@ -21,15 +21,15 @@
 \section{Data}\label{sec:data}
 
 I use four different data sources in this paper. The first is survey data from the National Oceanic and
-Atmospheric Association, which contains data from interviews of various anglers in the Chesapeake. I also use
+Atmospheric Administration, which contains data from interviews of various anglers in the Chesapeake. I also use
 NOAA’s fishing site registry, which contains the coordinates and characteristics of fishing sites in the
-Chesapeake. To get demographic data, I use Census ZIP code level data. Finally, for data on fish pollution
+Chesapeake. To get demographic data, I use Census ZIP code--level data. Finally, for data on fish pollution
 exposure, I use Virginia and Maryland’s government fish advisories.
 
 \subsection{Fishing Data}\label{sec:fishing-data}
 
 This paper uses recreational fishing data from NOAA’s Marine Recreational Information Program (MRIP) survey in 2021 and 2022, created to  sustainably manage fish populations. To produce the survey,
-NOAA sends interviewers to sites on their site registry to ask anglers about their catch: fish species, catch disposition (percentage of caught fish that were eaten), and number of fish of each species caught. They also ask questions about the angler, including how often they go fishing and what fish they were hoping to catch. Thus the data is at the interview level; each observation represents one interview in a repeated cross section. This means that one angler may be interviewed multiple times, but they cannot be tracked from one interview to the next. The survey occurs in two-day periods once a month every month except for January and June. In choosing which sites to sample, the survey uses random selection weighting by fishing pressure (site popularity), thereby overrepresenting anglers who go to popular sites.
+NOAA sends interviewers to sites on their site registry to ask anglers about their catch: fish species, catch disposition (percentage of caught fish that were eaten), and number of fish of each species caught. They also ask questions about the angler, including how often they go fishing and what fish they were hoping to catch. Thus the data is at the interview level; each observation represents one interview in a repeated cross-section. This means that one angler may be interviewed multiple times, but they cannot be tracked from one interview to the next. The survey occurs in two-day periods once a month every month except for January and June. In choosing which sites to sample, the survey uses random selection weighting by fishing pressure (site popularity), thereby overrepresenting anglers who go to popular sites.
 
 \begin{figure}[htbp]
 \centering
@@ -44,44 +44,44 @@ sample weights also correct for nonrandom sampling concerning time of day, day o
 To limit the data to anglers who might be expected to fish regularly in the Chesapeake Bay, I restrict the sample to interviews of anglers whose home ZIP codes are 50 miles away or less from a NOAA registry fishing
 site located in the Chesapeake Bay. A map of the sites and ZIP codes explored in this paper appears in Figure~\ref{fig:sites-zipcodes}: the dark pink dots represent NOAA registry fishing sites in the Chesapeake
 Bay, the gray and blue ZIP codes together are all ZIP codes within 50 miles of a Chesapeake NOAA registry
-fishing site, and the blue ZIP codes alone are all the ZIP codes that anglers reported coming from. As would be expected, ZIP codes that anglers report coming from become more sparse the further away the ZIP code is
+fishing site, and the blue ZIP codes alone are all the ZIP codes that anglers reported coming from. As would be expected, ZIP codes that anglers report coming from become more sparse the farther away the ZIP code is
 from a fishing site. Note that the NOAA site registry does not include fishing sites in the Washington, D.C. area. In total, my final NOAA dataset encompasses over two hundred fishing sites, about a thousand ZIP codes,
 and over eleven thousand observations.
 
-I additionally use NOAA’s registry of fishing sites when examining whether certain demographics are more willing to drive to avoid advisories (government issued warnings on which fish are toxic to eat). This dataset contains site characteristics such as the presence of shore fishing, which I use to interact with demographics to observe differential amenity preferences across demographics.
+I additionally use NOAA’s registry of fishing sites when examining whether certain demographics are more willing to drive to avoid advisories (government-issued warnings on which fish are toxic to eat). This dataset contains site characteristics such as the presence of shore fishing, which I use to interact with demographics to observe differential amenity preferences across demographics.
 
 \subsection{Demographic Data}\label{sec:demographic-data}
 
-Since the NOAA survey does not include racial or economic variables, I use angler’s home ZIP code in conjunction with Census ZIP code data as proxies for demographics. This means I examine the relationship between demographics and fish pollution exposure via the effect of an increase in percentage of a certain demographic in an angler’s home ZIP code, rather than the effect of an angler being that certain demographic.
+Since the NOAA survey does not include racial or economic variables, I use anglers’ home ZIP codes in conjunction with Census ZIP code data as proxies for demographics. This means I examine the relationship between demographics and fish pollution exposure via the effect of an increase in percentage of a certain demographic in an angler’s home ZIP code, rather than the effect of an angler being that certain demographic.
 
 The demographic ZIP code dataset I use is the American Community Survey (ACS) 5-year estimates from the
 2018-2022 period. The ACS gathers demographic information for the United States Census Bureau to be used by community leaders, businesses, and
 government officials. The survey selects households randomly every year, with the caveat that no address is
-selected more than once every five years \parencite{griffin2022}. The survey response rate has a
-high response rate of 85\%, with the survey being conducted on multiple platforms: on the internet, by mail, by telephone calls, and by in person interviews \parencite{census2024}.
+selected more than once every five years \parencite{griffin2022}. The survey has a
+response rate of 85\%, with the survey being conducted on multiple platforms: on the internet, by mail, by telephone calls, and by in person interviews \parencite{census2024}.
 
 \input{tables/tab-demographic-summary}
 
 Table~\ref{tab:demographic-summary} displays demographic summary statistics at the NOAA interview level; for
-example, the average interviewed angler's home ZIP code is 61\% white.  These statistics show average levels of unemployment and a slightly above-average median income compared to the nation. The standard deviation also shows that there substantial variation in these
+example, the average interviewed angler's home ZIP code is 65\% white.  These statistics show average levels of unemployment and a slightly above-average median income compared to the nation. The standard deviation also shows that there is substantial variation in these
 demographic variables to exploit.
 
 \subsection{Advisory Data}\label{sec:advisory-data}
 
-To measure exposure to toxic fish, I use state government issued fishing advisories from Maryland and Virginia. These datasets give an advisory level dictating how often it is safe to eat a serving size of eight ounces of a particular species from a particular body of water. 
+To measure exposure to toxic fish, I use state government-issued fishing advisories from Maryland and Virginia. These datasets give an advisory level dictating how often it is safe to eat a serving size of eight ounces of a particular species from a particular waterbody. 
 
-The two datasets vary in a few ways. The Maryland set of advisories has a much smaller number of water bodies (371) than the Virginia set (1,020), reflecting that Virginia allows advisories
+The two datasets vary in a few ways. The Maryland set of advisories has a much smaller number of waterbodies (371) than the Virginia set (1,020), reflecting that Virginia allows advisories
 to vary by location more than Maryland does. (One can also see this in the maps of advisory bodies shown in
 Appendix~\ref{app:methods}). Another difference lies in the range of advisory levels; Maryland’s advisory
-levels range from “Do not eat” to “Safe to eat 8 times a month,” while Virginia’s range from “Do not eat” to “Safe to eat 1 serving size 2 times a month.” Additionally, Maryland’s advisory dataset contains advisories for PFOS (a chemical used in non stick and stain resistant items), PCB’s, mercury, and pesticides, while Virginia’s advisory pollutants are mercury, PCB’s, dioxins (a toxic chemical created from incinerating trash), and kepone (a pesticide).\footnote{This assumes an advisory level of “safe to eat 2 times a month” has equivalent meanings in Maryland and Virginia; the two states run different advisory systems, so this may not hold.}
+levels range from “Do not eat” to “Safe to eat 8 times a month,” while Virginia’s range from “Do not eat” to “Safe to eat 1 serving size 2 times a month.” Additionally, Maryland’s advisory dataset contains advisories for PFOS (a chemical used in nonstick and stain-resistant items), PCBs, mercury, and pesticides, while Virginia’s advisory pollutants are mercury, PCBs, dioxins (a toxic chemical created from incinerating trash), and kepone (a pesticide).\footnote{This assumes an advisory level of “safe to eat 2 times a month” has equivalent meanings in Maryland and Virginia; the two states run different advisory systems, so this may not hold.}
 
-Most fishing trips have no advisory warning. For generalizability across states, I measure exposure to polluted fish as whether or not the fisherman
-brings home a fish with advisory level up to 2 (that is, a fish that is safe to eat up to twice per month). I label these advisories as “serious advisories,” and choose this level to measure because it is the least severe level that shared across Virginia and Maryland. Additionally, as the “serious advisory” level of twice a month is somewhat arbitrary, I also regress exposure at different advisory levels in the robustness checks.
+Most fishing trips have no advisory warning. For generalizability across states, I measure exposure to polluted fish as whether or not the angler
+brings home a fish with advisory level up to 2 (that is, a fish that is safe to eat up to twice per month). I label these advisories as “serious advisories,” and choose this level to measure because it is the least severe level that is shared across Virginia and Maryland. Additionally, as the “serious advisory” level of twice a month is somewhat arbitrary, I also regress exposure at different advisory levels in the robustness checks.
 
 To connect advisories to a particular fishing trip in the NOAA fishing survey, I sort the fishing site to the
-appropriate state-drawn advisory body of water. To do this, I sort each fishing site to the closest advisory
-body of water, and then by eye re-designate certain sites as “clean sites” if they do not appear to be on any
-advisory waterbody. A map of which water bodies were connected to which sites appears in
+appropriate state-drawn advisory waterbody. To do this, I sort each fishing site to the closest advisory
+waterbody, and then by eye re-designate certain sites as “clean sites” if they do not appear to be on any
+advisory waterbody. A map of which waterbodies were connected to which sites appears in
 Appendix~\ref{app:sorting}. Figure~\ref{fig:advisories-per-site} shows the distribution of the number of
 serious advisories placed at each site. Most sites have 2 to 4 advisories, but a site can have up to 23
 and as few as 0.
@@ -107,17 +107,18 @@ chance of bringing home a fish with an advisory (I assume this corresponds to co
 Examining these variables by demographic, each row in Table~\ref{tab:mechanisms-by-demographic} represents
 summary statistics for anglers who come from ZIP codes in the top 10\% highest percentage of a certain
 demographic of residents in home ZIP code. For instance, the second row represents anglers from the 10\% of
-ZIP codes with the highest percentage of white residents. Anglers from highly Hispanic ZIP codes by far drive the longest and have the highest catch dispositions; high density Black ZIP codes drive less. Highly white ZIP codes have the lowest catch dispositions, affirming the environmental research literature that shows racial minorities with higher catch dispositions
+ZIP codes with the highest percentage of white residents. Anglers from highly Hispanic ZIP codes by far drive the longest and have the highest catch dispositions; high-density Black ZIP codes drive less. Highly white ZIP codes have the lowest catch dispositions, affirming the environmental research literature that shows racial minorities with higher catch dispositions
 \parencite{burger2002,floyd2002,gibson2005}.
 
 \input{tables/tab-mechanisms-by-demographic}
 
-In terms of number of fish caught, anglers from high density Black and Hispanic home ZIP codes bring in the most fish at 10 fish per trip, while anglers from very white or low-income home ZIP codes tend to catch fewer
-fish. None of these mechanism variables in Table~\ref{tab:mechanisms-by-demographic} vary between different
-demographic ZIP codes by more than one standard deviation; different demographics appear to drive similar
+In terms of number of fish caught, anglers from high-density Black and Hispanic home ZIP codes bring in the most fish at 10 fish per trip, while anglers from very white or low-income home ZIP codes tend to catch fewer
+fish. Most of these mechanism variables in Table~\ref{tab:mechanisms-by-demographic} vary between different
+demographic ZIP codes by less than one standard deviation, the exception being fishing mode; Black ZIP anglers
+are much more likely to be shore fishers. Different demographics otherwise appear to drive similar
 driving times, eat similar proportions of their catch, and catch a similar number of fish.
 
-Another important potential mechanism is distance. Pollution levels depend on water body, which means it is geographically clustered; if more minorities live near these clusters, this may explain demographic disparities. 
+Another important potential mechanism is distance. Pollution levels depend on waterbody, which means it is geographically clustered; if more minorities live near these clusters, this may explain demographic disparities. 
 
 A final potential mechanism might be species preference. If minorities prefer more polluted types of fish, such as game and bottomfeeder fish, this would explain disparities. Table~\ref{tab:preferred-species} displays the top five most popular species by demographic (again, using interviews from the top 10\% for percentage of home ZIP code that is a certain
 demographic to proxy for demographics). Bold and (b) denotes that the fish is a bottomfeeder, while (g) indicates a game fish (both of which accumulate higher levels of toxins than other fish types). While \textcite{floyd2002} find that preferred species vary by
@@ -145,35 +146,35 @@ Y_i = \beta_0 + \beta_d\,d_z + \epsilon_i
 
 \noindent where $Y_i$ indicates whether the interviewed angler took home a fish with an advisory level at least as
 serious as “do not eat more than twice a month,” and $d_z$ represents the percentage of the
-angler’s home ZIP code that is that demographic. Note that taking a fish home is taken as a proxy for consuming the fish for the purpose of this paper. The main regression uses weights in following with
+angler’s home ZIP code that is that demographic. Note that taking a fish home is taken as a proxy for consuming the fish for the purpose of this paper. The main regression uses weights following
 \textcite{backstrom2023}, which also uses the NOAA dataset to answer demographic questions about angling.
-However, there may be concerns that adding weights introduces unexpected biases and increase standard
-deviation; therefore I present unweighted results in the appendix. Results are broadly similar independent of weighting. 
+However, there may be concerns that adding weights introduces unexpected biases and increases standard
+errors; therefore I present unweighted results in the appendix. Results are broadly similar independent of weighting. 
 
 Another concern may be that since the outcome variable is a probability, a probit or logit regression would be
 more appropriate. Thus I include results for regression~\eqref{eq:main} using probit and logit regressions as well. I also run different regressions by state since the state advisory systems are different, and by
 different advisory levels in case results are sensitive to what is considered a “serious advisory.”
 
-The purpose of this first regression is only to identify a disparity in exposure rates, not to identify demographic identity as a cause of exposure (and indeed, arguing that biological identity itself causes exposure to pollution independently of income, institutions, or other pathways does not make much sense). Thus there are no controls attached. 
+The purpose of this first regression is only to identify a disparity in exposure rates, not to identify demographic identity as a cause of exposure (and indeed, arguing that racial identity itself causes exposure to pollution independently of income, institutions, or other pathways does not make much sense). Thus there are no controls attached. 
 
 \subsection{Conceptual Framework: Potential Mechanisms for Exposure Disparities}\label{sec:method-mechanisms}
 
 To better contextualize these pathways, I present a brief narration of the choices and factors that may influence a recreational angler’s exposure to fish pollution:
 
 \begin{enumerate}[nosep]
-  \item Fishing Mode -- A recreational angler $i$ in ZIP code $z$ is either a shore angler or a boat angler (this is known as fishing mode $m$). Her likelihood of being a shore angler is related to her ZIP codes' demographics $d_z$; since boating is comparatively expensive, minorities and low-income groups are more likely to be shore anglers.
-  \item Site Choice -- She decides where to fish, based on which site brings her the most utility. The utility of each site depends on factors such as driving time from $z$ and the presence of site amenities. Some site amenities are mode-specific, such as boat ramps. The utility of other site characteristics may vary by $d_z$, such as angler demographics at a specific site or presence of a specific fish species.
-  \item At-Site Behavior -- The angler arrives at the site and fishes. After catching a fish, she either throws it back into the water or takes it home to consume. Decisions at-site are entangled with $d_z$, as minorities in environmental research are more likely to be subsistence fishers, prefer bottomfeeders and game fish, and consume larger servings.
+  \item Fishing Mode---A recreational angler $i$ in ZIP code $z$ is either a shore angler or a boat angler (this is known as fishing mode $m$). Her likelihood of being a shore angler is related to her ZIP code's demographics $d_z$; since boating is comparatively expensive, minorities and low-income groups are more likely to be shore anglers.
+  \item Site Choice---She decides where to fish, based on which site brings her the most utility. The utility of each site depends on factors such as driving time from $z$ and the presence of site amenities. Some site amenities are mode-specific, such as boat ramps. The utility of other site characteristics may vary by $d_z$, such as angler demographics at a specific site or presence of a specific fish species.
+  \item At-Site Behavior---The angler arrives at the site and fishes. After catching a fish, she either throws it back into the water or takes it home to consume. Decisions at-site are entangled with $d_z$, as minorities in environmental research are more likely to be subsistence fishers, prefer bottomfeeders and game fish, and consume larger servings.
 \end{enumerate}
 
 \subsection{Site Choice Theories}\label{sec:method-site-choice}
 
 This section explores the following possible mechanisms behind site choice that might explain disparities:
 \begin{enumerate}[nosep]
-  \item Residential sorting - minorities live closer to polluted sites.
-  \item Homophily-based sorting - anglers sort towards sites with similar demographic characteristics
-  \item Differential WTP to avoid pollution - college educated, white, or high-income demographics are more willing to drive to get to cleaner fishing sites
- \item Other differential site preferences - minorities might prefer sites with shore amenities
+  \item Residential sorting---minorities live closer to polluted sites.
+  \item Homophily-based sorting---anglers sort toward sites with similar demographic characteristics
+  \item Differential WTP to avoid pollution---college-educated, white, or high-income demographics are more willing to drive to get to cleaner fishing sites
+ \item Other differential site preferences---minorities might prefer sites with shore amenities
 \end{enumerate}
 
 To examine whether these demographic disparities are explained by site choice in the first place, I add site fixed effects to the original model~\eqref{eq:main} for each demographic (the intercept is absorbed by the site fixed effects $\alpha_j$):
@@ -183,7 +184,7 @@ To examine whether these demographic disparities are explained by site choice in
 Y_{ij} = \beta_d^f\,d_z + \alpha_j + \epsilon_{ij}
 \end{equation}
 
-Similar to analyses of the gender wage gap, I use a Gelbach decomposition to observe how powerful site FE are in explaining disparities:
+Similar to analyses of the gender wage gap, I use a Gelbach decomposition \parencite{gelbach2016} to observe how powerful site FE are in explaining disparities:
 \begin{equation}
 \label{eq:gelbach-decomp}
 \beta_d-\beta_d^f=\sum^J_{j=1}\hat{\pi}_j\alpha_j
@@ -203,29 +204,29 @@ The first stage regresses site utility on variables that depend on both angler $
 \label{eq:first_stage}
 V_{ij} = \beta_a\,a_j d_z + \beta_h h_{zj} + \beta_l\,\mathbf{1}\{m_i = \text{shore}\}\,l_{js} d_z  + \beta_t t_{zj} + \beta_q q_{ij} + \delta_j
 \end{equation}
-where $d_z$ refers to angler $i$'s home ZIP code demographics: percent Hispanic, Black, unemployed, and college educated. (Income was excluded due to collinearity with education). $d_z$ is a vector and $\beta_a$, $\beta_h$, $\beta_l$ and $\beta_q$ are vectors of coefficients, one entry per demographic. $a_j$ refers to number of advisories at site $j$ in a proxy for site-specific pollution; $\beta_a$ reflects the differential WTP of each ZIP code demographic to avoid advisories, except college education. The latter is excluded due to high correlation with income. Finally, $t_{zj}$ represents driving time from site $j$ to angler $i$'s home ZIP code $z$.\footnote{The advisory and shore-landing interactions in \eqref{eq:first_stage} are mean-centered, so that the site fixed effects $\delta_j$ absorb the advisory level effect evaluated at the average angler rather than at a hypothetical ZIP code with zero of every demographic.}
+where $d_z$ refers to angler $i$'s home ZIP code demographics: percent Hispanic, Black, unemployed, and median logged income. (College education was excluded due to collinearity with income). $d_z$ is a vector and $\beta_a$, $\beta_h$, $\beta_l$ and $\beta_q$ are vectors of coefficients, one entry per demographic. $a_j$ refers to number of advisories at site $j$ as a proxy for site-specific pollution; $\beta_a$ reflects the differential WTP of each ZIP code demographic to avoid advisories. Finally, $t_{zj}$ represents driving time from site $j$ to angler $i$'s home ZIP code $z$.\footnote{The advisory and shore-landing interactions in \eqref{eq:first_stage} are mean-centered, so that the site fixed effects $\delta_j$ absorb the advisory level effect evaluated at the average angler rather than at a hypothetical ZIP code with zero of every demographic.}
 
-$h_{zj}$ refers to the dissimilarity in demographics between site $j$ and home ZIP code $z$ of angler $i$, addressing whether disparities can be explained by homophilic preferences. In following with \textcite{backstrom2023}'s preferred specification, I measure homophilic distance as the positive differences in percentage Black/Hispanic between site and home ZIP code, literally $\max\{\var{Site}_{\var{Black}} - \var{Home}_{\var{Black}},\,0\}$. This assumes site percentage Black only matters if it is greater than an angler's home ZIP code percentage Black. I depart from \textcite{backstrom2023} by using averaged site \textit{visitor} home ZIP code demographics, rather than the site ZIP code demographics. This is a more direct measure of angler demographics at the site, and I find homophily effects are consistently stronger using visitor home ZIP code rather than site ZIP code demographics. 
+$h_{zj}$ refers to the dissimilarity in demographics between site $j$ and home ZIP code $z$ of angler $i$, addressing whether disparities can be explained by homophilic preferences. Following \citeauthor{backstrom2023}'s (\citeyear{backstrom2023}) preferred specification, I measure homophilic distance as the positive differences in percentage Black/Hispanic between site and home ZIP code, literally $\max\{\var{Site}_{\var{Black}} - \var{Home}_{\var{Black}},\,0\}$. This assumes site percentage Black only matters if it is greater than an angler's home ZIP code percentage Black. I depart from \textcite{backstrom2023} by using averaged site \textit{visitor} home ZIP code demographics, rather than the site ZIP code demographics. This is a more direct measure of angler demographics at the site, and I find homophily effects are consistently stronger using visitor home ZIP code rather than site ZIP code demographics. 
 $l_{js}$ represents expected landing for shore anglers at site $j$; expected landing for boat anglers is excluded since it does not explain site choice. In accordance, $\beta_{l}$ represents the differential WTP of different demographics for higher landings. Finally, $q_{ij}$ collects the remaining mode-specific site characteristics interacted with angler mode: fishery availability for the angler's mode, mode-specific fishing pressure, and boat expected landing for boat anglers.
 
-Parameters are calculated by maximizing log likelihood, where $c_{ij}$ is an indicator of if angler $i$ chooses site $j$: 
+Parameters are calculated by maximizing log likelihood, where $c_{ij}$ is an indicator for whether angler $i$ chooses site $j$: 
 \begin{equation}
 \label{eq:log_likelihood}
 LL_{\beta} = \sum^I_{i=1} \sum^J_{j=1} c_{ij}\,\log(P_{ij})
 \end{equation}
 
-This model allows us to observe whether differential preferences and driving times exist across demographics.\footnote{The sums in \eqref{eq:probability} and \eqref{eq:log_likelihood} are written over all $J$ sites but estimation uses a sampled choice set of the chosen site plus 20 alternatives drawn uniformly from the 241 Chesapeake sites.} The second stage shows the effects of fixed site characteristics of utility. I regress the site ASC's $\delta_j$ from the first stage on LASSO'd site characteristics, plus any characteristics that were interacted in the first stage. 
+This model allows us to observe whether differential preferences and driving times exist across demographics.\footnote{The sums in \eqref{eq:probability} and \eqref{eq:log_likelihood} are written over all $J$ sites but estimation uses a sampled choice set of the chosen site plus 20 alternatives drawn uniformly from the 241 Chesapeake sites.} The second stage shows the effects of fixed site characteristics on utility. I regress the site ASCs $\delta_j$ from the first stage on lasso-selected site characteristics. 
 
 To see whether preferential differences actually explain differential exposure, I equalize site characteristics or differential WTP's and observe how much these changes shift the demographic coefficients in \eqref{eq:main}. First, I establish a baseline predicted exposure based on the angler's chosen mode, likelihood of going to each site, and LOO average site-mode exposure $\bar{y}_{jm}$:
 
 \begin{equation}
 \label{eq:predicted_exposure}
-\hat{Y}_{ij} = \sum^J_{j=1} P_{ij}\,\bar{y}_{jm}
+\hat{Y}_{i} = \sum^J_{j=1} P_{ij}\,\bar{y}_{jm}
 \end{equation} 
 
-I then re-estimate the main regression \eqref{eq:main} on $\hat{Y}_{ij}$ to find site- and mode-predicted differential exposure across demographics. This yields the baseline demographic exposure coefficients that the remaining results will compare to. 
+I then re-estimate the main regression \eqref{eq:main} on $\hat{Y}_{i}$ to find site- and mode-predicted differential exposure across demographics. This yields the baseline demographic exposure coefficients that the remaining results will compare to. 
 
-Then one-at-a-time, I equalize some specific first-stage variable across sites or demographics to see how much is explained by said variable. For instance, to test whether homophilic preferences explain differential exposure, I consider a setting in which anglers do not have homophilic preferences by setting all homophily coefficients to zero. I similarly set differential WTP to avoid advisories and differential response to shore landing coefficients to zero to test whether these preference differences explain exposure differences. For analyzing whether driving times explains exposure differences, I set driving times to a specific site $j$ to be the same across all anglers; the chosen time for each site $j$ is the average driving time across all anglers to get to site $j$.
+Then one-at-a-time, I equalize some specific first-stage variable across sites or demographics to see how much is explained by said variable. For instance, to test whether homophilic preferences explain differential exposure, I consider a setting in which anglers do not have homophilic preferences by setting all homophily coefficients to zero. I similarly set differential WTP to avoid advisories and differential response to shore landing coefficients to zero to test whether these preference differences explain exposure differences. For analyzing whether driving times explain exposure differences, I set driving times to a specific site $j$ to be the same across all anglers; the chosen time for each site $j$ is the average driving time across all anglers to get to site $j$.
 
 I then recompute probabilities for all site-angler pairs using the coefficients from the first stage model and my equalized coefficient in \eqref{eq:probability}. I predict angler $i$'s exposure using the new probabilities in \eqref{eq:predicted_exposure}. Finally, I run the main demographic regression \eqref{eq:main} on the new predicted exposures and compare its demographic coefficients to the baseline demographic coefficients. This procedure isolates the contribution of each variable to explaining variation in exposure levels across demographics. 
 
@@ -234,7 +235,7 @@ I then recompute probabilities for all site-angler pairs using the coefficients 
 \section{Results}\label{sec:results}
 
 First I establish disparities in exposure between different demographics and run robustness checks. Next, I add site fixed effects to observe how much of the disparities are explained by where different demographics fish. Finding that site fixed effects do explain a large part of the college and income disparities, I run a random utility site choice model to see if these same demographics are more
-willing to drive to avoid known pollution, as proxied by a site’s number of advisories. As Hispanic, Black,
+willing to drive to avoid known pollution, as proxied by a site’s number of advisories. As Black
 and unemployment disparities still exist after controlling for site choice, I then add controls for various
 at-site behaviors to observe whether these behaviors explain the disparity.
 
@@ -243,17 +244,17 @@ at-site behaviors to observe whether these behaviors explain the disparity.
 \input{tables/tab-main-results}
 
 Table~\ref{tab:main-results} reflects regression~\eqref{eq:main} using a linear probabilities model on
-weighted data; it simply regresses demographic variables on the outcome variable of consuming a fish with a
-serious advisory. Most demographic results display significance and the expected signs: the higher percentage
+weighted data; it simply regresses the outcome of consuming a fish with a serious advisory on demographic
+variables. Most demographic results display significance and the expected signs: the higher percentage
 Black, unemployed, or low-income an angler’s home ZIP code is, the more likely they are to consume a fish with
 a serious advisory. The higher percentage college educated or the higher log median income an angler’s home ZIP code is, the less likely they are to consume a fish with a serious advisory.
 
-Coefficients can be interpreted as the associated, non-causal effect of an angler’s home ZIP code being 100\% Black, Hispanic, etc. population. Column 1 for instance shows that an angler from a 100\% Black ZIP code is 9.1 percentage points more likely to bring home a fish with a serious advisory than an angler from an entirely non-Black ZIP code. Alternatively, a 10 percentage point increase in ZIP code percent Black is associated with a 0.9 percentage point increase in likelihood of consuming a fish with a serious advisory. The unemployment coefficient shows that a 1 percentage point increase in an angler’s home ZIP code percent unemployment corresponds to a 0.6 percentage point increase in said angler’s probability of bringing home a fish with a serious advisory. The income column shows that for every 10 percentage point increase in an angler’s home ZIP code median income, there is an associated decrease in likelihood of consuming fish with a
-serious advisory of 6 percentage points.
+Coefficients can be interpreted as the associated, non-causal effect of an angler’s home ZIP code being 100\% Black, Hispanic, etc. population. Column 1 for instance shows that an angler from a 100\% Black ZIP code is 9.1 percentage points more likely to bring home a fish with a serious advisory than an angler from an entirely non-Black ZIP code. Alternatively, a 10 percentage point increase in ZIP code percent Black is associated with a 0.9 percentage point increase in likelihood of consuming a fish with a serious advisory. The unemployment coefficient shows that a 1 percentage point increase in an angler’s home ZIP code percent unemployment corresponds to a 0.6 percentage point increase in said angler’s probability of bringing home a fish with a serious advisory. The income column is in logs, so it shows that a 10 percent increase in an angler’s home ZIP code median income is associated with a 0.6 percentage point decrease in likelihood of consuming fish with a
+serious advisory.
 
-The coefficient for Hispanic has an unexpected sign; an angler’s home ZIP code population percentage Hispanic being 10 percentage points higher corresponds with said angler being actually 1.3 percentage points less likely to bring home a fish with a serious advisory. Recall from the summary statistics that anglers from high density Hispanic ZIP codes consume about 10 percentage points more of their catch than any other demographic, drive more than other anglers to fishing sites, and have higher landings as well. These statistics may point towards a dedicated Hispanic subsistence fishing community. It may also reflect that absent systemic discriminatory mechanisms, environmental justice disparities may favor unexpected demographics.
+The coefficient for Hispanic has an unexpected sign; an angler’s home ZIP code population percentage Hispanic being 10 percentage points higher corresponds with said angler being actually 1.3 percentage points less likely to bring home a fish with a serious advisory. Recall from the summary statistics that anglers from high-density Hispanic ZIP codes consume about 8 percentage points more of their catch than any other demographic, drive more than other anglers to fishing sites, and have higher landings as well. These statistics may point toward a dedicated Hispanic subsistence fishing community. It may also reflect that absent systemic discriminatory mechanisms, environmental justice disparities may favor unexpected demographics.
 
-All of these effect sizes are large relative to the mean likelihood of consuming fish with serious advisory of 4\%; for instance, the 1 percentage point decrease in likelihood of polluted fish consumption associated with an angler’s home ZIP code being 10 percentage points more college educated represents a 25\% decrease from the mean.
+All of these effect sizes are large relative to the mean likelihood of consuming fish with serious advisory of 6\%; for instance, the 1 percentage point decrease in likelihood of polluted fish consumption associated with an angler’s home ZIP code being 10 percentage points more college educated represents an 18\% decrease from the mean.
 
 To address weighting concerns and concerns that the linear probability model estimates probabilities that exceed 1 or go beneath zero, I run regression~\eqref{eq:main} with unweighted data and probit and logit models. Results can be found in Appendix Table~\ref{tab:unweighted-probit-logit}, and have similar signs and significance. There may also be a concern that designating “serious advisory” as corresponding to “safe to eat 2 times a month” or less is an arbitrary decision that results are sensitive to. I run the same regression at different "safe to eat" frequencies. These results are shown in Appendix Table~\ref{tab:advisory-levels}; results are generally similar when varying exact "serious advisory" level. 
 
@@ -266,10 +267,10 @@ I begin with exploring the explanatory power of site choice and related mechanis
 \input{tables/tab-mode_preference_firststage}\label{tab:mode_preference_firststage}
 \input{tables/tab-expected_exposure_regressions}
 
-Table~\ref{tab:site-fe-gelbach} decomposes how much fishing exposure disparities are explained by site choice. (The “No Site FE” row shows the main regression results from Table~\ref{tab:main-results}, regression equation~\eqref{eq:main}). Site choice explains a substantive fraction of all disparities. The Hispanic, college education, and income disparities in particular are over 80\% explained by site choice, whereas the Black and unemployment disparities persist even when comparing anglers at the same sites. 
+Table~\ref{tab:site-fe-gelbach} decomposes how much fishing exposure disparities are explained by site choice. (The “No Site FE” column shows the main regression results from Table~\ref{tab:main-results}, regression equation~\eqref{eq:main}). Site choice explains a substantive fraction of all disparities. The Hispanic, college education, and income disparities in particular are over 80\% explained by site choice, whereas the Black and unemployment disparities persist even when comparing anglers at the same sites. 
 
 
-However, it is unclear what exactly about site choice drives differential exposure. I consider four hypotheses: residential sorting (do minority residences sort towards polluted sites?), differential WTP to avoid exposure (do minorites drive less to avoid pollution?), homophily-based sorting (do anglers avoid heavily-minority fishing sites, which are more polluted?), and other differential preferences (do minorities weight landing and shore fishing quality more in choosing sites, which correlates with site pollution)?
+However, it is unclear what exactly about site choice drives differential exposure. I consider four hypotheses: residential sorting (do minority residences sort toward polluted sites?), differential WTP to avoid exposure (do minorities drive less to avoid pollution?), homophily-based sorting (do anglers avoid heavily-minority fishing sites, which are more polluted?), and other differential preferences (do minorities weight landing and shore fishing quality more in choosing sites, which correlates with site pollution?).
 
 % Tables 7 and 8 are each a full page, so LaTeX defers them past the remaining text of
 % this subsection, leaving that text alone on a mostly blank page.  Flushing the float
@@ -277,9 +278,9 @@ However, it is unclear what exactly about site choice drives differential exposu
 % remaining text after them.
 \afterpage{\clearpage}
 
-The first-stage results address whether demographics differ substantially across these variables; these appear in Table~\ref{tab:mode_preference_firststage} , which reports results from ~\eqref{eq:first_stage}. As would be expected, driving time is highly significant and negative in predicting site choice; further sites are less likely to be selected. Advisory interactions are null; there appear to be no differences in WTP to avoid advisories in this context.\footnote{An alternative version was run with expected likelihood of catching a fish with an advisory on it rather than number of advisories, and results were also null.} Racial homophily is highly predictive of site choice, replicating \textcite{backstrom2023}'s results that anglers avoid sites whose average visitor home ZIP codes are more Hispanic or Black than their own home ZIP code's. In addition, I find anglers also avoid sites whose visitors come from lower-income or more unemployed ZIP codes. Coefficients appear extra large because they represent an angler from a 100\% non-Hispanic/Black/etc ZIP code's willingness to drive to avoid a site with visitor home ZIP codes averaging 100\% that demographic. More reasonably scaled interpretations are that anglers are willing to drive \HispanicCoethnicMinutes{} minutes to avoid sites whose visitors are on average from a ZIP code 10 percentage points more Hispanic, \BlackCoethnicMinutes{} minutes to avoid sites whose visitors are from ZIP codes 10 percentage points more Black, \UnemploymentAmenityMinutes{} minutes to avoid sites whose visitors are from ZIP codes 1 percentage point more unemployed, and \IncomeAmenityMinutes{} minutes to avoid sites whose visitors are from ZIP codes with \$10{,}000 lower median income. These magnitudes are comparable to willingness to drive for site amenities; shore anglers are willing to drive \ShoreFisheryMinutes{} minutes more than boat anglers for a shore fishery.  Finally, highly Hispanic and high-median-logged-income-ZIP anglers are willing to drive longer for sites with higher landings, perhaps reflecting better access to information. 
+The first-stage results address whether demographics differ substantially across these variables; these appear in Table~\ref{tab:mode_preference_firststage}, which reports results from ~\eqref{eq:first_stage}. As would be expected, driving time is highly significant and negative in predicting site choice; farther sites are less likely to be selected. Advisory interactions are null; there appear to be no differences in WTP to avoid advisories in this context.\footnote{An alternative version was run with expected likelihood of catching a fish with an advisory on it rather than number of advisories, and results were also null.} Racial homophily is highly predictive of site choice, replicating \citeauthor{backstrom2023}'s (\citeyear{backstrom2023}) results that anglers avoid sites whose average visitor home ZIP codes are more Hispanic or Black than their own home ZIP code's. In addition, I find anglers also avoid sites whose visitors come from lower-income or more unemployed ZIP codes. Coefficients appear extra large because they represent an angler from a 100\% non-Hispanic/Black/etc ZIP code's willingness to drive to avoid a site with visitor home ZIP codes averaging 100\% that demographic. More reasonably scaled interpretations are that anglers are willing to drive \HispanicCoethnicMinutes{} minutes to avoid sites whose visitors are on average from a ZIP code 10 percentage points more Hispanic, \BlackCoethnicMinutes{} minutes to avoid sites whose visitors are from ZIP codes 10 percentage points more Black, \UnemploymentAmenityMinutes{} minutes to avoid sites whose visitors are from ZIP codes 1 percentage point more unemployed, and \IncomeAmenityMinutes{} minutes to avoid sites whose visitors are from ZIP codes with \$10{,}000 lower median income. These magnitudes are comparable to willingness to drive for site amenities; shore anglers are willing to drive \ShoreFisheryMinutes{} minutes more for a site with a shore fishery. Finally, anglers from highly Hispanic and high-income ZIP codes are willing to drive longer for sites with higher landings, perhaps reflecting better access to information.
 
-To see whether these differences in preferences and driving times explain differential exposure, I recompute site-angler probabilities with these differences equalized, calculate predicted exposure based on these new probabilities, and regress predicted exposure on demographics. Results appear in Table~\ref{tab:expected-exposure}. The headline response is in homophilic preferences, elimination of which reduces all disparities by at least a quarter--although all coefficients remain significant. Eliminating demographic spread in shore-landing response marginally explains disparities, while eliminating differential WTP to avoid advisories, equalizing distance, and equalizing availability of mode-specific amenities is inconsequential.
+To see whether these differences in preferences and driving times explain differential exposure, I recompute site-angler probabilities with these differences equalized, calculate predicted exposure based on these new probabilities, and regress predicted exposure on demographics. Results appear in Table~\ref{tab:expected-exposure}. The headline response is in homophilic preferences, elimination of which reduces all disparities by at least a quarter---although all coefficients remain significant except unemployment. Eliminating demographic spread in shore-landing response marginally explains disparities, while eliminating differential WTP to avoid advisories and equalizing availability of mode-specific amenities is inconsequential. Equalizing distance, by contrast, magnifies the gaps.
 \input{sections/other_potential_mechanisms}
 
 %______________________________________________________________________________________________________________
@@ -290,16 +291,16 @@ To see whether these differences in preferences and driving times explain differ
 The NOAA data indicates whether someone interviewed brings home a fish and I assume in this paper that this
 indicates that the fish is consumed. However, there is no information on how many servings of fish are being
 eaten, how often those servings are eaten, or how big those servings are. Therefore it is hard to say how
-dangerous bringing home a fish with an advisory really is. For example, it is possible that anglers from highly Black ZIP codes share their catch with many people while highly white ZIP code anglers don't, in which case there is no real safety disparity. For context, environmental research surveys find that non-white anglers consume fish more often and eat larger servings in the Savannah River and Newark’s Estuary; if the same is true in the Chesapeake, the data used here may underestimate the pollution exposure of anglers from highly Black or Hispanic ZIP codes \parencite{burger1999, burger2002}. Similarly, the data lacks information on whether the people consuming the caught fish are special populations for whom exposure is more dangerous; eg, pregnant women and children. If certain ZIP code-level demographics of anglers are more likely to share their food with pregnant women and children, this paper does not pick up on
+dangerous bringing home a fish with an advisory really is. For example, it is possible that anglers from highly Black ZIP codes share their catch with many people while highly white ZIP code anglers don't, in which case there is no real safety disparity. For context, environmental research surveys find that non-white anglers consume fish more often and eat larger servings in the Savannah River and Newark’s Estuary; if the same is true in the Chesapeake, the data used here may underestimate the pollution exposure of anglers from highly Black or Hispanic ZIP codes \parencite{burger1999, burger2002}. Similarly, the data lacks information on whether the people consuming the caught fish are special populations for whom exposure is more dangerous; e.g., pregnant women and children. If certain ZIP code--level demographics of anglers are more likely to share their food with pregnant women and children, this paper does not pick up on
 the danger of that added exposure.
 
 
 
-Finally, this data uses Census ZIP code level demographic variables rather than actual demographics.
-Consequently, results only demonstrate the relationship between exposure and ZIP code-level demographics, rather than individual angler demographics. This is because anglers of different demographics from the same ZIP code may share characteristics that are associated with the ZIP code level demographics.
+Finally, this data uses Census ZIP code--level demographic variables rather than actual demographics.
+Consequently, results only demonstrate the relationship between exposure and ZIP code--level demographics, rather than individual angler demographics. This is because anglers of different demographics from the same ZIP code may share characteristics that are associated with the ZIP code--level demographics.
 
 If I were to interpret my results as demonstrating the relationship between exposure and actual
-demographics, the usage of proxies may bias the demographic coefficients. To examine this concern, I look at demographic results from a 2005 Virginia Polytechnic Institute and State
+demographics, the usage of proxies may bias the demographic coefficients. To examine this concern, I look at demographic results from a 2004 Virginia Polytechnic Institute and State
 University survey of anglers in the Chesapeake Bay. In this survey, anglers in Virginia and Maryland were
 asked to self-identify their race and provide information on their income and education level. Thus the survey
 provides an opportunity to compare how well this paper’s ZIP code demographic data corresponds to the actual
@@ -317,7 +318,7 @@ angler being Hispanic, Black, higher-income, and unemployed are underestimates.
 
 \subsection{Discussion \& Policy Recommendations}\label{sec:policy}
 
-The headline finding of homophilic preferences, or avoidance of at-site diversity, is potentially consistent with a Schelling-segregation type dynamic behind site choice, in which minor racial homophily magnifies such that sites are effectively segregated even without systemic discrimination (note that angler-on-angler discrimination may exist). This begs the question of how heavily minority sites became polluted in the first place. We observe from the first stage results that there already exist differential site-amenity preferences by demographic, such as higher expected shore landings. There are potentially many other unobserved differential site-amenity preferences, which may happen to correlate with pollution. Interestingly, highly Hispanic ZIP code anglers are consistently less exposed than other demographics, the opposite sign one would expect; this may be because their particular preferences correlate with cleaner sites. (Note that the model controls for differential preferences towards pollution in the form of interacting demographics with site number of advisories and finds null differences; this is not a story of differential willingness to pay to avoid pollution). Further research examining how sites have evolved over time, in both pollution levels and demographic attendance, would be informative. 
+The headline finding of homophilic preferences, or avoidance of at-site diversity, is potentially consistent with a Schelling-segregation type dynamic behind site choice, in which minor racial homophily magnifies such that sites are effectively segregated even without systemic discrimination (note that angler-on-angler discrimination may exist). This begs the question of how heavily minority sites became polluted in the first place. We observe from the first-stage results that there already exist differential site-amenity preferences by demographic, such as higher expected shore landings. There are potentially many other unobserved differential site-amenity preferences, which may happen to correlate with pollution. Interestingly, highly Hispanic ZIP code anglers are consistently less exposed than other demographics, the opposite sign one would expect; this may be because their particular preferences correlate with cleaner sites. (Note that the model controls for differential preferences toward pollution in the form of interacting demographics with site number of advisories and finds null differences; this is not a story of differential willingness to pay to avoid pollution). Further research examining how sites have evolved over time, in both pollution levels and demographic attendance, would be informative. 
 
 There are two approaches to reducing these disparities. One is to incentivize cross-racial mingling at sites to equalize exposure, for example by increasing fish populations at cleaner sites usually frequented by anglers from highly white/employed/high income ZIP codes and adding more boat ramps to less-clean sites. In an economic sense, this may make everyone worse off due to homophilic preferences, or alternatively create new equilibria with new disparities. Additionally, it seems suboptimal to increase toxic exposure for whiter/higher income populations just so that exposure is equal. 
 
@@ -325,9 +326,9 @@ The second approach is to reduce overall pollution exposure, which reduces dispa
 
 A more direct version of this approach is to clean the most polluted areas from these toxic chemicals. This would attenuate demographic disparities as well as reduce overall exposure. Recent efforts to clean up the Bay have been useful; former President Obama’s Executive Order 13508 in 2009 established a federal leadership committee committed to revitalizing the Bay, and the 2014 Chesapeake Watershed Agreement between the states containing the Chesapeake promised to collaborate in cutting nitrogen and phosphorus loads. These efforts resulted in the 2023 observed marine dead zone being the smallest it had been in the last forty years. A similar effort focused on fish toxins like mercury rather than nitrogen and phosphorus could be effective. 
 
-Sections or bodies of water that would be most effective to clean are the James River, the Potomac River basin, the Elk River, and the Middle River. I judge effectiveness here by how likely an angler is to catch a fish with a serious advisory at the water body in question, as well as by how many angling trips these water bodies receive. When anglers fish at the water bodies listed below, they are more likely than not to catch a fish with a serious advisory. These water bodies also received over 65,000 fishing trips each from 2021-2022.
+Sections or waterbodies that would be most effective to clean are the James River, the Potomac River basin, the Elk River, and the Middle River. I judge effectiveness here by how likely an angler is to catch a fish with a serious advisory at the waterbody in question, as well as by how many angling trips these waterbodies receive. When anglers fish at the waterbodies listed below, they are more likely than not to catch a fish with a serious advisory. These waterbodies also received over 65,000 fishing trips each from 2021-2022.
 
-Cleaning Middle River is particularly effective at addressing exposure disparities rather than just attenuation, as the average Middle River angler is from a ZIP code that is above-median percent Black and percent unemployed, as well as below-median in education and income. See Appendix~\ref{app:clean} for more information on water bodies that would be most effective to clean.
+Cleaning Middle River is particularly effective at addressing exposure disparities rather than just attenuation, as the average Middle River angler is from a ZIP code that is above-median percent Black and percent unemployed, as well as below-median in education and income. See Appendix~\ref{app:clean} for more information on waterbodies that would be most effective to clean.
 
 Finally, an important aspect of these disparities not covered in this paper is how directly the differential exposure translates to medical issues. Hospital records concerning diagnoses known to correlate with mercury and PFAS should be linked to ZIP codes known to consume more toxic fish. This directly weights how urgent a policy intervention is.
 

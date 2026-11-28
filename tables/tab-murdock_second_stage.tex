@@ -2,15 +2,13 @@
 % Sat Nov 21 15:46:51 2026
 \begin{table}[ht]
 \centering
-\caption{Second Stage of the Site Choice Model}
-\label{tab:murdock-second-stage}
 \small\singlespacing
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lllll}
   \hline
 Term & OLS & OLS (corrected SE) & FGLS & Driving Minutes \\ 
   \hline
-Number of Advisories & 0.096*** & 0.096*** & 0.063** & 1.360** \\ 
+Number of Advisories & 0.096*** & 0.096*** & 0.063* & 1.360* \\ 
    & (0.025) & (0.027) & (0.026) &  \\ 
   Boat Slips & -0.003 & -0.003 & -0.003 & -0.057 \\ 
    & (0.002) & (0.002) & (0.002) &  \\ 
@@ -18,15 +16,15 @@ Number of Advisories & 0.096*** & 0.096*** & 0.063** & 1.360** \\
    & (0.002) & (0.002) & (0.002) &  \\ 
   Charter Boats Using Site & -0.095 & -0.095 & -0.103 & -2.225 \\ 
    & (0.069) & (0.070) & (0.070) &  \\ 
-  Boat Maintenance/Repair & -1.100** & -1.100** & -0.808 & -17.450 \\ 
+  Boat Maintenance/Repair & -1.100* & -1.100* & -0.808 & -17.450 \\ 
    & (0.490) & (0.499) & (0.497) &  \\ 
-  Fishing Affected by Tide & -1.508*** & -1.508*** & -0.840** & -18.143** \\ 
+  Fishing Affected by Tide & -1.508*** & -1.508*** & -0.840* & -18.143* \\ 
    & (0.312) & (0.350) & (0.335) &  \\ 
   Private Access & -0.495 & -0.495 & -0.439 & -9.488 \\ 
    & (0.494) & (0.506) & (0.503) &  \\ 
   Constant & 0.987*** & 0.987 & 0.742 & -- \\ 
    & (0.259) & (0.859) & (0.844) &  \\ 
-   \hline \multicolumn{5}{p{0.95\textwidth}}{\footnotesize Sites (free ASCs): 240. Base site 24111666 normalized to 0 and excluded. $\widehat{\sigma}^2_{\xi}$ = 5.143; mean first-stage sampling variance = 1.045. Columns 2--3 use the first-stage ASC covariance (ZIP-clustered). Selects from 30 site characteristics by lasso ($\lambda_{\min}$ = 0.0765, 10-fold CV, errors whitened by $\Psi^{-1/2}$). \emph{No term is forced in}: every candidate is penalized, including the advisory count, and the constant is unpenalized only because it absorbs the ASC normalization. No fishing-pressure measure is a candidate: pressure is an outcome of site choice as much as an input to it, so the selected controls are site attributes that are pre-determined with respect to where anglers go. The first-stage model is unaffected and still prices mode-specific pressure. Coefficients are refit in raw units, not shrunk. Every standard error is conditional on the selection event and is descriptive only. Driving minutes = FGLS coefficient $/$ 0.046, the first-stage travel-time coefficient; a point conversion only, carrying no standard error, so its stars are inherited from the FGLS column. * p$<$0.1; ** p$<$0.05; *** p$<$0.01} \\
+   \hline \multicolumn{5}{p{0.95\textwidth}}{\footnotesize Sites (free ASCs): 240. Base site 24111666 normalized to 0 and excluded. $\widehat{\sigma}^2_{\xi}$ = 5.143; mean first-stage sampling variance = 1.045. Columns 2--3 use the first-stage ASC covariance (ZIP-clustered). Selects from 30 site characteristics by lasso ($\lambda_{\min}$ = 0.0765, 10-fold CV, errors whitened by $\Psi^{-1/2}$). \emph{No term is forced in}: every candidate is penalized, including the advisory count, and the constant is unpenalized only because it absorbs the ASC normalization. No fishing-pressure measure is a candidate: pressure is an outcome of site choice as much as an input to it, so the selected controls are site attributes that are pre-determined with respect to where anglers go. The first-stage model is unaffected and still prices mode-specific pressure. Coefficients are refit in raw units, not shrunk. Every standard error is conditional on the selection event and is descriptive only. Driving minutes = FGLS coefficient $/$ 0.046, the first-stage travel-time coefficient; a point conversion only, carrying no standard error, so its stars are inherited from the FGLS column. + p$<$0.1; * p$<$0.05; ** p$<$0.01; *** p$<$0.001} \\
  \hline
 \end{tabular}
 \end{adjustbox}

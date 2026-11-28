@@ -16,7 +16,7 @@ For added context, I have added the column “Catch Rate,” which represents th
 typically caught at this site. If the expected catch rate is very low, then the probability of catching a fish
 with a serious advisory will also be very low. On the other hand, if the catch rate is very low and the
 probability of catching a fish with a serious advisory is high, then that site is very toxic. Similarly, for
-added context I also add the number of times each site appears in the NOAA data (eg, sample size). Anglers can
+added context I also add the number of times each site appears in the NOAA data (e.g., sample size). Anglers can
 be more confident in the ranking and chance associated with sites that have larger sample sizes.
 
 In sum, if you are an angler trying to find a safe site to catch meals from, you should look at the end of the
@@ -27,14 +27,14 @@ a high number of observations.
 
 \input{tables/tabA-ranked-sites}
 
-\subsection{Water Bodies to Clean}\label{app:clean}
+\subsection{Waterbodies to Clean}\label{app:clean}
 
-The following table is useful for deciding which water bodies would be most effective at reducing exposure to
+The following table is useful for deciding which waterbodies would be most effective at reducing exposure to
 fish pollution if cleaned. They are ranked by “Chance of Exposure,” or the probability an angler has of
-catching a fish with a serious advisory at that water body. The “Observations” column gives the sample size
+catching a fish with a serious advisory at that waterbody. The “Observations” column gives the sample size
 that produced the “Chance of Exposure” statistic, while the Number of Trips expresses how many trips fished at
-this water body from 2021-2022. Policymakers should clean water bodies with high chance of exposure, high
-number of trips, and high numbers of observation. Water bodies with fewer than 5 observations were omitted.
+this waterbody from 2021-2022. Policymakers should clean waterbodies with high chance of exposure, high
+number of trips, and high numbers of observation. Waterbodies with fewer than 5 observations were omitted.
 
 \input{tables/tabA-water-bodies}
 
@@ -48,8 +48,8 @@ Site” column, the corresponding “Safe Site” is the closest safe site to dr
 in driving time). “Driving Time” gives the driving time from the dangerous site to the safe site. For example,
 if an angler’s default fishing site is Anchor Marina, they should go to Charlestown Public Boat Ramp instead,
 which is nine minutes away from Anchor Marina. For convenience, the “Dangerous Site” list is ordered
-alphabetically by site name. In section~\ref{sec:policy}, I suggest hanging this information in fliers at each
-site to inform anglers who habitually eat their catch where safer fishing locations are.
+alphabetically by site name. This information could be hung in fliers at each site to inform anglers who
+habitually eat their catch where safer fishing locations are.
 
 \input{tables/tabA-site-instead}
 
@@ -57,17 +57,16 @@ site to inform anglers who habitually eat their catch where safer fishing locati
 
 This table is intended to help anglers at a specific site figure out which fish species to avoid and which
 species they can eat. Under the “Safe Fish” column is a list of the three most commonly caught fish species at
-that site that have no advisory placed on them (no advisory meaning that the fish is safe to eat unlimited
-amounts of). In some cases the list is less than three species long simply because the NOAA data does not show
-three distinct and safe species to eat at that site. If the table reads “No commonly caught species with no
-advisory,” that means a NOAA surveyor from 2021-2022 never interviewed someone at that site who caught fish
+that site that have no advisory placed on them (no advisory meaning that the fish is safe to eat in unlimited
+amounts). In some cases the list is less than three species long simply because the NOAA data does not show
+three distinct and safe species to eat at that site. If the table reads “No commonly caught species without
+advisories,” that means a NOAA surveyor from 2021-2022 never interviewed someone at that site who caught fish
 without an advisory. Similarly, the “Unsafe Fish” column lists the three most commonly caught species at that
 site that have a serious advisory placed on them. If the table reads “No commonly caught species with serious
 advisory,” that means a NOAA surveyor from 2021-2022 never interviewed someone at that site who caught a fish
 with a serious advisory. I excluded all fish species that were rays, and limited the sites to those where
-there were at least 15 interviews of anglers who caught fish. In section~\ref{sec:policy}, I suggest posting
-these lists of safe and unsafe fish at each site to help anglers identify whether the fish they caught is safe
-to eat or not.
+there were at least 15 interviews of anglers who caught fish. These lists of safe and unsafe fish could be
+posted at each site to help anglers identify whether the fish they caught is safe to eat or not.
 
 \input{tables/tabA-fish-by-site}
 
@@ -97,7 +96,7 @@ higher rates of exposure.
 
 \subsection{Miscellaneous Maps}\label{app:maps}
 
-The maps below display the ZIP code-level distribution of demographics and likelihood of consuming fish with
+The maps below display the ZIP code--level distribution of demographics and likelihood of consuming fish with
 serious advisories.
 
 \begin{figure}[htbp]
@@ -148,15 +147,6 @@ serious advisories.
 \end{figure}
 
 
-% NOTE: In the original PDF this figure reuses the image of Figure A.6 (percent Black) and has the
-% placeholder caption "Enter Caption".  Replace the image/caption or delete this figure.
-\begin{figure}[htbp]
-\centering
-\figimg{figA-black-map}
-\caption{Enter Caption}
-\label{fig:map-placeholder}
-\end{figure}
-
 \subsection{Second Stage of the Site Choice Model}\label{app:second-stage}
 
 The first stage of the site choice model in~\eqref{eq:first_stage} absorbs every fixed site
@@ -168,7 +158,7 @@ Table~\ref{tab:murdock-second-stage} reports the results. The ``Driving Minutes'
 FGLS coefficient by the first-stage travel-time coefficient, expressing it as the number of minutes an
 angler would drive for a one-unit change in that characteristic; it is a point conversion, so its
 significance markers are inherited from the FGLS column. Number of advisories enters positively, which
-is worth flagging: conditional on the site attributes selected here, more-advisoried sites are more
+is worth flagging: conditional on the site attributes selected here, sites with more advisories are more
 attractive, not less. This is consistent with the null differential willingness to pay to avoid
 advisories found in the first stage, and suggests advisory counts proxy for unobserved site quality
 (advisories are issued where fish are caught) rather than deterring anglers.
