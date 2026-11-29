@@ -3,8 +3,8 @@
 %  Chesapeake Bay Recreational Angling
 %  Isabelle Zheng -- Smith College Economics Honors Project, April 2024
 %
-%  Build:  pdflatex 30_page  ->  biber 30_page  ->  pdflatex 30_page  ->  pdflatex 30_page
-%          (or simply:  latexmk -pdf 30_page)
+%  Build:  pdflatex 20_page  ->  biber 20_page  ->  pdflatex 20_page  ->  pdflatex 20_page
+%          (or simply:  latexmk -pdf 20_page)
 % =============================================================================
 \documentclass[12pt,letterpaper]{article}
 \input{preamble}
@@ -13,6 +13,8 @@
 
 % --- Front matter ------------------------------------------------------------
 \input{sections/00-titlepage}
+% Econ-style head on the first text page: title, author, abstract, then the body.
+\input{sections/00-titleblock}
 \input{sections/00-abstract}
 
 % --- Main text (page numbering restarts at 1 after the title page) -------------
@@ -34,7 +36,7 @@ Within site choice I explore various candidate mechanisms, including differentia
 
 There remain Black and unemployment disparities even comparing within the same fishing site. I then run Gelbach decompositions on the remaining disparities and find that the majority of differences lie in differential propensity to consume toxic fish once caught (as opposed to differential propensity to catch toxic fish).
 
-The main finding that homophilic preferences explain a substantive portion of all site-predicted disparities suggests a Schelling-segregation mechanism: despite a lack of discriminatory mechanisms, sites become segregated due to in-group preferences, which in turn creates pollution exposure disparities. This implies that environmental justice disparities can arise independently of the structural discrimination present in residential settings.
+The main finding that homophilic preferences explain a substantive portion of the site-predicted disparities suggests a Schelling-segregation mechanism: despite a lack of discriminatory mechanisms, sites become segregated due to in-group preferences, which in turn creates pollution exposure disparities. This implies that environmental justice disparities can arise independently of the structural discrimination present in residential settings.
 %_______________________________________________________________________________________________________________
 %\input{sections/03-data}
 \section{Data}\label{sec:data}
@@ -239,7 +241,7 @@ However, it is unclear what exactly about site choice drives differential exposu
 \afterpage{\clearpage}
 
 The first-stage results address whether demographics differ substantially across these variables; these appear in Table~\ref{tab:mode_preference_firststage}, which reports results from ~\eqref{eq:first_stage}. As would be expected, driving time is highly significant and negative in predicting site choice; farther sites are less likely to be selected. Advisory interactions are null; there appear to be no differences in WTP to avoid advisories in this context.\footnote{An alternative version was run with expected likelihood of catching a fish with an advisory on it rather than number of advisories, and results were also null.} Racial homophily is highly predictive of site choice, replicating \citeauthor{backstrom2023}'s (\citeyear{backstrom2023}) results that anglers avoid sites whose average visitor home ZIP codes are more Hispanic or Black than their own home ZIP code's. In addition, I find anglers also avoid sites whose visitors come from lower-income or more unemployed ZIP codes. Coefficients appear extra large because they represent an angler from a 100\% non-Hispanic/Black/etc ZIP code's willingness to drive to avoid a site with visitor home ZIP codes averaging 100\% that demographic. More reasonably scaled interpretations are that anglers are willing to drive \HispanicCoethnicMinutes{} minutes to avoid sites whose visitors are on average from a ZIP code 10 percentage points more Hispanic, \BlackCoethnicMinutes{} minutes to avoid sites whose visitors are from ZIP codes 10 percentage points more Black, \UnemploymentAmenityMinutes{} minutes to avoid sites whose visitors are from ZIP codes 1 percentage point more unemployed, and \IncomeAmenityMinutes{} minutes to avoid sites whose visitors are from ZIP codes with \$10{,}000 lower median income. These magnitudes are comparable to willingness to drive for site amenities; shore anglers are willing to drive \ShoreFisheryMinutes{} minutes more for a site with a shore fishery. Finally, anglers from highly Hispanic and high-income ZIP codes are willing to drive longer for sites with higher landings, perhaps reflecting better access to information.
-To see whether these differences in preferences and driving times explain differential exposure, I recompute site-angler probabilities with these differences equalized, calculate predicted exposure based on these new probabilities, and regress predicted exposure on demographics. Results appear in Table~\ref{tab:expected-exposure}. The headline response is in homophilic preferences, elimination of which reduces all disparities by at least a quarter---although all coefficients remain significant except unemployment. Eliminating demographic spread in shore-landing response marginally explains disparities, while eliminating differential WTP to avoid advisories and equalizing availability of mode-specific amenities is inconsequential. Equalizing distance, by contrast, magnifies the gaps.
+To see whether these differences in preferences and driving times explain differential exposure, I recompute site-angler probabilities with these differences equalized, calculate predicted exposure based on these new probabilities, and regress predicted exposure on demographics. Results appear in Table~\ref{tab:expected-exposure}. The headline response is in homophilic preferences: zeroing them cuts the Black disparity by 38\% and wipes out the unemployment disparity altogether, the only counterfactual that leaves any coefficient insignificant. The Hispanic and income disparities move less, by roughly a tenth each. Eliminating demographic spread in shore-landing response explains between a tenth and a quarter of each gap, while eliminating differential WTP to avoid advisories and equalizing availability of mode-specific amenities is largely inconsequential. Equalizing distance, by contrast, magnifies every gap.
 
 \input{sections/other_potential_mechanisms}
 

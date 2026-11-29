@@ -1,0 +1,13 @@
+% Econ-style head for the first page after the cover: title, then author, with the
+% abstract and the body following on the same page.  Shared by all five builds.
+% Set single-spaced (the document is \onehalfspacing) so a two-line title stays compact.
+% Hand-rolled rather than \maketitle: article's \@maketitle opens with \newpage\null\vskip 2em
+% and forces a \@date slot, vertical space the length-limited builds cannot spare.
+\begin{center}
+  \begin{spacing}{1.0}
+    {\LARGE\bfseries \papertitle \par}
+    \vspace{1.1em}
+    {\large \paperauthor \par}
+  \end{spacing}
+\end{center}
+\vspace{1.2em}
