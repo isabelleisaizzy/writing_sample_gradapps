@@ -17,6 +17,36 @@
 \usepackage{amsmath}
 \newcommand{\var}[1]{\mathit{#1}}   % multi-letter variable names, e.g. \var{demographic}_z
 
+% --- Front matter: abstract spacing --------------------------------------------
+% article's abstract centres its heading inside a trivlist and then opens \quotation.
+% Each of those contributes \topsep glue, and under the document's \onehalfspacing the
+% stack leaves a large gap between the author line and the abstract -- dead space at the
+% top of every build.  Re-declare the environment with that glue pinned to the two
+% lengths below, keeping the centred bold heading and the quotation-style side margins
+% so the abstract still looks the same; only the vertical space changes.  Tune here.
+% Measured author-to-Abstract gaps at 20_page: 0em -> 13.5pt, 0.8em -> 23pt, 1.5em -> 31pt.
+% (Was ~54pt before this block and the \centering change in sections/00-titleblock.tex.)
+\newlength{\abstracttopsep}    % title block  -> "Abstract" heading
+\newlength{\abstractheadsep}   % "Abstract"   -> abstract text
+\setlength{\abstracttopsep}{0.8em}
+\setlength{\abstractheadsep}{0.2em}
+\makeatletter
+\renewenvironment{abstract}{%
+  \small\singlespacing
+  \vspace{\abstracttopsep}%
+  {\centering\bfseries\abstractname\par}%
+  \vspace{\abstractheadsep}%
+  \list{}{\listparindent 1.5em%
+          \itemindent    \listparindent
+          \rightmargin   \leftmargin
+          \parsep \z@ \@plus\p@
+          \topsep \z@ \partopsep \z@}%
+  \item\relax
+}{%
+  \endlist
+}
+\makeatother
+
 % --- Figures & tables ---------------------------------------------------------
 \usepackage{graphicx}
 \usepackage{booktabs}

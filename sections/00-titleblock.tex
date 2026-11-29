@@ -1,13 +1,18 @@
-% Econ-style head for the first page after the cover: title, then author, with the
-% abstract and the body following on the same page.  Shared by all five builds.
+% Econ-style head for the first page: title, then author, with the abstract and the
+% body following on the same page.  Shared by all five builds.
 % Set single-spaced (the document is \onehalfspacing) so a two-line title stays compact.
 % Hand-rolled rather than \maketitle: article's \@maketitle opens with \newpage\null\vskip 2em
 % and forces a \@date slot, vertical space the length-limited builds cannot spare.
-\begin{center}
-  \begin{spacing}{1.0}
-    {\bfseries \papertitle \par}
-    \vspace{1em}
-    { \paperauthor \par}
-  \end{spacing}
-\end{center}
-\vspace{1em}
+%
+% \centering inside a group, NOT the center environment: center is a trivlist, and its
+% closing \topsep drops ~34pt of glue below the author line that no setting on the
+% abstract side can tune away.  With \centering, the whole author-to-Abstract gap is
+% controlled by \abstracttopsep in preamble.tex.
+\begingroup
+\centering
+\begin{spacing}{1.0}
+  {\bfseries \papertitle \par}
+  \vspace{1em}
+  {\paperauthor \par}
+\end{spacing}
+\endgroup

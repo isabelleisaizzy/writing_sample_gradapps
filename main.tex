@@ -12,11 +12,10 @@
 \begin{document}
 
 % --- Front matter ------------------------------------------------------------
-% main.tex is the complete thesis, so it keeps the formal title page.  The length-limited
-% writing-sample builds (10/20/25/30_page) use sections/00-titlepage.tex, the abridged
-% cover that links back to the full version.
-\input{sections/00-titlepage-full}
-% Econ-style head on the first text page: title, author, abstract, then the body.
+% No cover page: main.tex opens straight onto the econ-style head (title, author,
+% abstract, body).  sections/00-titlepage-full.tex is kept in the repo but no longer
+% input here.  The length-limited writing-sample builds (10/20/25/30_page) still carry
+% sections/00-titlepage.tex, the abridged cover that links back to the full version.
 \input{sections/00-titleblock}
 \input{sections/00-abstract}
 
